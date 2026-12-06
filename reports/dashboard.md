@@ -1,6 +1,6 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-06T01:57-05:00 ET from `data/ledger.jsonl` (74 events). **Paper portfolio - no real money.**
+Generated 2026-12-06T02:06-05:00 ET from `data/ledger.jsonl` (89 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
@@ -13,7 +13,7 @@ No positions (100% cash).
 | ID | Ticker | Status | v | Exp. return | Horizon | Next review | Last check-in | Title |
 |---|---|---|---|---|---|---|---|---|
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
-| T-0002 | MU | watch | 1 | +3% | 24m | 2026-12-23 | - | Micron is priced near contract-floor economics: no margin of safety yet, interesting below ~$450 |
+| T-0002 | MU | watch | 2 | +24% | 24m | 2026-12-23 | - | Micron: own cash-flow model says the price sits near the fast-collapse case; two years of cash flow are not in the price |
 
 ## Latest triage (G-0002, 2026-12-06)
 
@@ -44,6 +44,10 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
 | P-0009 | T-0002 | industry_trend | p=0.55 | 2027-01-31 | Micron's 10-Q for fiscal Q1 2027 discloses remaining performance obligations of $150B or more (vs ~$134B at 2026-09-03) |
 | P-0010 | T-0002 | industry_trend | p=0.35 | 2027-10-31 | In at least one of fiscal quarters FQ2-27, FQ3-27 or FQ4-27, Micron reports revenue lower than the preceding quarter |
 | P-0011 | T-0002 | industry_trend | p=0.50 | 2028-11-15 | Micron's fiscal 2028 gross profit (10-K) is lower than its fiscal 2027 gross profit, i.e. FY2027 is the peak year |
+| P-0012 | T-0002 | earnings | 66.5 [61, 70] USD billion | 2027-04-15 | Micron fiscal Q2 2027 reported revenue (own model: research/models/MU.json, probability-weighted) |
+| P-0013 | T-0002 | earnings | 264 [225, 285] USD billion | 2027-10-31 | Micron fiscal year 2027 reported revenue (own model, probability-weighted 264; bear 232, bull 280) |
+| P-0014 | T-0002 | earnings | 148 [115, 165] USD billion | 2027-10-31 | Micron fiscal year 2027 adjusted free cash flow as reported in its earnings release (own model, probability-weighted 148; bear 135, bull 154) |
+| P-0015 | T-0002 | earnings | 170 [138, 188] USD per share | 2027-10-31 | Micron fiscal year 2027 GAAP diluted EPS (own model, probability-weighted 170; bear 147, bull 183) |
 
 ## Due now
 
@@ -55,14 +59,14 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 11 | 0 | - | - | - | - | - |
-| earnings | 6 | 0 | - | - | - | - | - |
+| all | 15 | 0 | - | - | - | - | - |
+| earnings | 10 | 0 | - | - | - | - | - |
 | industry_trend | 4 | 0 | - | - | - | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
 | basis:base_rate | 3 | 0 | - | - | - | - | - |
 | basis:judgment | 2 | 0 | - | - | - | - | - |
 | basis:legacy_unstated | 3 | 0 | - | - | - | - | - |
-| view:W-01 | 6 | 0 | - | - | - | - | - |
+| view:W-01 | 10 | 0 | - | - | - | - | - |
 
 ### Selection, stability, theses, runs
 
@@ -76,7 +80,7 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
   "short_round_trips_under_60d": 0,
   "avg_holding_days_closed": null,
   "orders_cancelled_or_expired": 0,
-  "thesis_revisions": 0,
+  "thesis_revisions": 1,
   "thesis_status_changes": 2
  },
  "theses": {
@@ -86,7 +90,7 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
   "failure_reasons": {},
   "signals": 9,
   "sources": 29,
-  "lessons": 4
+  "lessons": 6
  },
  "triage": {
   "triages": 2,
@@ -98,17 +102,17 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
   "none_selected": 1
  },
  "runs": {
-  "runs": 2,
+  "runs": 3,
   "by_status": {
-   "ok": 2
+   "ok": 3
   },
   "usage_total": {
-   "api_sec": 47,
+   "api_sec": 55,
    "api_tencent": 1,
-   "api_yahoo": 7,
-   "deep_dives": 2,
+   "api_yahoo": 14,
+   "deep_dives": 3,
    "minutes": 75,
-   "subagents": 4,
+   "subagents": 5,
    "web_searches": 66
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
@@ -122,9 +126,12 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
 - **L-0002 Search for the published sell-side version of your variant view before calling it a gap** (2026-12-06): Before claiming an expectation gap, explicitly search for broker upgrades/notes making the same argument and for how the stock traded on the relevant print. If a major broker has published the bull case and the stock has rallied off the low, treat the view as consensus. _Applies when: expectation-gap analysis, especially cyclical recovery theses_
 - **L-0003 Commodity processors: model the spread with blended input cost and never give the bear case the highest multiple** (2026-12-06): For margin-recovery theses in commodity processing: (1) test whether output price is cost-supported by the input (pass-through history) before assuming decoupling; (2) use blended contract+spot input cost at current, not prior-year, volumes; (3) include AROs and off-balance-sheet financing in EV; (4) the bear scenario must not carry a richer multiple than the base. _Applies when: fertilizer, chemicals, refining, metals processing; any scenario valuation_
 - **L-0004 Form the view before the data, not after** (2026-12-06): Deferring a candidate until its earnings report gives up the only edge a public-information investor has: doing the arithmetic early. Do the scoping work, write the view, and register predictions ahead of the event. _Applies when: A candidate or held thesis has a dated report or data release ahead and the temptation is to wait for it_
+- **L-0005 A new model is a hypothesis, not a conclusion** (2026-12-06): When a freshly built model overturns the previous view, check it against the base rate it is supposed to respect (do scenarios reproduce the historical fall?), show value without the terminal value, tie depreciation and capex together, and haircut cash the company has never returned - before changing the conclusion. _Applies when: A valuation model gives a large upside, especially when most of the value is terminal value or one scenario_
+- **L-0006 Search the filing for guidance before calling it unknown** (2026-12-06): Before writing 'no guidance found' or 'consensus unknown', search the 10-K liquidity section and run one consensus search; an avoidable unknown weakens the whole thesis. _Applies when: Recording an input as unknown or as an own assumption_
 
 ## Recent decisions
 
 - 2026-12-06 D-0001 no_action T-0001 MOS: No position. Probability-weighted return +6% on author's numbers, about -6% on the skeptic's; no informational edge on Hormuz/sulfur timing. Portfolio stays 100% cash.
 - 2026-12-06 D-0002 research S-0005 NAND vs DRAM (MU): Next deep-dive candidate after Micron's fiscal Q1 report; sector in a 34% drawdown with a company-specific (Nvidia) shock - possible indiscriminate selling.
 - 2026-12-06 D-0003 watch T-0002: MU at $727 already discounts roughly a 60% memory price fall, about where contract floors sit (own arithmetic from E-0024/E-0025). Expected 24-month return ~+3%: no margin of safety, so no order. Six predictions (P-0006..P-0011) registered before the fiscal Q1 report to test worldview belief W-01. Supersedes the wait-for-the-print stance in D-0002.
+- 2026-12-06 D-0004 watch T-0002: Skeptic verdict on v2: revise (R-0002). Accepted. The model showed something real (cash before the downturn) but my +24% rested on a 25% bull case, a too-mild base, an overstated trough cash flow and no haircut for cash that may never be returned; with the reviewer's corrections the expected return is about zero. No order. Next: fix the model and scenarios, then re-test after the fiscal Q1 report and 10-Q.
