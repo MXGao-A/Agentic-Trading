@@ -393,7 +393,7 @@ def c_run(L, a):
             usage.update({f"api_{k}": v for k, v in json.loads(CALLS_FILE.read_text()).items()})
             CALLS_FILE.unlink()
         kind = starts[-1]["kind"]
-        over = [k for k, lim in config.BUDGET.get(kind, {}).items() if usage.get(k, 0) > lim]
+        over = [k for k, lim in config.BUDGET.get(kind, config.BUDGET["daily"]).items() if usage.get(k, 0) > lim]
         L.append("run_end", {"kind": kind, "status": a.status, "usage": usage, "summary": a.summary,
                              "over_budget": over})
         print(f"{kind} run ended: {a.status}" + (f" (OVER BUDGET: {', '.join(over)})" if over else ""))
