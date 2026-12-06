@@ -1,6 +1,6 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-06T01:46-05:00 ET from `data/ledger.jsonl` (52 events). **Paper portfolio - no real money.**
+Generated 2026-12-06T01:57-05:00 ET from `data/ledger.jsonl` (74 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
@@ -13,12 +13,13 @@ No positions (100% cash).
 | ID | Ticker | Status | v | Exp. return | Horizon | Next review | Last check-in | Title |
 |---|---|---|---|---|---|---|---|---|
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
+| T-0002 | MU | watch | 1 | +3% | 24m | 2026-12-23 | - | Micron is priced near contract-floor economics: no margin of safety yet, interesting below ~$450 |
 
-## Latest triage (G-0001, 2026-12-06)
+## Latest triage (G-0002, 2026-12-06)
 
 | Candidate | gap_size | edge | verifiability | time_to_evidence | downside | Total | Selected |
 |---|---|---|---|---|---|---|---|
-| S-0005 NAND turning down while DRAM stays tight; memory sold as one trade | 4 | 2 | 4 | 5 | 3 | 3.45 |  |
+| S-0005 NAND turning down while DRAM stays tight; memory sold as one trade | 3 | 4 | 4 | 5 | 3 | 3.65 | yes |
 | S-0003 Boston Scientific: third guidance cut, '2027 trough' framing | 4 | 2 | 4 | 4 | 3 | 3.35 |  |
 | S-0002 CY2027 OPPS rule shifts 340B dollars to non-340B (for-profit) hospitals | 2 | 3 | 5 | 4 | 3 | 3.2 |  |
 | S-0004 Record Class 8 truck orders after EPA27 clarity | 3 | 2 | 3 | 4 | 3 | 2.85 |  |
@@ -26,7 +27,7 @@ No positions (100% cash).
 | S-0006 Supply-constrained optical names de-rated with AI beta | 3 | 2 | 3 | 5 | 2 | 2.8 |  |
 | S-0008 Oil: physical supply normalising vs persistent risk premium | 3 | 1 | 2 | 3 | 3 | 2.3 |  |
 
-Reason: Nothing reaches the 3.5 minimum. BSX (3.35) and MU (3.45) are closest; both are held back by edge=2 - we have a 'looks oversold' observation but no differentiated evidence. Dated evidence arrives soon (Micron fiscal Q1 print; January competitor EP prints) and should be used to re-score rather than starting a deep dive on a hunch. This supersedes the informal pick in D-0002.
+Reason: Re-scored under the revised edge definition (what our own work can establish before the data), after doing the scoping work instead of waiting for the print. MU now leads at 3.65. Other candidates unchanged from G-0001.
 
 ## Open predictions
 
@@ -37,6 +38,12 @@ Reason: Nothing reaches the 3.5 minimum. BSX (3.35) and MU (3.45) are closest; b
 | P-0003 | T-0001 | industry_trend | p=0.62 | 2027-03-15 | Mosaic discloses a Q1 2027 sulfur supply contract price (or Argus reports the Q1 2027 Tampa molten sulfur settlement) below $615 per long ton |
 | P-0004 | T-0001 | earnings | 1870 [1250, 2700] USD millions | 2028-03-15 | Mosaic full-year 2027 consolidated adjusted EBITDA |
 | P-0005 | T-0001 | stock_relative | p=0.42 | 2027-12-10 | MOS total return (dividend-adjusted close) exceeds SPY total return from the 2026-12-04 close to the 2027-12-03 close |
+| P-0006 | T-0002 | earnings | p=0.65 | 2027-01-15 | Micron's reported fiscal Q1 2027 revenue is above $63.0B (the high end of its $61.5B +/- $1.5B guidance) |
+| P-0007 | T-0002 | earnings | 64.5 [62, 68] USD billion | 2027-01-15 | Micron fiscal Q1 2027 reported revenue |
+| P-0008 | T-0002 | earnings | p=0.62 | 2027-01-15 | Micron's fiscal Q2 2027 revenue guidance midpoint, given with FQ1-27 results, is less than 8% above reported FQ1-27 revenue (including any guided decline) |
+| P-0009 | T-0002 | industry_trend | p=0.55 | 2027-01-31 | Micron's 10-Q for fiscal Q1 2027 discloses remaining performance obligations of $150B or more (vs ~$134B at 2026-09-03) |
+| P-0010 | T-0002 | industry_trend | p=0.35 | 2027-10-31 | In at least one of fiscal quarters FQ2-27, FQ3-27 or FQ4-27, Micron reports revenue lower than the preceding quarter |
+| P-0011 | T-0002 | industry_trend | p=0.50 | 2028-11-15 | Micron's fiscal 2028 gross profit (10-K) is lower than its fiscal 2027 gross profit, i.e. FY2027 is the peak year |
 
 ## Due now
 
@@ -48,11 +55,14 @@ Reason: Nothing reaches the 3.5 minimum. BSX (3.35) and MU (3.45) are closest; b
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 5 | 0 | - | - | - | - | - |
-| earnings | 3 | 0 | - | - | - | - | - |
-| industry_trend | 1 | 0 | - | - | - | - | - |
+| all | 11 | 0 | - | - | - | - | - |
+| earnings | 6 | 0 | - | - | - | - | - |
+| industry_trend | 4 | 0 | - | - | - | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
+| basis:base_rate | 3 | 0 | - | - | - | - | - |
+| basis:judgment | 2 | 0 | - | - | - | - | - |
 | basis:legacy_unstated | 3 | 0 | - | - | - | - | - |
+| view:W-01 | 6 | 0 | - | - | - | - | - |
 
 ### Selection, stability, theses, runs
 
@@ -67,37 +77,39 @@ Reason: Nothing reaches the 3.5 minimum. BSX (3.35) and MU (3.45) are closest; b
   "avg_holding_days_closed": null,
   "orders_cancelled_or_expired": 0,
   "thesis_revisions": 0,
-  "thesis_status_changes": 1
+  "thesis_status_changes": 2
  },
  "theses": {
   "by_status": {
-   "watch": 1
+   "watch": 2
   },
   "failure_reasons": {},
   "signals": 9,
-  "sources": 23,
-  "lessons": 3
+  "sources": 29,
+  "lessons": 4
  },
  "triage": {
-  "triages": 1,
-  "candidates_scored": 7,
-  "selected_avg_score": null,
-  "selected_outcomes": {},
+  "triages": 2,
+  "candidates_scored": 14,
+  "selected_avg_score": 3.65,
+  "selected_outcomes": {
+   "watch": 1
+  },
   "none_selected": 1
  },
  "runs": {
-  "runs": 1,
+  "runs": 2,
   "by_status": {
-   "ok": 1
+   "ok": 2
   },
   "usage_total": {
-   "api_sec": 40,
+   "api_sec": 47,
    "api_tencent": 1,
-   "api_yahoo": 6,
-   "deep_dives": 1,
+   "api_yahoo": 7,
+   "deep_dives": 2,
    "minutes": 75,
    "subagents": 4,
-   "web_searches": 62
+   "web_searches": 66
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
  }
@@ -109,8 +121,10 @@ Reason: Nothing reaches the 3.5 minimum. BSX (3.35) and MU (3.45) are closest; b
 - **L-0001 Never type a number into a record from memory** (2026-12-06): Every number written into the ledger or a note must be pasted from a tool output of the same session; a wrong price parenthetical was written into source E-0008 from memory and had to be corrected by E-0017. _Applies when: registering sources, theses, notes_
 - **L-0002 Search for the published sell-side version of your variant view before calling it a gap** (2026-12-06): Before claiming an expectation gap, explicitly search for broker upgrades/notes making the same argument and for how the stock traded on the relevant print. If a major broker has published the bull case and the stock has rallied off the low, treat the view as consensus. _Applies when: expectation-gap analysis, especially cyclical recovery theses_
 - **L-0003 Commodity processors: model the spread with blended input cost and never give the bear case the highest multiple** (2026-12-06): For margin-recovery theses in commodity processing: (1) test whether output price is cost-supported by the input (pass-through history) before assuming decoupling; (2) use blended contract+spot input cost at current, not prior-year, volumes; (3) include AROs and off-balance-sheet financing in EV; (4) the bear scenario must not carry a richer multiple than the base. _Applies when: fertilizer, chemicals, refining, metals processing; any scenario valuation_
+- **L-0004 Form the view before the data, not after** (2026-12-06): Deferring a candidate until its earnings report gives up the only edge a public-information investor has: doing the arithmetic early. Do the scoping work, write the view, and register predictions ahead of the event. _Applies when: A candidate or held thesis has a dated report or data release ahead and the temptation is to wait for it_
 
 ## Recent decisions
 
 - 2026-12-06 D-0001 no_action T-0001 MOS: No position. Probability-weighted return +6% on author's numbers, about -6% on the skeptic's; no informational edge on Hormuz/sulfur timing. Portfolio stays 100% cash.
 - 2026-12-06 D-0002 research S-0005 NAND vs DRAM (MU): Next deep-dive candidate after Micron's fiscal Q1 report; sector in a 34% drawdown with a company-specific (Nvidia) shock - possible indiscriminate selling.
+- 2026-12-06 D-0003 watch T-0002: MU at $727 already discounts roughly a 60% memory price fall, about where contract floors sit (own arithmetic from E-0024/E-0025). Expected 24-month return ~+3%: no margin of safety, so no order. Six predictions (P-0006..P-0011) registered before the fiscal Q1 report to test worldview belief W-01. Supersedes the wait-for-the-print stance in D-0002.

@@ -30,3 +30,9 @@ description: Monthly investment post-mortem for the Agentic Equity Fund - scorec
 7. Write `research/reviews/monthly-<YYYY-MM>.md`; `fund note monthly <YYYY-MM> ... --summary ...`;
    `fund run end ...`; `fund render`; `fund verify`; commit `run: monthly <YYYY-MM> - ...`; push; notify the
    owner with the headline numbers.
+
+
+## Worldview check
+For each belief in `research/worldview.md`: read its `view:W-xx` line in `fund eval`, state whether resolved
+predictions support it, revise its confidence in the log, and retire beliefs that forecast worse than chance
+(record a lesson). Pick next month's two "Open questions" to turn into beliefs.

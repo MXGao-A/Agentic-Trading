@@ -1,5 +1,5 @@
 {"_comment": "binary: prob. numeric: estimate + low/high = 80% interval + unit. category: industry_trend | earnings | stock_relative | event | other",
- "thesis": "T-0001", "category": "earnings", "kind": "binary",
+ "thesis": "T-0001", "view": "W-01 (optional: the worldview belief this tests)", "category": "earnings", "kind": "binary",
  "statement": "Unambiguous, observable statement with threshold and period",
  "prob": 0.65,
  "prob_basis": {"type": "base_rate", "reference_class": "...", "frequency": 0.6, "adjustment": "...", "evidence": ["E-0001"]},

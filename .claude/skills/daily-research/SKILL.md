@@ -52,12 +52,21 @@ scan does not collapse onto whatever is in the headlines. Lenses: `lens-themes`,
   `next_step` research|monitor|drop and why. 0-5 signals a day is normal. Log rejected ideas too (`drop`) -
   they are needed later to judge whether rejecting was right.
 
+## 4b. Worldview: form views before the data
+Read `research/worldview.md`. (a) For each belief, ask what today's evidence does to it; append to its log if it
+moved. (b) Look at the next 3 weeks of dated events (earnings, data releases) touching a belief, a watch thesis or
+a `research` signal: for each, do the arithmetic now and register predictions (`"view": "W-xx"`) before the event.
+(c) Once a week at most, take the top "Open question" and do enough primary work to either write a belief or
+record why no view is possible yet. Re-register the file with `fund note worldview worldview research/worldview.md`.
+
 ## 5. Triage, then deep dive (at most one per day, often none)
 Choosing what to research is itself a recorded, scored decision. Whenever a deep dive is being considered, record
 `fund add triage` (template `docs/templates/triage.json`) covering every open `research` signal and reopened
 `watch` thesis: score each 1-5 on gap_size, edge, verifiability, time_to_evidence and downside, with a one-line
 reason per score (weights and the minimum total are in `fund/registry.py` / `fund/config.py`). Score from evidence
 in hand; if a score would be a guess, do the cheap check first (`fund snapshot`, one filing, one search).
+`edge` scores what our own work can establish before the data is published - never score it low, or defer a
+candidate, because "the print will tell us".
 The registry only accepts the top-scoring candidate, and only if it reaches the minimum; otherwise select `null`
 ("nothing clears the bar") and do no deep dive. Then run the `deep-dive` skill on the selected candidate; the
 thesis record must cite the triage id. Re-triage when new evidence changes a score - do not edit old triages.

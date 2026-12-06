@@ -54,6 +54,12 @@ def predictions_by_category(st) -> dict:
         if p["kind"] == "binary":
             basis["basis:" + (p.get("prob_basis") or {}).get("type", "legacy_unstated")].append(p)
     out.update({k: prediction_stats(ps) for k, ps in sorted(basis.items())})
+    # how well does each worldview belief (research/worldview.md) forecast?
+    views = defaultdict(list)
+    for p in st.predictions.values():
+        if p.get("view"):
+            views["view:" + p["view"]].append(p)
+    out.update({k: prediction_stats(ps) for k, ps in sorted(views.items())})
     return out
 
 

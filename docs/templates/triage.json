@@ -3,7 +3,7 @@
  "candidates": [
   {"ref": "S-0001", "scores": {
     "gap_size": {"score": 3, "why": "how far our view could differ from what the price implies, in a named line item"},
-    "edge": {"score": 2, "why": "why we would be right where the market is wrong; 1 = widely published view"},
+    "edge": {"score": 2, "why": "what our own work (model, base rate, primary documents) can establish before the data is out; 1 = we could only repeat a published view. 'Wait for the print' is not a reason"},
     "verifiability": {"score": 4, "why": "which primary sources we can actually reach"},
     "time_to_evidence": {"score": 4, "why": "next dated evidence and when"},
     "downside": {"score": 3, "why": "5 = limited loss if wrong; 1 = levered / fragile"}}}

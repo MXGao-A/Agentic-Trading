@@ -29,14 +29,15 @@ FAILURE_REASONS = {
 }
 TRADE_ACTIONS = {"buy", "add", "reduce", "exit"}
 NON_TRADE_ACTIONS = {"watch", "research", "hold", "no_action"}
-NOTE_KINDS = {"industry", "company", "daily", "weekly", "monthly", "resource"}
+NOTE_KINDS = {"industry", "company", "daily", "weekly", "monthly", "resource", "worldview"}
 RUN_KINDS = {"daily", "weekly", "monthly", "adhoc"}
 LOGIC_STATES = {"intact", "strengthened", "weakened", "broken"}
 
 # Triage: how a candidate is chosen for a deep dive. Scores are 1-5, each with a written reason.
 TRIAGE_CRITERIA = {
     "gap_size": 0.30,         # how large the difference between our view and the price-implied view could be
-    "edge": 0.25,             # do we have an analytical/informational reason to be right where the market is wrong
+    "edge": 0.25,             # can OUR OWN work (models, base rates, reading primary documents) produce a differentiated,
+                              # checkable view BEFORE the data is published? "Wait for the print" is never a reason for a low score
     "verifiability": 0.20,    # can the key claims be checked against primary data we can actually reach
     "time_to_evidence": 0.10, # how soon dated, observable evidence arrives (5 = within 3 months)
     "downside": 0.15,         # 5 = limited loss if wrong (balance sheet, valuation support), 1 = fragile
@@ -179,6 +180,8 @@ def v_prediction(b, st, today):
         raise Invalid("resolve_by must be in the future")
     if b.get("thesis"):
         _refs(st, [b["thesis"]], "thesis", "T")
+    if b.get("view") and not re.fullmatch(r"W-\d{2,}", str(b["view"])):
+        raise Invalid("view must be a worldview belief id like W-01 (see research/worldview.md)")
     if b["kind"] == "binary":
         p = b.get("prob")
         if not isinstance(p, (int, float)) or not 0 < p < 1:

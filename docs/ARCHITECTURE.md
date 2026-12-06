@@ -65,3 +65,10 @@
 13. ~~Skeptic 看不到关联预测~~ 已修复：`fund show T-xxxx` 现在一并显示该逻辑的预测。
 14. **评分与概率依据让判断可追溯，但没有让判断变客观**：triage 的 1-5 分和“基准率的调整幅度”仍是研究员的判断；权重（0.30/0.25/0.20/0.15/0.10）和 3.5 分门槛是先验设定，未经数据校准，月度复盘在积累约 10 个已了结案例后才有依据调整。
 15. **首轮的 T-0001 及 P-0001..P-0005 登记于新规则之前**，没有评分记录和概率依据；评分卡把它们归为 `basis:legacy_unstated`。T-0001 若要修订，必须补齐概率依据。
+
+
+## Worldview layer (added 2026-12-06)
+`research/worldview.md` sits above theses: explicit, probabilistic beliefs about how industries change, each tested
+by predictions tagged `view: W-xx` and scored separately in `fund eval`. The agent itself does not learn between
+runs; what accumulates is this file, the industry files and the scored record. Limitation: feedback is slow
+(months to years) and the sample per belief is small, so early scores say little.

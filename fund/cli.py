@@ -424,7 +424,7 @@ def main(argv=None):
     p = cmd("add", c_add, "record a source|signal|triage|thesis|review|prediction|checkin|lesson|decision (JSON)")
     p.add_argument("type", choices=["source", "signal", "triage", "thesis", "review", "prediction", "checkin", "lesson", "decision"])
     p.add_argument("--file"); p.add_argument("--json")
-    p = cmd("note", c_note, "register a research note file (industry/company/daily/weekly/monthly)")
+    p = cmd("note", c_note, "register a research note file (industry/company/daily/weekly/monthly/worldview)")
     p.add_argument("kind"); p.add_argument("subject"); p.add_argument("path"); p.add_argument("--summary", required=True)
     p = cmd("revise", c_revise, "new version of a thesis (JSON of changed fields); old versions are kept")
     p.add_argument("thesis"); p.add_argument("--file"); p.add_argument("--json"); p.add_argument("--reason", required=True)

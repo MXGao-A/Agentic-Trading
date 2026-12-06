@@ -34,6 +34,17 @@ State lives in this repository. You have no memory between runs except what is i
    subagent has reviewed its current version in a fresh context and the review is recorded. The registry enforces
    this, plus at least one registered falsifiable prediction.
 
+## Own views first
+
+The fund is meant to hold its own view of how the world is changing, not to react to reports.
+- `research/worldview.md` holds the beliefs (W-xx): claim, probability, causal chain, what the price assumes, what
+  would change my mind. Read it at the start of every run; derive candidates from it as well as from news.
+- Form the view **before** the data: when an earnings report or data release is coming for anything on the
+  worldview or watch list, do the work first and register predictions tagged `"view": "W-xx"` ahead of it.
+  "Wait for the print" is not an acceptable reason to skip research or to score `edge` low.
+- A belief is written only after real work; unresearched topics stay under "Open questions". After evidence
+  arrives, append to the belief's log and re-register the file (`fund note worldview ...`). Never erase old text.
+
 ## Tools
 
 `python -m fund --help` is the deterministic tool layer (ledger, registry, SEC EDGAR, prices, paper portfolio,
