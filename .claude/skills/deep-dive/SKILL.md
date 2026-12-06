@@ -34,7 +34,8 @@ decision. Prefer primary documents. Budget ~15 searches plus filings.
    deadline and a named resolution source, with honest probabilities / 80% intervals. Then
    `fund note company <TICKER> research/companies/<TICKER>.md --summary ...`.
 9. **Skeptic**: launch the `skeptic` agent with only: "Review thesis T-xxxx in /path/to/repo." Do not pass your
-   conclusions. Register the new sources it found, then record its JSON with `fund add review`. If `revise`:
+   conclusions. (If the `skeptic` agent type is not registered in this session - agent definitions load at
+   session start - launch a `general-purpose` agent and tell it to read `.claude/agents/skeptic.md` and act as it.) Register the new sources it found, then record its JSON with `fund add review`. If `revise`:
    fix what is fixable (`fund revise`), then request a *new* review of the new version. If `reject`:
    `fund status T-xxxx rejected --reason ...`. Do not argue the verdict away; one re-review per day at most.
 10. **Decide** per the daily cycle step 6. Activation: `fund status T-xxxx active --reason ...`.

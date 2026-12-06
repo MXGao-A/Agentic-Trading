@@ -30,3 +30,14 @@
 2. **（可选，免费）补齐一致预期/电话会纪要缺口**：注册 Finnhub（finnhub.io/register，60 次/分钟）或 Alpha Vantage（25 次/天）的免费 Key，告诉 Claude“我要添加 Finnhub key”，它会弹出安全表单保存（Key 不进入对话和仓库）。
 3. **（可选，付费，需你明确授权）** FMP / financialdatasets.ai 等可提供纪要与预期数据；系统不会自行购买。
 4. **实盘**：不在第一阶段范围内。
+
+## 当前定时任务（2026-12-06 创建）
+
+| 任务 | 时间 | 内容 |
+|---|---|---|
+| Agentic Equity Fund - daily research | 周一至周五 18:47 美东时间 | `daily-research` 技能全流程 |
+| Agentic Equity Fund - weekly and monthly review | 周六 10:23 美东时间 | `weekly-review`；每月第一个周六追加 `monthly-review` |
+
+两个任务都绑定在创建它们的这个云端会话上（唤醒同一会话继续执行），因此始终推送到同一分支 `claude/wonderful-feynman-d2aria`，状态连续。
+代价：依赖该会话长期存在；若会话被归档，需要在新会话中重新创建定时任务（仓库状态不受影响）。
+备选方案：把分支合并到 `main` 后改为“每次触发新建会话”，可获得更干净的上下文和系统级完成通知，但需要所有者决定合并策略。
