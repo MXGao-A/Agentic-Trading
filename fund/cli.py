@@ -194,7 +194,10 @@ def c_due(L, a):
 
 def c_show(L, a):
     st = State(L)
-    for pool in (st.theses, st.predictions, st.sources, st.signals, st.lessons):
+    if a.id in st.theses:  # a thesis is shown with its predictions, so a reviewer sees what is falsifiable
+        preds = [p for p in st.predictions.values() if p.get("thesis") == a.id]
+        return _out(dict(st.theses[a.id], predictions=preds))
+    for pool in (st.predictions, st.sources, st.signals, st.lessons, st.triages):
         if a.id in pool:
             return _out(pool[a.id])
     hits = [e for e in L.events if e.get("id") == a.id]
@@ -276,6 +279,15 @@ def render(L) -> str:
         ci = t["checkins"][-1] if t["checkins"] else None
         o.append(f"| {t['id']} | {t['ticker']} | {t['status']} | {t['version']} | {State.expected_return(t):+.0f}% | "
                  f"{t['horizon_months']}m | {t['next_review']} | {(ci['date'] + ' ' + ci['logic']) if ci else '-'} | {t['title']} |")
+    if st.triages:
+        g = list(st.triages.values())[-1]
+        o += ["", f"## Latest triage ({g['id']}, {g['date']})", "", "| Candidate | " + " | ".join(registry.TRIAGE_CRITERIA) + " | Total | Selected |",
+              "|---|" + "---|" * (len(registry.TRIAGE_CRITERIA) + 2)]
+        for c in sorted(g["candidates"], key=lambda c: -c["total"]):
+            title = (st.signals.get(c["ref"]) or st.theses.get(c["ref"]))["title"]
+            o.append(f"| {c['ref']} {title} | " + " | ".join(str(c["scores"][k]["score"]) for k in registry.TRIAGE_CRITERIA)
+                     + f" | {c['total']} | {'yes' if c['ref'] == g['selected'] else ''} |")
+        o += ["", f"Reason: {g['reason']}"]
     o += ["", "## Open predictions", "", "| ID | Thesis | Category | Forecast | Resolve by | Statement |", "|---|---|---|---|---|---|"]
     for p in st.predictions.values():
         if not p["resolution"]:
@@ -292,7 +304,7 @@ def render(L) -> str:
     if cal:
         o += ["", "Calibration: " + "; ".join(f"{c['bucket']}: forecast {c['mean_forecast']} vs realised {c['realised_freq']} (n={c['n']})" for c in cal)]
     o += ["", "### Selection, stability, theses, runs", "", "```json",
-          json.dumps({k: sc[k] for k in ("selection", "stability", "theses", "runs")}, indent=1, ensure_ascii=False), "```"]
+          json.dumps({k: sc[k] for k in ("selection", "stability", "theses", "triage", "runs")}, indent=1, ensure_ascii=False), "```"]
     if st.lessons:
         o += ["", "## Lessons", ""] + [f"- **{l['id']} {l['title']}** ({l['date']}): {l['lesson']} _Applies when: {l['applies_when']}_"
                                        for l in st.lessons.values()]
@@ -409,8 +421,8 @@ def main(argv=None):
         return p
 
     cmd("init", c_init, "create the paper portfolio")
-    p = cmd("add", c_add, "record a source|signal|thesis|review|prediction|checkin|lesson|decision (JSON)")
-    p.add_argument("type", choices=["source", "signal", "thesis", "review", "prediction", "checkin", "lesson", "decision"])
+    p = cmd("add", c_add, "record a source|signal|triage|thesis|review|prediction|checkin|lesson|decision (JSON)")
+    p.add_argument("type", choices=["source", "signal", "triage", "thesis", "review", "prediction", "checkin", "lesson", "decision"])
     p.add_argument("--file"); p.add_argument("--json")
     p = cmd("note", c_note, "register a research note file (industry/company/daily/weekly/monthly)")
     p.add_argument("kind"); p.add_argument("subject"); p.add_argument("path"); p.add_argument("--summary", required=True)

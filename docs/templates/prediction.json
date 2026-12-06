@@ -2,4 +2,5 @@
  "thesis": "T-0001", "category": "earnings", "kind": "binary",
  "statement": "Unambiguous, observable statement with threshold and period",
  "prob": 0.65,
+ "prob_basis": {"type": "base_rate", "reference_class": "...", "frequency": 0.6, "adjustment": "...", "evidence": ["E-0001"]},
  "resolve_by": "YYYY-MM-DD", "resolution_source": "exact document / data series that will decide it"}

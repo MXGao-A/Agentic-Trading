@@ -23,6 +23,7 @@ CALENDAR_SYMBOL = "SPY"          # its bars define the trading calendar
 # --- research gates --------------------------------------------------------
 HORIZON_MONTHS = (3, 36)
 REVIEW_MAX_GAP_DAYS = 45         # next_review may not be further out than this
+TRIAGE_MIN_SCORE = 3.5           # weighted 1-5 score a candidate needs to earn a deep dive
 
 # --- per-run budget (soft limits the agent must respect and report) --------
 BUDGET = {

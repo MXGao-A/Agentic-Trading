@@ -48,7 +48,29 @@ def predictions_by_category(st) -> dict:
         groups[p["category"]].append(p)
     out = {"all": prediction_stats(list(st.predictions.values()))}
     out.update({c: prediction_stats(ps) for c, ps in sorted(groups.items())})
+    # does anchoring on a base rate forecast better than plain judgment?
+    basis = defaultdict(list)
+    for p in st.predictions.values():
+        if p["kind"] == "binary":
+            basis["basis:" + (p.get("prob_basis") or {}).get("type", "legacy_unstated")].append(p)
+    out.update({k: prediction_stats(ps) for k, ps in sorted(basis.items())})
     return out
+
+
+def triage_stats(st) -> dict:
+    """Were the ideas we scored highest the ones that held up? (Filled in as theses resolve.)"""
+    rows = []
+    for g in st.triages.values():
+        for c in g["candidates"]:
+            ths = [t for t in st.theses.values() if t.get("triage") == g["id"]] if c["ref"] == g["selected"] else []
+            rows.append({"triage": g["id"], "date": g["date"], "ref": c["ref"], "total": c["total"],
+                         "selected": c["ref"] == g["selected"],
+                         "thesis_status": ths[0]["status"] if ths else None})
+    sel = [r for r in rows if r["selected"]]
+    return {"triages": len(st.triages), "candidates_scored": len(rows),
+            "selected_avg_score": round(sum(r["total"] for r in sel) / len(sel), 2) if sel else None,
+            "selected_outcomes": dict(Counter(r["thesis_status"] or "no thesis yet" for r in sel)),
+            "none_selected": sum(1 for g in st.triages.values() if g["selected"] is None)}
 
 
 def _max_drawdown(values):
@@ -161,4 +183,4 @@ def scorecard(st, book) -> dict:
     rows = position_stats(book)
     return {"predictions": predictions_by_category(st), "portfolio": portfolio_stats(book),
             "positions": rows, "selection": selection_stats(rows), "stability": stability_stats(st, book),
-            "theses": thesis_stats(st), "runs": run_stats(st)}
+            "theses": thesis_stats(st), "triage": triage_stats(st), "runs": run_stats(st)}

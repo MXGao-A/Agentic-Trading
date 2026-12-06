@@ -17,7 +17,7 @@ ET = ZoneInfo("America/New_York")  # all dates are US market dates
 ID_PREFIX = {
     "source": "E", "signal": "S", "thesis": "T", "review": "R",
     "prediction": "P", "checkin": "C", "lesson": "L", "order": "O",
-    "decision": "D", "note": "N",
+    "decision": "D", "note": "N", "triage": "G",
 }
 
 

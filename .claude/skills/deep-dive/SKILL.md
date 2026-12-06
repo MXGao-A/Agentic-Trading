@@ -26,10 +26,19 @@ decision. Prefer primary documents. Budget ~15 searches plus filings.
    reopen it.
 6. **Scenarios**: bull / base / bear with probabilities summing to 1, each with operating assumptions, a value
    per share and the method, and total return % over the horizon from the current price (`fund price`). Compute
-   with Python. The bear case must be a real bad case, not "slightly less good".
+   with Python. The bear case must be a real bad case, not "slightly less good", and must not carry a richer
+   multiple than the base case.
+   **Every probability needs a `prob_basis`** (scenarios and binary predictions alike). Try for a base rate first:
+   define a reference class of comparable past situations (e.g. "commodity input-cost spikes that reversed
+   within 12 months", "third guidance cut in a year: next-12-month relative return", "FDA approvals after a
+   positive adcom"), count how often the outcome occurred - from data you can compute (`fund facts`, `fund bars`,
+   EDGAR full-text search) or a cited study/source - and state the adjustment you make for this case and why.
+   Record `{"type": "base_rate", "reference_class", "frequency", "adjustment", "evidence" or "computed_from"}`.
+   Only if no usable reference class exists, record `{"type": "judgment", "why_no_base_rate": ...}` - and say so
+   plainly in the note. Do not invent a frequency; a made-up base rate is fabrication.
 7. **Tracking plan**: leading indicators (where published, how often, what confirms / refutes), dated catalysts
    (`lens-catalyst-calendar`, `lens-earnings-preview`), explicit invalidation conditions, next_review date.
-8. **Register**: sources -> `fund add thesis --file` (template `docs/templates/thesis.json`) -> predictions
+8. **Register**: sources -> `fund add thesis --file` (template `docs/templates/thesis.json`; must cite the `triage` id that selected it) -> predictions
    (`docs/templates/prediction.json`): at least one industry-trend or company-earnings prediction with a hard
    deadline and a named resolution source, with honest probabilities / 80% intervals. Then
    `fund note company <TICKER> research/companies/<TICKER>.md --summary ...`.

@@ -1,0 +1,14 @@
+{
+ "_comment": "scores are integers 1-5 with a reason. weights: gap_size .30, edge .25, verifiability .20, downside .15, time_to_evidence .10. selected must be the top scorer and reach the minimum total (3.5), else null.",
+ "candidates": [
+  {"ref": "S-0001", "scores": {
+    "gap_size": {"score": 3, "why": "how far our view could differ from what the price implies, in a named line item"},
+    "edge": {"score": 2, "why": "why we would be right where the market is wrong; 1 = widely published view"},
+    "verifiability": {"score": 4, "why": "which primary sources we can actually reach"},
+    "time_to_evidence": {"score": 4, "why": "next dated evidence and when"},
+    "downside": {"score": 3, "why": "5 = limited loss if wrong; 1 = levered / fragile"}}}
+ ],
+ "selected": null,
+ "reason": "why this one, or why nothing clears the bar",
+ "override_reason": "only if selecting something that is not the top scorer or is below the minimum"
+}

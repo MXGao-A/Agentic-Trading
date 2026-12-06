@@ -17,6 +17,11 @@ description: Monthly investment post-mortem for the Agentic Equity Fund - scorec
 4. **Re-underwrite holdings**: for each held position run `expectation-gap` again at today's price and launch
    the `skeptic` on the current thesis version; record review and check-in. Reduce/exit where the gap has
    closed or the thesis weakened.
+4b. **Is the framework itself working?** From `fund eval`: (a) `triage` - did higher-scored candidates produce
+   theses that held up (active/realized) more often than lower-scored ones were later vindicated? Which criterion
+   was most often mis-scored? Propose weight changes only with evidence from at least ~10 resolved cases.
+   (b) `basis:base_rate` vs `basis:judgment` - compare Brier scores and calibration. If judgment-only forecasts
+   are worse, tighten the habit of finding reference classes; if base rates are no better, say so.
 5. **Lessons**: extract 1-3 reusable lessons with `fund add lesson` (what happened, the general rule, when it
    applies, tags for retrieval). Prefer lessons about process and judgement over one-off facts. Check earlier
    lessons: are they being applied? Did any prove wrong?

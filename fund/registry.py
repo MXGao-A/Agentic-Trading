@@ -33,6 +33,16 @@ NOTE_KINDS = {"industry", "company", "daily", "weekly", "monthly", "resource"}
 RUN_KINDS = {"daily", "weekly", "monthly", "adhoc"}
 LOGIC_STATES = {"intact", "strengthened", "weakened", "broken"}
 
+# Triage: how a candidate is chosen for a deep dive. Scores are 1-5, each with a written reason.
+TRIAGE_CRITERIA = {
+    "gap_size": 0.30,         # how large the difference between our view and the price-implied view could be
+    "edge": 0.25,             # do we have an analytical/informational reason to be right where the market is wrong
+    "verifiability": 0.20,    # can the key claims be checked against primary data we can actually reach
+    "time_to_evidence": 0.10, # how soon dated, observable evidence arrives (5 = within 3 months)
+    "downside": 0.15,         # 5 = limited loss if wrong (balance sheet, valuation support), 1 = fragile
+}
+BASIS_TYPES = {"base_rate", "judgment"}
+
 
 class Invalid(Exception):
     pass
@@ -57,6 +67,26 @@ def _review_date(s, today):
     limit = (dt.date.fromisoformat(today) + dt.timedelta(days=config.REVIEW_MAX_GAP_DAYS)).isoformat()
     if not today < s <= limit:
         raise Invalid(f"next_review must be after today and within {config.REVIEW_MAX_GAP_DAYS} days")
+
+
+def _basis(b, st, field):
+    """A probability must say what it rests on: a reference class with a frequency, or plain judgment."""
+    pb = b.get("prob_basis")
+    if not isinstance(pb, dict) or pb.get("type") not in BASIS_TYPES:
+        raise Invalid(f"{field}: prob_basis.type must be one of {sorted(BASIS_TYPES)}")
+    if pb["type"] == "base_rate":
+        _need(pb, "reference_class", "frequency", "adjustment")
+        if not isinstance(pb["frequency"], (int, float)) or not 0 <= pb["frequency"] <= 1:
+            raise Invalid(f"{field}: prob_basis.frequency must be a number between 0 and 1")
+        if not pb.get("evidence") and not pb.get("computed_from"):
+            raise Invalid(f"{field}: a base rate needs evidence ids or computed_from (how it was computed)")
+        _refs(st, pb.get("evidence"), f"{field}.prob_basis.evidence")
+    else:
+        _need(pb, "why_no_base_rate")
+
+
+def triage_total(scores: dict) -> float:
+    return round(sum(TRIAGE_CRITERIA[k] * scores[k]["score"] for k in TRIAGE_CRITERIA), 2)
 
 
 def _refs(state, ids, field, prefix="E"):
@@ -85,7 +115,7 @@ def v_signal(b, st, today):
         raise Invalid("next_step must be research|monitor|drop")
 
 
-def v_thesis(b, st, today):
+def v_thesis(b, st, today, new=True):
     _need(b, "title", "ticker", "name", "industry", "benchmark", "horizon_months", "summary",
           "what_is_changing", "causal_chain", "market_expectation", "expectation_gap", "valuation",
           "fundamentals", "scenarios", "leading_indicators", "catalysts", "invalidation", "next_review")
@@ -111,12 +141,19 @@ def v_thesis(b, st, today):
         _need(s, "assumptions")
         if not isinstance(s.get("prob"), (int, float)) or not isinstance(s.get("return_pct"), (int, float)):
             raise Invalid(f"scenario {k} needs numeric prob and return_pct")
+        _basis(s, st, f"scenario {k}")
     if abs(sum(s["prob"] for s in sc.values()) - 1) > 0.011:
         raise Invalid("scenario probabilities must sum to 1")
     if not sc["bull"]["return_pct"] >= sc["base"]["return_pct"] >= sc["bear"]["return_pct"]:
         raise Invalid("scenario returns must be ordered bull >= base >= bear")
     for i, li in enumerate(b["leading_indicators"], 1):
         _need(li, "name", "source", "confirms", "refutes")
+    if new:  # a new thesis must come out of a recorded, scored triage that selected it
+        tr = st.triages.get(b.get("triage"))
+        if not tr:
+            raise Invalid("thesis needs `triage`: the id (G-xxxx) of the triage record that selected this idea")
+        if tr["selected"] is None:
+            raise Invalid(f"{b['triage']} selected nothing; record a new triage")
 
 
 def v_review(b, st, today):
@@ -146,6 +183,7 @@ def v_prediction(b, st, today):
         p = b.get("prob")
         if not isinstance(p, (int, float)) or not 0 < p < 1:
             raise Invalid("binary prediction needs 0 < prob < 1")
+        _basis(b, st, "prediction")
     elif b["kind"] == "numeric":
         _need(b, "unit")
         for k in ("estimate", "low", "high"):
@@ -182,6 +220,34 @@ def v_checkin(b, st, today):
     _refs(st, b.get("evidence"), "evidence")
 
 
+def v_triage(b, st, today):
+    _need(b, "candidates", "reason")
+    if "selected" not in b:
+        raise Invalid("triage needs `selected` (a candidate ref, or null for 'nothing clears the bar')")
+    refs = []
+    for i, c in enumerate(b["candidates"], 1):
+        _need(c, "ref", "scores")
+        if c["ref"] not in st.signals and c["ref"] not in st.theses:
+            raise Invalid(f"candidates[{i}].ref must be a registered signal or thesis id")
+        if set(c["scores"]) != set(TRIAGE_CRITERIA):
+            raise Invalid(f"candidates[{i}].scores must have exactly {sorted(TRIAGE_CRITERIA)}")
+        for k, v in c["scores"].items():
+            if not isinstance(v, dict) or v.get("score") not in (1, 2, 3, 4, 5) or not v.get("why"):
+                raise Invalid(f"candidates[{i}].scores.{k} needs an integer score 1-5 and a `why`")
+        refs.append(c["ref"])
+    if len(set(refs)) != len(refs):
+        raise Invalid("duplicate candidate refs")
+    if b["selected"] is not None:
+        if b["selected"] not in refs:
+            raise Invalid("selected must be one of the candidates")
+        totals = {c["ref"]: triage_total(c["scores"]) for c in b["candidates"]}
+        if totals[b["selected"]] < max(totals.values()) and not b.get("override_reason"):
+            raise Invalid("selected is not the top-scoring candidate; add override_reason or re-score")
+        if totals[b["selected"]] < config.TRIAGE_MIN_SCORE and not b.get("override_reason"):
+            raise Invalid(f"selected scores {totals[b['selected']]} < {config.TRIAGE_MIN_SCORE}: nothing clears the "
+                          "bar - set selected to null, or add override_reason")
+
+
 def v_lesson(b, st, today):
     _need(b, "title", "lesson", "derived_from", "applies_when", "tags")
 
@@ -200,7 +266,7 @@ def v_note(b, st, today):
 
 VALIDATORS = {"source": v_source, "signal": v_signal, "thesis": v_thesis, "review": v_review,
               "prediction": v_prediction, "resolution": v_resolution, "checkin": v_checkin,
-              "lesson": v_lesson, "decision": v_decision, "note": v_note}
+              "lesson": v_lesson, "decision": v_decision, "note": v_note, "triage": v_triage}
 
 
 # -- state --------------------------------------------------------------------
@@ -211,6 +277,7 @@ class State:
         self.sources, self.signals, self.theses = {}, {}, {}
         self.predictions, self.lessons = {}, {}
         self.decisions, self.notes, self.runs = [], [], []
+        self.triages = {}
         for e in ledger.events:
             t, b = e["type"], e["body"]
             if t == "source":
@@ -243,6 +310,9 @@ class State:
                 self.lessons[e["id"]] = dict(b, id=e["id"], date=e["date"])
             elif t == "decision":
                 self.decisions.append(dict(b, id=e["id"], date=e["date"]))
+            elif t == "triage":
+                cands = [dict(c, total=triage_total(c["scores"])) for c in b["candidates"]]
+                self.triages[e["id"]] = dict(b, candidates=cands, id=e["id"], date=e["date"])
             elif t == "note":
                 self.notes.append(dict(b, id=e["id"], date=e["date"]))
             elif t in ("run_start", "run_end"):
@@ -271,7 +341,7 @@ def revise_thesis(ledger, tid: str, changes: dict, reason: str, today: str):
         raise Invalid("a revision needs a reason")
     merged = {k: v for k, v in th.items()}
     merged.update(changes)
-    v_thesis(merged, st, today)
+    v_thesis(merged, st, today, new=False)
     return ledger.append("thesis_revision", {"thesis": tid, "changes": changes, "reason": reason}, date=today)
 
 

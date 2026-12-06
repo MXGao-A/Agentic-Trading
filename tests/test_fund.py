@@ -51,8 +51,24 @@ def source(L, day=T0):
                                       "published": "2025-12-01", "kind": "filing", "summary": "revenue grew"}, day)["id"]
 
 
-def thesis_body(src, ticker="ACME", next_review="2026-01-20"):
+JUDG = {"type": "judgment", "why_no_base_rate": "no comparable reference class found"}
+BASE = {"type": "base_rate", "reference_class": "capacity-closure upcycles since 2000", "frequency": 0.5,
+        "adjustment": "none", "computed_from": "counted 6 of 12 episodes in industry note"}
+
+
+def triage(L, day=T0, ticker="ACME"):
+    """Register a signal and a scored triage that selects it; returns the triage id."""
+    src = source(L, day)
+    sig = registry.add(L, "signal", {"title": f"{ticker} supply", "industry": "widgets", "observation": "o",
+                                     "why_it_matters": "w", "evidence": [src], "next_step": "research"}, day)["id"]
+    scores = {k: {"score": 4, "why": "w"} for k in registry.TRIAGE_CRITERIA}
+    return registry.add(L, "triage", {"candidates": [{"ref": sig, "scores": scores}], "selected": sig,
+                                      "reason": "only candidate"}, day)["id"]
+
+
+def thesis_body(src, ticker="ACME", next_review="2026-01-20", tri=None):
     return {
+        "triage": tri,
         "title": "Supply is tighter than priced", "ticker": ticker, "name": "Acme Corp", "industry": "widgets",
         "benchmark": "XLK", "horizon_months": 18, "summary": "s", "what_is_changing": "capacity exits",
         "causal_chain": [{"step": "capacity closed", "type": "fact", "evidence": [src]},
@@ -63,9 +79,9 @@ def thesis_body(src, ticker="ACME", next_review="2026-01-20"):
         "valuation": {"method": "P/E on normalised EPS", "price_at_analysis": 50.0, "price_date": T0, "summary": "12x"},
         "fundamentals": {"business_model": "b", "moat": "m", "earnings_elasticity": "e", "financial_quality": "f",
                          "management": "g"},
-        "scenarios": {"bull": {"prob": 0.25, "return_pct": 80, "assumptions": "a"},
-                      "base": {"prob": 0.5, "return_pct": 25, "assumptions": "a"},
-                      "bear": {"prob": 0.25, "return_pct": -35, "assumptions": "a"}},
+        "scenarios": {"bull": {"prob": 0.25, "return_pct": 80, "assumptions": "a", "prob_basis": JUDG},
+                      "base": {"prob": 0.5, "return_pct": 25, "assumptions": "a", "prob_basis": BASE},
+                      "bear": {"prob": 0.25, "return_pct": -35, "assumptions": "a", "prob_basis": JUDG}},
         "leading_indicators": [{"name": "spot price", "source": "trade press", "confirms": "up", "refutes": "down"}],
         "catalysts": [{"event": "Q2 earnings", "expected_date": "2026-07"}],
         "invalidation": ["capacity restarts"], "next_review": next_review}
@@ -79,7 +95,7 @@ def review_body(tid, verdict="pass"):
 
 def pred_body(tid=None, prob=0.7, cat="earnings"):
     b = {"category": cat, "statement": "FY26 revenue > $1bn", "kind": "binary", "prob": prob,
-         "resolve_by": "2027-03-01", "resolution_source": "10-K"}
+         "resolve_by": "2027-03-01", "resolution_source": "10-K", "prob_basis": JUDG}
     if tid:
         b["thesis"] = tid
     return b
@@ -95,7 +111,7 @@ class Base(unittest.TestCase):
 
     def active_thesis(self, ticker="ACME", day=T0):
         src = source(self.L, day)
-        tid = registry.add(self.L, "thesis", thesis_body(src, ticker), day)["id"]
+        tid = registry.add(self.L, "thesis", thesis_body(src, ticker, tri=triage(self.L, day, ticker)), day)["id"]
         registry.add(self.L, "prediction", pred_body(tid), day)
         registry.add(self.L, "review", review_body(tid), day)
         registry.set_status(self.L, tid, "active", "passed review", day)
@@ -126,7 +142,7 @@ class RegistryTests(Base):
             registry.add(self.L, "source", {"url": "https://x", "title": "t", "publisher": "p", "kind": "news",
                                             "summary": "s"}, T0)  # no published date
         src = source(self.L)
-        body = thesis_body(src)
+        body = thesis_body(src, tri=triage(self.L))
         body["causal_chain"][0]["evidence"] = []
         with self.assertRaises(Invalid):
             registry.add(self.L, "thesis", body, T0)
@@ -135,21 +151,24 @@ class RegistryTests(Base):
             registry.add(self.L, "thesis", body, T0)
 
     def test_thesis_requires_scenarios_and_falsifiers(self):
-        src = source(self.L)
+        src, tri = source(self.L), triage(self.L)
         for mutate in (lambda b: b["scenarios"]["bull"].update(prob=0.5),
+                       lambda b: b["scenarios"]["base"].pop("prob_basis"),
+                       lambda b: b["scenarios"]["base"].update(prob_basis={"type": "base_rate", "reference_class": "x"}),
+                       lambda b: b.update(triage=None),
                        lambda b: b.pop("invalidation"),
                        lambda b: b.pop("leading_indicators"),
                        lambda b: b.pop("market_expectation"),
                        lambda b: b.update(horizon_months=60),
                        lambda b: b.update(next_review="2026-12-31")):
-            body = thesis_body(src)
+            body = thesis_body(src, tri=tri)
             mutate(body)
             with self.assertRaises(Invalid):
                 registry.add(self.L, "thesis", body, T0)
 
     def test_activation_gates(self):
         src = source(self.L)
-        tid = registry.add(self.L, "thesis", thesis_body(src), T0)["id"]
+        tid = registry.add(self.L, "thesis", thesis_body(src, tri=triage(self.L)), T0)["id"]
         with self.assertRaises(Invalid):  # no review
             registry.set_status(self.L, tid, "active", "r", T0)
         registry.add(self.L, "review", review_body(tid, "revise"), T0)
@@ -179,6 +198,35 @@ class RegistryTests(Base):
         registry.set_status(self.L, tid, "invalidated", "r", T0, "competition")
         with self.assertRaises(Invalid):
             registry.set_status(self.L, tid, "active", "r", T0)
+
+    def test_triage_scoring_rules(self):
+        src = source(self.L)
+        sig = lambda: registry.add(self.L, "signal", {"title": "t", "industry": "i", "observation": "o",
+                                                      "why_it_matters": "w", "evidence": [src], "next_step": "research"}, T0)["id"]
+        a, b = sig(), sig()
+        sc = lambda n: {k: {"score": n, "why": "w"} for k in registry.TRIAGE_CRITERIA}
+        with self.assertRaises(Invalid):  # every criterion needs a score and a reason
+            registry.add(self.L, "triage", {"candidates": [{"ref": a, "scores": {"gap_size": {"score": 5, "why": "w"}}}],
+                                            "selected": a, "reason": "r"}, T0)
+        with self.assertRaises(Invalid):  # cannot pick a lower-scored idea without saying why
+            registry.add(self.L, "triage", {"candidates": [{"ref": a, "scores": sc(2)}, {"ref": b, "scores": sc(4)}],
+                                            "selected": a, "reason": "r"}, T0)
+        with self.assertRaises(Invalid):  # top-scored but below the bar
+            registry.add(self.L, "triage", {"candidates": [{"ref": a, "scores": sc(3)}], "selected": a, "reason": "r"}, T0)
+        g = registry.add(self.L, "triage", {"candidates": [{"ref": a, "scores": sc(2)}, {"ref": b, "scores": sc(4)}],
+                                            "selected": None, "reason": "nothing clears the bar"}, T0)["id"]
+        self.assertEqual(State(self.L).triages[g]["candidates"][1]["total"], 4.0)
+        with self.assertRaises(Invalid):  # a triage that selected nothing cannot back a thesis
+            registry.add(self.L, "thesis", thesis_body(src, tri=g), T0)
+
+    def test_binary_prediction_needs_probability_basis(self):
+        body = pred_body()
+        body.pop("prob_basis")
+        with self.assertRaises(Invalid):
+            registry.add(self.L, "prediction", body, T0)
+        registry.add(self.L, "prediction", dict(pred_body(), prob_basis=BASE), T0)
+        stats = evaluate.predictions_by_category(State(self.L))
+        self.assertIn("basis:base_rate", stats)
 
     def test_predictions_are_write_once(self):
         src = source(self.L)
@@ -225,7 +273,7 @@ class PortfolioTests(Base):
 
     def test_order_rules(self):
         src = source(self.L)
-        cand = registry.add(self.L, "thesis", thesis_body(src), T0)["id"]
+        cand = registry.add(self.L, "thesis", thesis_body(src, tri=triage(self.L)), T0)["id"]
         with self.assertRaises(Invalid):  # not skeptic-reviewed
             portfolio.place_order(self.L, "buy", "ACME", 0.10, cand, RATIONALE, at(T0))
         tid = self.active_thesis()
@@ -314,7 +362,7 @@ class EvaluationTests(Base):
     def test_end_to_end_scorecard(self):
         portfolio.init(self.L, T0)
         src = source(self.L)
-        tid = registry.add(self.L, "thesis", thesis_body(src), T0)["id"]
+        tid = registry.add(self.L, "thesis", thesis_body(src, tri=triage(self.L)), T0)["id"]
         registry.add(self.L, "prediction", pred_body(tid), T0)
         registry.add(self.L, "review", review_body(tid), T0)
         registry.set_status(self.L, tid, "active", "passed", T0)

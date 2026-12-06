@@ -1,4 +1,5 @@
 {
+ "triage": "G-0001",
  "title": "One line: what the market is missing", "ticker": "TICK", "name": "Company Inc.", "industry": "...",
  "benchmark": "sector ETF symbol used as industry benchmark, e.g. SMH / XLI / XBI",
  "horizon_months": 18,
@@ -17,9 +18,14 @@
  "valuation": {"method": "...", "price_at_analysis": 0.0, "price_date": "YYYY-MM-DD", "summary": "current multiples, history, peers"},
  "fundamentals": {"business_model": "...", "moat": "...", "earnings_elasticity": "...", "financial_quality": "...", "management": "..."},
  "scenarios": {
-  "bull": {"prob": 0.25, "return_pct": 0, "value_per_share": 0, "assumptions": "..."},
-  "base": {"prob": 0.50, "return_pct": 0, "value_per_share": 0, "assumptions": "..."},
-  "bear": {"prob": 0.25, "return_pct": 0, "value_per_share": 0, "assumptions": "..."}
+  "bull": {"prob": 0.25, "return_pct": 0, "value_per_share": 0, "assumptions": "...",
+           "prob_basis": {"type": "base_rate", "reference_class": "comparable past situations", "frequency": 0.3,
+                          "adjustment": "why this case differs from the class", "evidence": ["E-0003"]}},
+  "base": {"prob": 0.50, "return_pct": 0, "value_per_share": 0, "assumptions": "...",
+           "prob_basis": {"type": "base_rate", "reference_class": "...", "frequency": 0.5, "adjustment": "...",
+                          "computed_from": "command / data used to count the frequency"}},
+  "bear": {"prob": 0.25, "return_pct": 0, "value_per_share": 0, "assumptions": "...",
+           "prob_basis": {"type": "judgment", "why_no_base_rate": "what was searched for and why no reference class fits"}}
  },
  "leading_indicators": [{"name": "...", "source": "where it is published", "frequency": "monthly", "confirms": "...", "refutes": "..."}],
  "catalysts": [{"event": "...", "expected_date": "YYYY-MM"}],

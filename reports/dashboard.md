@@ -1,6 +1,6 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-06T01:41-05:00 ET from `data/ledger.jsonl` (51 events). **Paper portfolio - no real money.**
+Generated 2026-12-06T01:46-05:00 ET from `data/ledger.jsonl` (52 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
@@ -13,6 +13,20 @@ No positions (100% cash).
 | ID | Ticker | Status | v | Exp. return | Horizon | Next review | Last check-in | Title |
 |---|---|---|---|---|---|---|---|---|
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
+
+## Latest triage (G-0001, 2026-12-06)
+
+| Candidate | gap_size | edge | verifiability | time_to_evidence | downside | Total | Selected |
+|---|---|---|---|---|---|---|---|
+| S-0005 NAND turning down while DRAM stays tight; memory sold as one trade | 4 | 2 | 4 | 5 | 3 | 3.45 |  |
+| S-0003 Boston Scientific: third guidance cut, '2027 trough' framing | 4 | 2 | 4 | 4 | 3 | 3.35 |  |
+| S-0002 CY2027 OPPS rule shifts 340B dollars to non-340B (for-profit) hospitals | 2 | 3 | 5 | 4 | 3 | 3.2 |  |
+| S-0004 Record Class 8 truck orders after EPA27 clarity | 3 | 2 | 3 | 4 | 3 | 2.85 |  |
+| S-0007 FIS: -23% on guidance cut and CFO exit | 3 | 2 | 4 | 2 | 3 | 2.85 |  |
+| S-0006 Supply-constrained optical names de-rated with AI beta | 3 | 2 | 3 | 5 | 2 | 2.8 |  |
+| S-0008 Oil: physical supply normalising vs persistent risk premium | 3 | 1 | 2 | 3 | 3 | 2.3 |  |
+
+Reason: Nothing reaches the 3.5 minimum. BSX (3.35) and MU (3.45) are closest; both are held back by edge=2 - we have a 'looks oversold' observation but no differentiated evidence. Dated evidence arrives soon (Micron fiscal Q1 print; January competitor EP prints) and should be used to re-score rather than starting a deep dive on a hunch. This supersedes the informal pick in D-0002.
 
 ## Open predictions
 
@@ -38,6 +52,7 @@ No positions (100% cash).
 | earnings | 3 | 0 | - | - | - | - | - |
 | industry_trend | 1 | 0 | - | - | - | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
+| basis:legacy_unstated | 3 | 0 | - | - | - | - | - |
 
 ### Selection, stability, theses, runs
 
@@ -62,6 +77,13 @@ No positions (100% cash).
   "signals": 9,
   "sources": 23,
   "lessons": 3
+ },
+ "triage": {
+  "triages": 1,
+  "candidates_scored": 7,
+  "selected_avg_score": null,
+  "selected_outcomes": {},
+  "none_selected": 1
  },
  "runs": {
   "runs": 1,
