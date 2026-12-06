@@ -1,0 +1,4 @@
+data/.api_calls.json
+__pycache__/
+*.pyc
+.scratch/

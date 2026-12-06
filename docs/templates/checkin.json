@@ -1,0 +1,5 @@
+{"thesis": "T-0001", "logic": "intact | strengthened | weakened | broken",
+ "indicators": [{"name": "...", "reading": "...", "evidence": ["E-0002"]}],
+ "expectation_change": "how price / estimates / narrative moved since last check-in",
+ "remaining_expected_return_pct": 0, "note": "what the new evidence means for the thesis", "evidence": ["E-0002"],
+ "next_review": "YYYY-MM-DD"}

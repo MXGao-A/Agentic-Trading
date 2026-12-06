@@ -1,0 +1,3 @@
+{"title": "Short name of the change observed", "industry": "e.g. electrical equipment",
+ "observation": "What changed (facts, with numbers)", "why_it_matters": "The possible 3-36 month consequence and who is affected",
+ "tickers": ["OPTIONAL"], "evidence": ["E-0001"], "next_step": "research | monitor | drop", "reason": "why this next step"}

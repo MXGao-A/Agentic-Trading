@@ -1,0 +1,221 @@
+"""SEC EDGAR official APIs (keyless, primary source).
+
+- company_tickers.json : ticker -> CIK
+- submissions          : filing index per company
+- XBRL companyfacts    : every reported XBRL fact, with accession and filing date
+- full-text search     : phrase search across filings since 2001
+
+Fair access: <= 10 requests/second and a descriptive User-Agent.
+Derived figures (TTM, multiples) are computed here and labelled as derived;
+always confirm a number that drives a decision against the filing itself.
+"""
+import datetime as dt
+import html
+import json
+import re
+import time
+import urllib.parse
+
+from . import config, market
+
+_last_call = [0.0]
+_cache = {}
+
+REVENUE_TAGS = ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet",
+                "RevenueFromContractWithCustomerIncludingAssessedTax"]
+FLOW_TAGS = {
+    "revenue": REVENUE_TAGS,
+    "gross_profit": ["GrossProfit"],
+    "operating_income": ["OperatingIncomeLoss"],
+    "net_income": ["NetIncomeLoss", "ProfitLoss"],
+    "operating_cash_flow": ["NetCashProvidedByUsedInOperatingActivities"],
+    "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
+    "sbc": ["ShareBasedCompensation"],
+    "eps_diluted": ["EarningsPerShareDiluted"],
+}
+STOCK_TAGS = {
+    "cash": ["CashAndCashEquivalentsAtCarryingValue"],
+    "short_term_investments": ["ShortTermInvestments", "MarketableSecuritiesCurrent"],
+    "long_term_debt": ["LongTermDebt", "LongTermDebtNoncurrent"],
+    "equity": ["StockholdersEquity"],
+}
+
+
+def _get(url: str) -> str:
+    wait = 0.15 - (time.time() - _last_call[0])
+    if wait > 0:
+        time.sleep(wait)
+    _last_call[0] = time.time()
+    market.CALLS["sec"] += 1
+    return market.http_get(url, headers={"User-Agent": config.SEC_USER_AGENT})
+
+
+def cik(ticker: str) -> int:
+    if "tickers" not in _cache:
+        raw = json.loads(_get("https://www.sec.gov/files/company_tickers.json"))
+        _cache["tickers"] = {v["ticker"].upper(): v["cik_str"] for v in raw.values()}
+    t = ticker.strip().upper().replace(".", "-")
+    if t not in _cache["tickers"]:
+        raise RuntimeError(f"{ticker}: not found in SEC company_tickers.json")
+    return _cache["tickers"][t]
+
+
+def filings(ticker: str, forms=None, limit=20) -> list[dict]:
+    c = cik(ticker)
+    sub = json.loads(_get(f"https://data.sec.gov/submissions/CIK{c:010d}.json"))
+    r, out = sub["filings"]["recent"], []
+    for i, form in enumerate(r["form"]):
+        if forms and form not in forms:
+            continue
+        acc = r["accessionNumber"][i]
+        out.append({"form": form, "filed": r["filingDate"][i], "period": r["reportDate"][i],
+                    "items": r.get("items", [""] * len(r["form"]))[i], "accession": acc,
+                    "url": f"https://www.sec.gov/Archives/edgar/data/{c}/{acc.replace('-', '')}/{r['primaryDocument'][i]}"})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def company_facts(ticker: str) -> dict:
+    key = ("facts", ticker.upper())
+    if key not in _cache:
+        _cache[key] = json.loads(_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik(ticker):010d}.json"))
+    return _cache[key]
+
+
+def _entries(facts: dict, tags: list[str]):
+    """Entries of the first listed tag that has the most recent data."""
+    best, best_tag = [], None
+    for tag in tags:
+        node = facts["facts"].get("us-gaap", {}).get(tag) or facts["facts"].get("dei", {}).get(tag)
+        if not node:
+            continue
+        rows = next(iter(node["units"].values()))
+        dedup = {}
+        for e in rows:  # keep the latest filing of each period
+            k = (e.get("start"), e["end"])
+            if k not in dedup or e["filed"] > dedup[k]["filed"]:
+                dedup[k] = e
+        rows = list(dedup.values())
+        if rows and (not best or max(e["end"] for e in rows) > max(e["end"] for e in best)):
+            best, best_tag = rows, tag
+    return best, best_tag
+
+
+def _days(e):
+    return (dt.date.fromisoformat(e["end"]) - dt.date.fromisoformat(e["start"])).days
+
+
+def ttm(facts: dict, tags: list[str]) -> dict | None:
+    """Trailing-twelve-month value = last FY + current YTD - prior-year YTD (derived)."""
+    rows, tag = _entries(facts, tags)
+    rows = [e for e in rows if e.get("start")]
+    annual = [e for e in rows if 350 <= _days(e) <= 380]
+    if not annual:
+        return None
+    fy = max(annual, key=lambda e: e["end"])
+    latest_end = max(e["end"] for e in rows)
+    base = {"tag": tag, "fy_end": fy["end"], "fy_value": fy["val"], "accession": fy["accn"], "filed": fy["filed"]}
+    if latest_end == fy["end"]:
+        return dict(base, value=fy["val"], as_of=fy["end"], basis="fiscal year")
+    cur = [e for e in rows if e["end"] == latest_end and e["start"] > fy["end"] and _days(e) < 350]
+    if not cur:
+        return dict(base, value=fy["val"], as_of=fy["end"], basis="fiscal year (no YTD data)")
+    cur = max(cur, key=_days)
+    target = dt.date.fromisoformat(cur["end"]) - dt.timedelta(days=365)
+    prev = [e for e in rows if abs((dt.date.fromisoformat(e["end"]) - target).days) <= 10
+            and abs(_days(e) - _days(cur)) <= 10]
+    if not prev:
+        return dict(base, value=fy["val"], as_of=fy["end"], basis="fiscal year (no prior-year YTD)")
+    return dict(base, value=fy["val"] + cur["val"] - prev[0]["val"], as_of=cur["end"],
+                basis="FY + YTD - prior YTD", accession=cur["accn"], filed=cur["filed"])
+
+
+def annual_series(facts: dict, tags: list[str], years=6) -> list[dict]:
+    rows, tag = _entries(facts, tags)
+    annual = sorted((e for e in rows if e.get("start") and 350 <= _days(e) <= 380), key=lambda e: e["end"])
+    return [{"fy_end": e["end"], "value": e["val"], "filed": e["filed"], "tag": tag} for e in annual[-years:]]
+
+
+def latest_instant(facts: dict, tags: list[str]) -> dict | None:
+    rows, tag = _entries(facts, tags)
+    if not rows:
+        return None
+    e = max(rows, key=lambda e: (e["end"], e["filed"]))
+    return {"tag": tag, "value": e["val"], "as_of": e["end"], "filed": e["filed"], "accession": e["accn"]}
+
+
+def snapshot(ticker: str) -> dict:
+    """Reported fundamentals (XBRL) + price -> derived valuation. All USD."""
+    facts = company_facts(ticker)
+    day, price = market.last_close(ticker)
+    out = {"ticker": ticker.upper(), "entity": facts.get("entityName"), "price": price, "price_date": day,
+           "source": "SEC XBRL companyfacts + Yahoo price; ttm and ratios are derived", "ttm": {}, "balance": {},
+           "annual": {}, "derived": {}, "warnings": []}
+    for name, tags in FLOW_TAGS.items():
+        out["ttm"][name] = ttm(facts, tags)
+        if name in ("revenue", "net_income", "operating_cash_flow", "eps_diluted"):
+            out["annual"][name] = annual_series(facts, tags)
+    for name, tags in STOCK_TAGS.items():
+        out["balance"][name] = latest_instant(facts, tags)
+    shares = latest_instant(facts, ["EntityCommonStockSharesOutstanding"])
+    out["balance"]["shares_outstanding"] = shares
+    v = lambda group, k: (out[group].get(k) or {}).get("value")
+    d = out["derived"]
+    if shares and shares["value"]:
+        d["market_cap"] = price * shares["value"]
+        out["warnings"].append("shares_outstanding is the cover-page figure; companies with several share "
+                               "classes may report only one class here - verify against the filing")
+        if v("ttm", "net_income"):
+            d["pe_ttm"] = d["market_cap"] / v("ttm", "net_income")
+        if v("ttm", "revenue"):
+            d["ps_ttm"] = d["market_cap"] / v("ttm", "revenue")
+        if v("ttm", "operating_cash_flow") is not None and v("ttm", "capex") is not None:
+            d["fcf_ttm"] = v("ttm", "operating_cash_flow") - v("ttm", "capex")
+            d["fcf_yield"] = d["fcf_ttm"] / d["market_cap"]
+        cash = (v("balance", "cash") or 0) + (v("balance", "short_term_investments") or 0)
+        if v("balance", "long_term_debt") is not None:
+            d["net_debt_approx"] = v("balance", "long_term_debt") - cash
+    else:
+        out["warnings"].append("shares outstanding not found in XBRL; market cap not computed")
+    if v("ttm", "revenue"):
+        for k in ("gross_profit", "operating_income", "net_income"):
+            if v("ttm", k) is not None:
+                d[k + "_margin"] = v("ttm", k) / v("ttm", "revenue")
+    stale = [k for k, x in out["ttm"].items() if x and x["as_of"] < (dt.date.today() - dt.timedelta(days=200)).isoformat()]
+    if stale:
+        out["warnings"].append(f"stale XBRL data (tag may have changed): {', '.join(stale)}")
+    return out
+
+
+def search(query: str, forms: str = "", start: str = "", end: str = "", limit=20) -> list[dict]:
+    """EDGAR full-text search (filings since 2001). Use quotes for exact phrases."""
+    params = {"q": query}
+    if forms:
+        params["forms"] = forms
+    if start or end:
+        params.update({"dateRange": "custom", "startdt": start or "2001-01-01",
+                       "enddt": end or dt.date.today().isoformat()})
+    res = json.loads(_get("https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(params)))
+    out = []
+    for h in res.get("hits", {}).get("hits", [])[:limit]:
+        s = h["_source"]
+        acc, doc = h["_id"].split(":", 1)
+        c = int(s["ciks"][0])
+        out.append({"company": (s.get("display_names") or ["?"])[0], "form": s.get("form") or s.get("file_type"),
+                    "filed": s.get("file_date"), "period": s.get("period_ending"),
+                    "url": f"https://www.sec.gov/Archives/edgar/data/{c}/{acc.replace('-', '')}/{doc}"})
+    return out
+
+
+def fetch_text(url: str) -> str:
+    """Download a filing document from sec.gov and reduce it to plain text."""
+    if not re.match(r"https://(www|data)\.sec\.gov/", url):
+        raise RuntimeError("fetch_text only downloads from sec.gov")
+    raw = _get(url)
+    raw = re.sub(r"(?is)<(script|style|ix:header).*?</\1>", " ", raw)
+    raw = re.sub(r"(?i)</(p|div|tr|li|h\d|table)>|<br\s*/?>", "\n", raw)
+    raw = re.sub(r"(?i)</t[dh]>", " | ", raw)
+    text = html.unescape(re.sub(r"<[^>]+>", "", raw)).replace("\xa0", " ")
+    text = re.sub(r"[ \t]+", " ", text)
+    return re.sub(r"\n\s*\n+", "\n\n", text).strip()

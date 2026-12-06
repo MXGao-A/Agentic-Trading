@@ -1,0 +1,30 @@
+{
+ "title": "One line: what the market is missing", "ticker": "TICK", "name": "Company Inc.", "industry": "...",
+ "benchmark": "sector ETF symbol used as industry benchmark, e.g. SMH / XLI / XBI",
+ "horizon_months": 18,
+ "summary": "3-5 sentences",
+ "what_is_changing": "the real-world change behind the thesis",
+ "causal_chain": [
+  {"step": "...", "type": "fact", "evidence": ["E-0001"]},
+  {"step": "...", "type": "inference"},
+  {"step": "...", "type": "assumption"},
+  {"step": "...", "type": "unknown"}
+ ],
+ "market_expectation": {"description": "what consensus / the price assumes", "implied_assumptions": ["revenue growth x%", "margin y%"],
+                        "consensus": "dated consensus figures with source ids, or 'unknown'", "repricing_trigger": "event and timing"},
+ "expectation_gap": {"my_view": "specific line item and year vs implied", "why_market_may_be_wrong": "...", "why_i_may_be_wrong": "...",
+                     "verdict": "material gap | partial gap"},
+ "valuation": {"method": "...", "price_at_analysis": 0.0, "price_date": "YYYY-MM-DD", "summary": "current multiples, history, peers"},
+ "fundamentals": {"business_model": "...", "moat": "...", "earnings_elasticity": "...", "financial_quality": "...", "management": "..."},
+ "scenarios": {
+  "bull": {"prob": 0.25, "return_pct": 0, "value_per_share": 0, "assumptions": "..."},
+  "base": {"prob": 0.50, "return_pct": 0, "value_per_share": 0, "assumptions": "..."},
+  "bear": {"prob": 0.25, "return_pct": 0, "value_per_share": 0, "assumptions": "..."}
+ },
+ "leading_indicators": [{"name": "...", "source": "where it is published", "frequency": "monthly", "confirms": "...", "refutes": "..."}],
+ "catalysts": [{"event": "...", "expected_date": "YYYY-MM"}],
+ "invalidation": ["specific observable condition that kills the thesis"],
+ "unknowns": ["..."],
+ "doc": "research/companies/TICK.md",
+ "next_review": "YYYY-MM-DD"
+}
