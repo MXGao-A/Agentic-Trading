@@ -48,3 +48,14 @@ decision. Prefer primary documents. Budget ~15 searches plus filings.
    fix what is fixable (`fund revise`), then request a *new* review of the new version. If `reject`:
    `fund status T-xxxx rejected --reason ...`. Do not argue the verdict away; one re-review per day at most.
 10. **Decide** per the daily cycle step 6. Activation: `fund status T-xxxx active --reason ...`.
+
+
+## Own forecast model (required for every thesis)
+Do not value a company on someone else's estimates or on a multiple of a guessed number. Build a driver model:
+`research/models/TICK.json` (format in `fund/model.py`; example `research/models/MU.json`), run with
+`python3 -m fund model <file>`. Start from the latest reported quarter (facts, sourced); state your own quarterly
+assumptions per revenue line (volume, price), cost, opex, capex and working capital for a bull, base and bear path
+that stabilise before the end; label every assumption as yours. Use the output for the thesis scenario values, run
+at least capex / discount-rate / probability sensitivities, and register numeric predictions for the next quarter
+and the next fiscal year (revenue, EPS, free cash flow) so the model itself is scored. When results arrive, compare
+line by line, record what the model got wrong, and change the assumptions in a new dated version of the file.

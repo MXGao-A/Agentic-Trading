@@ -42,6 +42,8 @@ The fund is meant to hold its own view of how the world is changing, not to reac
 - Form the view **before** the data: when an earnings report or data release is coming for anything on the
   worldview or watch list, do the work first and register predictions tagged `"view": "W-xx"` ahead of it.
   "Wait for the print" is not an acceptable reason to skip research or to score `edge` low.
+- Value companies on your own driver model (`fund model`), built from your own assumptions about volumes, prices,
+  costs and investment - not on consensus estimates or a multiple of a guessed number. Register its forecasts.
 - A belief is written only after real work; unresearched topics stay under "Open questions". After evidence
   arrives, append to the belief's log and re-register the file (`fund note worldview ...`). Never erase old text.
 
@@ -55,6 +57,7 @@ evaluation). Use it for every number and every record; do arithmetic that matter
 | Where are we? | `fund brief`, `fund due`, `fund recall <keywords>` |
 | Filings / XBRL / full-text search | `fund filings`, `fund snapshot`, `fund facts`, `fund search`, `fund text` |
 | Prices | `fund price`, `fund bars` |
+| Own forecast (revenue, EPS, cash flow by scenario) | `fund model research/models/TICK.json` |
 | Record research | `fund add source|signal|thesis|review|prediction|checkin|lesson|decision`, `fund note`, `fund revise`, `fund status`, `fund resolve` |
 | Paper trading | `fund order buy|add|reduce|exit`, `fund cancel`, `fund settle` |
 | Health / audit | `fund verify`, `fund doctor`, `fund eval`, `fund render` |

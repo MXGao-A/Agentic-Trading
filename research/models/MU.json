@@ -1,0 +1,520 @@
+{
+ "ticker": "MU",
+ "units": "USD billion",
+ "as_of": "2026-12-06",
+ "sources": [
+  "E-0024",
+  "E-0025"
+ ],
+ "notes": {
+  "start": "FQ4-26 actuals from E-0024: revenue 54.23, gross margin 86.8% -> COGS 7.16; receivables 36.20; shares 1.131B. FACTS.",
+  "assumed_in_start": "Line split uses the FY26 mix (DRAM 75.6%, NAND 23.9%, other 0.5%, E-0025) because the quarterly split was not extracted. Opex 2.31 = FQ1-27 GAAP guide. D&A 2.6/quarter = FY26 9.50 with growth. Net cash 55.8 = cash and investments 73.48 less long-term debt 4.69 less customer deposits 13.0 (repayable).",
+  "drivers": "All scenario numbers are my own assumptions, per quarter: bit shipments DRAM +4%, NAND +3% (FY26 was mid-20% a year); unit_cost is cost per bit incl. higher depreciation; capex starts from FQ4-26 net capex 10.77.",
+  "not_modelled": "Inventory, share count changes, buybacks, taxes on a quarterly lag, contract price bands (except the bear floor), HBM mix."
+ },
+ "start": {
+  "label": "FQ4-26",
+  "fiscal_q": 4,
+  "fiscal_year": 2026,
+  "lines": {
+   "DRAM": 41.0,
+   "NAND": 12.96,
+   "Other": 0.27
+  },
+  "cogs": 7.16,
+  "opex": 2.27,
+  "da": 2.6,
+  "receivables": 36.2,
+  "net_cash": 55.8,
+  "shares": 1.131
+ },
+ "params": {
+  "tax_rate": 0.15,
+  "dso_days": 61,
+  "cash_yield": 0.035,
+  "discount_rate": 0.1,
+  "terminal_fcf_multiple": 12
+ },
+ "scenarios": {
+  "bull": {
+   "prob": 0.25,
+   "label": "plateau: prices hold through FY28, drift down ~25% by FY30",
+   "phases": [
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0.14
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": 0.05
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 11.5,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0.05
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": 0
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 12,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0.04
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": 0
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 12.5,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0.03
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": 0
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 13,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0.02
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": 0
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 13,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 4,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": -0.01
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": 0.02,
+     "capex": 13.5,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 4,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": -0.04
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": -0.03
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": 0.02,
+     "capex": 13,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 4,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": -0.03
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": -0.03
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": 0.02,
+     "capex": 13,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 4,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": 0
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 12,
+     "da_growth": 0.06
+    }
+   ]
+  },
+  "base": {
+   "prob": 0.45,
+   "label": "normal cycle, contract floors hold: DRAM price peaks FQ4-27, falls to ~40% of the FQ4-26 level by FQ4-29 (about -68% from peak), then flat",
+   "phases": [
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0.14
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": 0.05
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 11.5,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0.05
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": -0.02
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 12,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0.03
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": -0.03
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 12.5,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0.01
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": -0.03
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 13,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": -0.02
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": -0.04
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 13,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 7,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": -0.145
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": -0.13
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": 0.02,
+     "capex": 11,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 4,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": 0
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 8,
+     "da_growth": 0.06
+    }
+   ]
+  },
+  "bear": {
+   "prob": 0.3,
+   "label": "fast full reversion: demand air-pocket in 2027, prices back to roughly FY25 levels (~22% of FQ4-26) by FQ4-28, floors fail, bits flat, then flat prices",
+   "phases": [
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0.12
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": 0.03
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 11.5,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": 0
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": -0.06
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 12,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.04,
+       "price": -0.1
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": -0.12
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 12,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DRAM": {
+       "volume": 0.0,
+       "price": -0.18
+      },
+      "NAND": {
+       "volume": 0.0,
+       "price": -0.18
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 11,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 4,
+     "lines": {
+      "DRAM": {
+       "volume": 0.0,
+       "price": -0.275
+      },
+      "NAND": {
+       "volume": 0.0,
+       "price": -0.25
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": 0.02,
+     "capex": 8,
+     "da_growth": 0.06
+    },
+    {
+     "quarters": 8,
+     "lines": {
+      "DRAM": {
+       "volume": 0.03,
+       "price": 0
+      },
+      "NAND": {
+       "volume": 0.03,
+       "price": 0
+      },
+      "Other": {
+       "volume": 0.0,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.02,
+     "capex": 5,
+     "da_growth": 0.06
+    }
+   ]
+  }
+ }
+}

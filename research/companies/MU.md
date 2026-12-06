@@ -36,3 +36,28 @@ Expected return ~ +3%.
 ## Limits of this work
 No consensus data, no transcript read, supply-side timing unverified, floor prices undisclosed. Not reviewed by
 the skeptic (not needed while there is no intent to buy).
+
+---
+## Version 2 (2026-12-06, later the same day): own forecast model
+Model file `research/models/MU.json`, run with `python3 -m fund model research/models/MU.json`. Start point is
+FQ4-26 as reported; every later number follows from my own quarterly assumptions on bit shipments, prices by
+product, cost per bit, opex, capex and receivables.
+
+| Scenario (prob.) | DRAM price path (FQ4-26 = 1.00) | FY27 rev / EPS / FCF | FY28 | FY29 | Model value |
+|---|---|---|---|---|---|
+| Bull 25% - plateau | 1.31 through FY28, 1.01 by FY30 | 280 / $183 / 154 | 343 / $230 / 213 | 374 / $252 / 250 | $2,927 |
+| Base 45% - normal cycle, floors hold | peak 1.25 FQ4-27, 0.41 by FQ4-29 | 276 / $179 / 152 | 255 / $163 / 168 | 161 / $90 / 90 | $994 |
+| Bear 30% - fast reversion to FY25 prices | 0.83 by FQ4-27, 0.23 by FQ4-28 | 232 / $147 / 135 | 94 / $44 / 56 | 60 / $16 / 17 | $426 |
+| Probability-weighted | | 264 / $170 / 148 | 229 / $144 / 146 | 184 / $108 / 108 | $1,307 |
+(revenue and FCF in $B)
+
+What version 1 missed: cash earned before the downturn. FY27-28 free cash flow per share is $324 / $283 / $169
+in bull / base / bear, against a $727 price and $49 of net cash today.
+
+Sensitivities (bull / base / bear -> weighted): capex x1.7: 2,536 / 712 / 240 -> 1,026. 12% discount and 8x
+terminal multiple: 2,079 / 762 / 349 -> 967. Both: 1,793 / 555 / 210 -> 761. Both, with probabilities 10/50/40: 541.
+
+Conclusion changed from "fair" to "probably undervalued, if the cash is not consumed by capex". 24-month price
+scenarios used in the thesis are deliberately below model values: +120% / +17% / -46%, expected ~+24%.
+Weak points: capex path is my assumption (no guidance found); cost per bit crude; share of volume under contract
+floors unknown; the same-looking setup in 2018 still lost ~50% first (from memory - not sourced, not a fact).

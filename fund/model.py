@@ -1,0 +1,113 @@
+"""Driver-based forecast model: our own projection of revenue, profit and cash flow.
+
+A model file (research/models/TICK.json) states a starting quarter taken from filings and, per
+scenario, our own quarterly assumptions for each revenue line (volume growth, price change) and
+for costs, capex and working capital. Everything else is arithmetic, so the same file always
+gives the same forecast and every number can be traced to a stated assumption.
+
+    start:      {label: "FQ4-26", fiscal_q: 4, fiscal_year: 2026, lines: {name: revenue}, cogs, opex,
+                 da, receivables, net_cash, shares}
+    params:     {tax_rate, dso_days, cash_yield, discount_rate, terminal_fcf_multiple}
+    scenarios:  {name: {prob, phases: [{quarters: n, lines: {name: {volume, price}}, unit_cost,
+                 opex_growth, capex, da_growth}], price_floor: {name: ratio_of_peak}}}
+Units are whatever the file uses (USD billion); rates are per quarter as decimals.
+"""
+import json
+
+
+def run(model: dict, scenario: str) -> dict:
+    s0, pr, sc = model["start"], model["params"], model["scenarios"][scenario]
+    lines = dict(s0["lines"])
+    price_idx = {k: 1.0 for k in lines}
+    peak = dict(price_idx)
+    cogs, opex, da = s0["cogs"], s0["opex"], s0["da"]
+    ar, cash, shares = s0["receivables"], s0["net_cash"], s0["shares"]
+    fq, fy = s0["fiscal_q"], s0["fiscal_year"]
+    quarters = []
+    for ph in sc["phases"]:
+        for _ in range(ph["quarters"]):
+            fq = fq % 4 + 1
+            fy += fq == 1
+            prev_rev = sum(lines.values())
+            vol_w = 0.0
+            for k, d in ph["lines"].items():
+                p = price_idx[k] * (1 + d["price"])
+                floor = sc.get("price_floor", {}).get(k)
+                if floor is not None:
+                    p = max(p, floor * peak[k])
+                step = p / price_idx[k]
+                vol_w += lines[k] / prev_rev * d["volume"]
+                lines[k] *= (1 + d["volume"]) * step
+                price_idx[k] = p
+                peak[k] = max(peak[k], p)
+            rev = sum(lines.values())
+            cogs *= (1 + vol_w) * (1 + ph.get("unit_cost", 0.0))
+            opex *= 1 + ph.get("opex_growth", 0.0)
+            da *= 1 + ph.get("da_growth", 0.0)
+            interest = max(cash, 0) * pr["cash_yield"] / 4
+            pretax = rev - cogs - opex + interest
+            ni = pretax * (1 - pr["tax_rate"]) if pretax > 0 else pretax
+            new_ar = rev * pr["dso_days"] / 91
+            fcf = ni + da - ph["capex"] - (new_ar - ar)
+            ar, cash = new_ar, cash + fcf
+            quarters.append({"q": f"FQ{fq}-{fy % 100:02d}", "fy": fy, "revenue": rev, "lines": dict(lines),
+                             "price_idx": dict(price_idx), "gross_profit": rev - cogs, "gross_margin": (rev - cogs) / rev,
+                             "net_income": ni, "eps": ni / shares, "fcf": fcf, "capex": ph["capex"], "net_cash": cash})
+    years = {}
+    for q in quarters:
+        y = years.setdefault(q["fy"], {"n": 0, "revenue": 0.0, "gross_profit": 0.0, "net_income": 0.0, "eps": 0.0, "fcf": 0.0})
+        y["n"] += 1
+        for k in ("revenue", "gross_profit", "net_income", "eps", "fcf"):
+            y[k] += q[k]
+    years = {y: dict(v, gross_margin=v["gross_profit"] / v["revenue"]) for y, v in years.items() if v["n"] == 4}
+    # value per share: starting net cash + discounted FCF + discounted terminal value
+    r, pv = pr["discount_rate"], 0.0
+    for i, q in enumerate(quarters, 1):
+        pv += q["fcf"] / (1 + r) ** (i / 4)
+    # terminal value on the LAST QUARTER annualised, so a still-falling year is not capitalised at its average
+    tv = max(quarters[-1]["fcf"] * 4, 0) * pr["terminal_fcf_multiple"] / (1 + r) ** (len(quarters) / 4)
+    value = (s0["net_cash"] + pv + tv) / shares
+    cum = sum(q["fcf"] for q in quarters)
+    return {"cum_fcf_per_share": cum / shares, "scenario": scenario, "prob": sc.get("prob"), "quarters": quarters, "years": years,
+            "value_per_share": value, "terminal_share_of_value": tv / (s0["net_cash"] + pv + tv)}
+
+
+def run_all(model: dict) -> dict:
+    out = {name: run(model, name) for name in model["scenarios"]}
+    probs = [o["prob"] for o in out.values()]
+    if all(p is not None for p in probs):
+        if abs(sum(probs) - 1) > 1e-6:
+            raise ValueError("scenario probabilities must sum to 1")
+        out["_expected"] = {"value_per_share": sum(o["prob"] * o["value_per_share"] for o in out.values())}
+        yrs = set.intersection(*(set(o["years"]) for o in out.values() if "years" in o))
+        out["_expected"]["years"] = {y: {k: sum(o["prob"] * o["years"][y][k] for n, o in out.items() if n != "_expected")
+                                         for k in ("revenue", "net_income", "eps", "fcf")} for y in sorted(yrs)}
+    return out
+
+
+def load(path: str) -> dict:
+    with open(path) as f:
+        return json.load(f)
+
+
+def table(model: dict) -> str:
+    res = run_all(model)
+    rows = [f"{model.get('ticker', '')} model - start {model['start']['label']} (units: {model.get('units', 'USD billion')})"]
+    for name, o in res.items():
+        if name == "_expected":
+            continue
+        rows.append(f"\n[{name}] prob {o['prob']}  value/share {o['value_per_share']:.0f}  "
+                    f"(terminal value = {o['terminal_share_of_value']:.0%} of it; FCF over the forecast = {o['cum_fcf_per_share']:.0f}/share)")
+        rows.append("  quarter   revenue  gross%   EPS     FCF   " + "  ".join(f"{k}_px" for k in o["quarters"][0]["price_idx"]))
+        for q in o["quarters"]:
+            rows.append(f"  {q['q']:8} {q['revenue']:7.1f}  {q['gross_margin']:6.1%} {q['eps']:6.2f} {q['fcf']:7.1f}   "
+                        + "  ".join(f"{v:6.2f}" for v in q["price_idx"].values()))
+        for y, v in o["years"].items():
+            rows.append(f"  FY{y}: revenue {v['revenue']:.1f}  gross margin {v['gross_margin']:.1%}  "
+                        f"net income {v['net_income']:.1f}  EPS {v['eps']:.2f}  FCF {v['fcf']:.1f}")
+    if "_expected" in res:
+        e = res["_expected"]
+        rows.append(f"\n[probability-weighted] value/share {e['value_per_share']:.0f}")
+        for y, v in e["years"].items():
+            rows.append(f"  FY{y}: revenue {v['revenue']:.1f}  net income {v['net_income']:.1f}  EPS {v['eps']:.2f}  FCF {v['fcf']:.1f}")
+    return "\n".join(rows)

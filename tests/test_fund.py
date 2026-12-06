@@ -386,5 +386,27 @@ class EvaluationTests(Base):
         self.assertIn("Agentic Equity Fund", cli.render(self.L))
 
 
+class ModelTest(unittest.TestCase):
+    def test_driver_model_arithmetic(self):
+        from fund import model
+        ph = lambda n, price: {"quarters": n, "lines": {"A": {"volume": 0.0, "price": price}}, "capex": 1.0}
+        m = {"start": {"label": "Q4", "fiscal_q": 4, "fiscal_year": 2026, "lines": {"A": 100.0}, "cogs": 40.0, "opex": 10.0,
+                       "da": 5.0, "receivables": 0.0, "net_cash": 0.0, "shares": 10.0},
+             "params": {"tax_rate": 0.2, "dso_days": 0, "cash_yield": 0.0, "discount_rate": 0.0, "terminal_fcf_multiple": 0},
+             "scenarios": {"up": {"prob": 0.5, "phases": [ph(4, 0.0)]},
+                           "down": {"prob": 0.5, "price_floor": {"A": 0.8}, "phases": [ph(4, -0.5)]}}}
+        r = model.run_all(m)
+        y = r["up"]["years"][2027]
+        self.assertAlmostEqual(y["revenue"], 400.0)
+        self.assertAlmostEqual(y["net_income"], 4 * (100 - 40 - 10) * 0.8)
+        self.assertAlmostEqual(y["fcf"], 4 * (40 + 5 - 1))
+        self.assertAlmostEqual(r["up"]["value_per_share"], 4 * 44 / 10)       # no discounting, no terminal value
+        self.assertAlmostEqual(r["down"]["quarters"][-1]["revenue"], 80.0)   # price floor at 80% of peak binds
+        self.assertAlmostEqual(r["_expected"]["years"][2027]["revenue"], (400 + 320) / 2)
+        m["scenarios"]["up"]["prob"] = 0.6
+        with self.assertRaises(ValueError):
+            model.run_all(m)
+
+
 if __name__ == "__main__":
     unittest.main()

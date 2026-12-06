@@ -49,6 +49,11 @@ def c_add(L, a):
     print(f"recorded {e['type']} {e['id'] or ''} (seq {e['seq']})")
 
 
+def c_model(L, a):
+    from . import model
+    print(model.table(model.load(a.path)))
+
+
 def c_note(L, a):
     p = (config.ROOT / a.path).resolve()
     if not p.is_file() or config.ROOT.resolve() not in p.parents:
@@ -424,6 +429,8 @@ def main(argv=None):
     p = cmd("add", c_add, "record a source|signal|triage|thesis|review|prediction|checkin|lesson|decision (JSON)")
     p.add_argument("type", choices=["source", "signal", "triage", "thesis", "review", "prediction", "checkin", "lesson", "decision"])
     p.add_argument("--file"); p.add_argument("--json")
+    p = cmd("model", c_model, "run a driver-based forecast model file (research/models/TICK.json)")
+    p.add_argument("path")
     p = cmd("note", c_note, "register a research note file (industry/company/daily/weekly/monthly/worldview)")
     p.add_argument("kind"); p.add_argument("subject"); p.add_argument("path"); p.add_argument("--summary", required=True)
     p = cmd("revise", c_revise, "new version of a thesis (JSON of changed fields); old versions are kept")
