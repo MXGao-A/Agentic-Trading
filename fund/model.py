@@ -10,6 +10,12 @@ gives the same forecast and every number can be traced to a stated assumption.
     params:     {tax_rate, dso_days, cash_yield, discount_rate, terminal_fcf_multiple}
     scenarios:  {name: {prob, phases: [{quarters: n, lines: {name: {volume, price}}, unit_cost,
                  opex_growth, capex, da_growth}], price_floor: {name: ratio_of_peak}}}
+If start has `ppe` (net property, plant and equipment), depreciation is tied to investment: each quarter
+da = ppe / life (life = start ppe / start da) and ppe += capex - da; COGS = cash cost (scales with volume and
+unit_cost) + da, so heavier capex raises cost. Without `ppe` the legacy da_growth path is used.
+Value is reported three ways: full (with terminal value), without terminal value, and with retained cash
+credited at params.retained_cash_credit (cash a company keeps is not cash a shareholder receives).
+The terminal cash flow is capped at net income (capex cannot stay below depreciation forever).
 Units are whatever the file uses (USD billion); rates are per quarter as decimals.
 """
 import json
@@ -21,6 +27,9 @@ def run(model: dict, scenario: str) -> dict:
     price_idx = {k: 1.0 for k in lines}
     peak = dict(price_idx)
     cogs, opex, da = s0["cogs"], s0["opex"], s0["da"]
+    ppe = s0.get("ppe")
+    life = ppe / da if ppe else None
+    cash_cogs = cogs - da if ppe else None
     ar, cash, shares = s0["receivables"], s0["net_cash"], s0["shares"]
     fq, fy = s0["fiscal_q"], s0["fiscal_year"]
     quarters = []
@@ -41,9 +50,15 @@ def run(model: dict, scenario: str) -> dict:
                 price_idx[k] = p
                 peak[k] = max(peak[k], p)
             rev = sum(lines.values())
-            cogs *= (1 + vol_w) * (1 + ph.get("unit_cost", 0.0))
             opex *= 1 + ph.get("opex_growth", 0.0)
-            da *= 1 + ph.get("da_growth", 0.0)
+            if ppe:
+                da = ppe / life
+                ppe += ph["capex"] - da
+                cash_cogs *= (1 + vol_w) * (1 + ph.get("unit_cost", 0.0))
+                cogs = cash_cogs + da
+            else:
+                cogs *= (1 + vol_w) * (1 + ph.get("unit_cost", 0.0))
+                da *= 1 + ph.get("da_growth", 0.0)
             interest = max(cash, 0) * pr["cash_yield"] / 4
             pretax = rev - cogs - opex + interest
             ni = pretax * (1 - pr["tax_rate"]) if pretax > 0 else pretax
@@ -65,10 +80,13 @@ def run(model: dict, scenario: str) -> dict:
     for i, q in enumerate(quarters, 1):
         pv += q["fcf"] / (1 + r) ** (i / 4)
     # terminal value on the LAST QUARTER annualised, so a still-falling year is not capitalised at its average
-    tv = max(quarters[-1]["fcf"] * 4, 0) * pr["terminal_fcf_multiple"] / (1 + r) ** (len(quarters) / 4)
+    term_fcf = min(quarters[-1]["fcf"], quarters[-1]["net_income"]) if s0.get("ppe") else quarters[-1]["fcf"]
+    tv = max(term_fcf * 4, 0) * pr["terminal_fcf_multiple"] / (1 + r) ** (len(quarters) / 4)
+    credit = pr.get("retained_cash_credit", 1.0)
     value = (s0["net_cash"] + pv + tv) / shares
     cum = sum(q["fcf"] for q in quarters)
-    return {"cum_fcf_per_share": cum / shares, "scenario": scenario, "prob": sc.get("prob"), "quarters": quarters, "years": years,
+    return {"cum_fcf_per_share": cum / shares, "value_ex_terminal": (s0["net_cash"] + pv) / shares,
+            "value_cash_haircut": (s0["net_cash"] + credit * pv + tv) / shares, "scenario": scenario, "prob": sc.get("prob"), "quarters": quarters, "years": years,
             "value_per_share": value, "terminal_share_of_value": tv / (s0["net_cash"] + pv + tv)}
 
 
@@ -78,7 +96,11 @@ def run_all(model: dict) -> dict:
     if all(p is not None for p in probs):
         if abs(sum(probs) - 1) > 1e-6:
             raise ValueError("scenario probabilities must sum to 1")
-        out["_expected"] = {"value_per_share": sum(o["prob"] * o["value_per_share"] for o in out.values())}
+        uneven = len({len(o["quarters"]) for o in out.values()}) > 1
+        out["_expected"] = {k: sum(o["prob"] * o[k] for o in out.values())
+                            for k in ("value_per_share", "value_ex_terminal", "value_cash_haircut")}
+        if uneven:
+            out["_expected"]["warning"] = "scenarios cover different numbers of quarters; values are not comparable"
         yrs = set.intersection(*(set(o["years"]) for o in out.values() if "years" in o))
         out["_expected"]["years"] = {y: {k: sum(o["prob"] * o["years"][y][k] for n, o in out.items() if n != "_expected")
                                          for k in ("revenue", "net_income", "eps", "fcf")} for y in sorted(yrs)}
@@ -97,6 +119,7 @@ def table(model: dict) -> str:
         if name == "_expected":
             continue
         rows.append(f"\n[{name}] prob {o['prob']}  value/share {o['value_per_share']:.0f}  "
+                    f"[no terminal value {o['value_ex_terminal']:.0f}; retained cash haircut {o['value_cash_haircut']:.0f}]  "
                     f"(terminal value = {o['terminal_share_of_value']:.0%} of it; FCF over the forecast = {o['cum_fcf_per_share']:.0f}/share)")
         rows.append("  quarter   revenue  gross%   EPS     FCF   " + "  ".join(f"{k}_px" for k in o["quarters"][0]["price_idx"]))
         for q in o["quarters"]:
@@ -107,7 +130,10 @@ def table(model: dict) -> str:
                         f"net income {v['net_income']:.1f}  EPS {v['eps']:.2f}  FCF {v['fcf']:.1f}")
     if "_expected" in res:
         e = res["_expected"]
-        rows.append(f"\n[probability-weighted] value/share {e['value_per_share']:.0f}")
+        rows.append(f"\n[probability-weighted] value/share {e['value_per_share']:.0f}  "
+                    f"[no terminal value {e['value_ex_terminal']:.0f}; retained cash haircut {e['value_cash_haircut']:.0f}]")
+        if e.get("warning"):
+            rows.append("  WARNING: " + e["warning"])
         for y, v in e["years"].items():
             rows.append(f"  FY{y}: revenue {v['revenue']:.1f}  net income {v['net_income']:.1f}  EPS {v['eps']:.2f}  FCF {v['fcf']:.1f}")
     return "\n".join(rows)

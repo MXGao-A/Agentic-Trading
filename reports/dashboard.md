@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-06T02:06-05:00 ET from `data/ledger.jsonl` (89 events). **Paper portfolio - no real money.**
+Generated 2026-12-07T18:51-05:00 ET from `data/ledger.jsonl` (106 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-04 | return +0.0% | SPY +0.0% | excess +0.0% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-07 | return +0.0% | SPY -0.9% | excess +0.9% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -13,7 +13,7 @@ No positions (100% cash).
 | ID | Ticker | Status | v | Exp. return | Horizon | Next review | Last check-in | Title |
 |---|---|---|---|---|---|---|---|---|
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
-| T-0002 | MU | watch | 2 | +24% | 24m | 2026-12-23 | - | Micron: own cash-flow model says the price sits near the fast-collapse case; two years of cash flow are not in the price |
+| T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-18 | 2026-12-07 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
 
 ## Latest triage (G-0002, 2026-12-06)
 
@@ -80,7 +80,7 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
   "short_round_trips_under_60d": 0,
   "avg_holding_days_closed": null,
   "orders_cancelled_or_expired": 0,
-  "thesis_revisions": 1,
+  "thesis_revisions": 2,
   "thesis_status_changes": 2
  },
  "theses": {
@@ -88,8 +88,8 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
    "watch": 2
   },
   "failure_reasons": {},
-  "signals": 9,
-  "sources": 29,
+  "signals": 10,
+  "sources": 36,
   "lessons": 6
  },
  "triage": {
@@ -102,18 +102,18 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
   "none_selected": 1
  },
  "runs": {
-  "runs": 3,
+  "runs": 4,
   "by_status": {
-   "ok": 3
+   "ok": 4
   },
   "usage_total": {
-   "api_sec": 55,
+   "api_sec": 57,
    "api_tencent": 1,
-   "api_yahoo": 14,
+   "api_yahoo": 18,
    "deep_dives": 3,
-   "minutes": 75,
+   "minutes": 115,
    "subagents": 5,
-   "web_searches": 66
+   "web_searches": 71
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
  }
@@ -135,3 +135,4 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
 - 2026-12-06 D-0002 research S-0005 NAND vs DRAM (MU): Next deep-dive candidate after Micron's fiscal Q1 report; sector in a 34% drawdown with a company-specific (Nvidia) shock - possible indiscriminate selling.
 - 2026-12-06 D-0003 watch T-0002: MU at $727 already discounts roughly a 60% memory price fall, about where contract floors sit (own arithmetic from E-0024/E-0025). Expected 24-month return ~+3%: no margin of safety, so no order. Six predictions (P-0006..P-0011) registered before the fiscal Q1 report to test worldview belief W-01. Supersedes the wait-for-the-print stance in D-0002.
 - 2026-12-06 D-0004 watch T-0002: Skeptic verdict on v2: revise (R-0002). Accepted. The model showed something real (cash before the downturn) but my +24% rested on a 25% bull case, a too-mild base, an overstated trough cash flow and no haircut for cash that may never be returned; with the reviewer's corrections the expected return is about zero. No order. Next: fix the model and scenarios, then re-test after the fiscal Q1 report and 10-Q.
+- 2026-12-07 D-0005 watch T-0002: Model corrected per R-0002: weighted value $659 ($580 with a haircut on retained cash) against a $678 price; the price roughly equals the normal-cycle path. No margin of safety, no order. Sell-side targets near $1,562 need the plateau case that my base rate scores 0 of 4. Re-test after the 2026-12-17 report.

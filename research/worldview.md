@@ -65,6 +65,13 @@ turn first.
 
 **Log.**
 - 2026-12-06 created. Evidence E-0024..E-0029. Not yet challenged by the skeptic.
+- 2026-12-07 Skeptic review R-0002 of the Micron thesis tested this belief's valuation consequences. The belief
+  itself stands (confidence stays 0.70) but two of my uses of it were wrong: I gave a 25% chance to a plateau that
+  the belief's own base rate scores 0 of 4, and my first model let cash flow at the trough run above what the
+  capex plans allow. Corrected model (research/models/MU_v2.json): price ($678, E-0032) ~ value of a normal cycle.
+  Sell-side targets (~$1,562, E-0031) price the plateau; the stock does not. So the gap W-01 points to is with
+  the sell side, not with the price. New derived candidate: memory buyers (S-0010). Micron reports 2026-12-17
+  (E-0030); predictions P-0006..P-0015 are in place.
 
 ---
 
