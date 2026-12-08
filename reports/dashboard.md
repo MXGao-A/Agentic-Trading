@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-07T18:51-05:00 ET from `data/ledger.jsonl` (106 events). **Paper portfolio - no real money.**
+Generated 2026-12-08T18:49-05:00 ET from `data/ledger.jsonl` (117 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-07 | return +0.0% | SPY -0.9% | excess +0.9% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-08 | return +0.0% | SPY -0.5% | excess +0.5% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -15,11 +15,11 @@ No positions (100% cash).
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
 | T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-18 | 2026-12-07 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
 
-## Latest triage (G-0002, 2026-12-06)
+## Latest triage (G-0003, 2026-12-08)
 
 | Candidate | gap_size | edge | verifiability | time_to_evidence | downside | Total | Selected |
 |---|---|---|---|---|---|---|---|
-| S-0005 NAND turning down while DRAM stays tight; memory sold as one trade | 3 | 4 | 4 | 5 | 3 | 3.65 | yes |
+| S-0010 Memory buyers as the long-only way to own 'memory is a cycle' (HPQ first) | 3 | 3 | 5 | 2 | 4 | 3.45 |  |
 | S-0003 Boston Scientific: third guidance cut, '2027 trough' framing | 4 | 2 | 4 | 4 | 3 | 3.35 |  |
 | S-0002 CY2027 OPPS rule shifts 340B dollars to non-340B (for-profit) hospitals | 2 | 3 | 5 | 4 | 3 | 3.2 |  |
 | S-0004 Record Class 8 truck orders after EPA27 clarity | 3 | 2 | 3 | 4 | 3 | 2.85 |  |
@@ -27,7 +27,7 @@ No positions (100% cash).
 | S-0006 Supply-constrained optical names de-rated with AI beta | 3 | 2 | 3 | 5 | 2 | 2.8 |  |
 | S-0008 Oil: physical supply normalising vs persistent risk premium | 3 | 1 | 2 | 3 | 3 | 2.3 |  |
 
-Reason: Re-scored under the revised edge definition (what our own work can establish before the data), after doing the scoping work instead of waiting for the print. MU now leads at 3.65. Other candidates unchanged from G-0001.
+Reason: S-0010 (HPQ) scores 3.45, just under the 3.5 bar: the scoping work is done and the base rate is mixed (1 of 2), and the payoff depends on a memory price fall that my own belief W-01 dates to 2028. Trigger to re-triage, set in advance: first quarter in which DRAM contract prices fall, or HPQ below ~$26 (FCF yield ~12.5% on the guide). S-0005 excluded: it became thesis T-0002.
 
 ## Open predictions
 
@@ -88,32 +88,32 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
    "watch": 2
   },
   "failure_reasons": {},
-  "signals": 10,
-  "sources": 36,
+  "signals": 12,
+  "sources": 39,
   "lessons": 6
  },
  "triage": {
-  "triages": 2,
-  "candidates_scored": 14,
+  "triages": 3,
+  "candidates_scored": 21,
   "selected_avg_score": 3.65,
   "selected_outcomes": {
    "watch": 1
   },
-  "none_selected": 1
+  "none_selected": 2
  },
  "runs": {
-  "runs": 4,
+  "runs": 5,
   "by_status": {
-   "ok": 4
+   "ok": 5
   },
   "usage_total": {
-   "api_sec": 57,
+   "api_sec": 61,
    "api_tencent": 1,
-   "api_yahoo": 18,
+   "api_yahoo": 22,
    "deep_dives": 3,
-   "minutes": 115,
+   "minutes": 140,
    "subagents": 5,
-   "web_searches": 71
+   "web_searches": 73
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
  }
@@ -136,3 +136,4 @@ Reason: Re-scored under the revised edge definition (what our own work can estab
 - 2026-12-06 D-0003 watch T-0002: MU at $727 already discounts roughly a 60% memory price fall, about where contract floors sit (own arithmetic from E-0024/E-0025). Expected 24-month return ~+3%: no margin of safety, so no order. Six predictions (P-0006..P-0011) registered before the fiscal Q1 report to test worldview belief W-01. Supersedes the wait-for-the-print stance in D-0002.
 - 2026-12-06 D-0004 watch T-0002: Skeptic verdict on v2: revise (R-0002). Accepted. The model showed something real (cash before the downturn) but my +24% rested on a 25% bull case, a too-mild base, an overstated trough cash flow and no haircut for cash that may never be returned; with the reviewer's corrections the expected return is about zero. No order. Next: fix the model and scenarios, then re-test after the fiscal Q1 report and 10-Q.
 - 2026-12-07 D-0005 watch T-0002: Model corrected per R-0002: weighted value $659 ($580 with a haircut on retained cash) against a $678 price; the price roughly equals the normal-cycle path. No margin of safety, no order. Sell-side targets near $1,562 need the plateau case that my base rate scores 0 of 4. Re-test after the 2026-12-17 report.
+- 2026-12-08 D-0006 research S-0010: HPQ scoped from primary filings; triage G-0003 total 3.45, below the bar, so no deep dive. Kept as a prepared idea with pre-set triggers (first quarterly fall in DRAM contract prices, or price below ~$26). No order; portfolio stays 100% cash.
