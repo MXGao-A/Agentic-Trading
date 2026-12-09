@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-08T18:49-05:00 ET from `data/ledger.jsonl` (117 events). **Paper portfolio - no real money.**
+Generated 2026-12-09T18:48-05:00 ET from `data/ledger.jsonl` (124 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-08 | return +0.0% | SPY -0.5% | excess +0.5% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-09 | return +0.0% | SPY -0.5% | excess +0.5% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -13,7 +13,7 @@ No positions (100% cash).
 | ID | Ticker | Status | v | Exp. return | Horizon | Next review | Last check-in | Title |
 |---|---|---|---|---|---|---|---|---|
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
-| T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-18 | 2026-12-07 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
+| T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-18 | 2026-12-09 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
 
 ## Latest triage (G-0003, 2026-12-08)
 
@@ -89,8 +89,8 @@ Reason: S-0010 (HPQ) scores 3.45, just under the 3.5 bar: the scoping work is do
   },
   "failure_reasons": {},
   "signals": 12,
-  "sources": 39,
-  "lessons": 6
+  "sources": 40,
+  "lessons": 7
  },
  "triage": {
   "triages": 3,
@@ -102,18 +102,18 @@ Reason: S-0010 (HPQ) scores 3.45, just under the 3.5 bar: the scoping work is do
   "none_selected": 2
  },
  "runs": {
-  "runs": 5,
+  "runs": 6,
   "by_status": {
-   "ok": 5
+   "ok": 6
   },
   "usage_total": {
-   "api_sec": 61,
+   "api_sec": 67,
    "api_tencent": 1,
-   "api_yahoo": 22,
+   "api_yahoo": 29,
    "deep_dives": 3,
-   "minutes": 140,
+   "minutes": 155,
    "subagents": 5,
-   "web_searches": 73
+   "web_searches": 76
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
  }
@@ -128,6 +128,7 @@ Reason: S-0010 (HPQ) scores 3.45, just under the 3.5 bar: the scoping work is do
 - **L-0004 Form the view before the data, not after** (2026-12-06): Deferring a candidate until its earnings report gives up the only edge a public-information investor has: doing the arithmetic early. Do the scoping work, write the view, and register predictions ahead of the event. _Applies when: A candidate or held thesis has a dated report or data release ahead and the temptation is to wait for it_
 - **L-0005 A new model is a hypothesis, not a conclusion** (2026-12-06): When a freshly built model overturns the previous view, check it against the base rate it is supposed to respect (do scenarios reproduce the historical fall?), show value without the terminal value, tie depreciation and capex together, and haircut cash the company has never returned - before changing the conclusion. _Applies when: A valuation model gives a large upside, especially when most of the value is terminal value or one scenario_
 - **L-0006 Search the filing for guidance before calling it unknown** (2026-12-06): Before writing 'no guidance found' or 'consensus unknown', search the 10-K liquidity section and run one consensus search; an avoidable unknown weakens the whole thesis. _Applies when: Recording an input as unknown or as an own assumption_
+- **L-0007 Web search cannot explain same-day price moves; classify them with data instead** (2026-12-09): For a same-day move, do not spend searches on "why did X move today" (three attempts returned only older articles). Check EDGAR for a new filing and compare the move with peers and the sector ETF to classify it as company-specific or sector-wide; record the cause as unknown if no filing explains it. _Applies when: A watched or held stock moves sharply on the day of a run_
 
 ## Recent decisions
 
