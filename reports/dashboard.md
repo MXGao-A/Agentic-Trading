@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-10T18:52-05:00 ET from `data/ledger.jsonl` (131 events). **Paper portfolio - no real money.**
+Generated 2026-12-11T18:53-05:00 ET from `data/ledger.jsonl` (139 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-10 | return +0.0% | SPY -3.4% | excess +3.4% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-11 | return +0.0% | SPY -3.1% | excess +3.1% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -88,8 +88,8 @@ Reason: S-0010 (HPQ) scores 3.45, just under the 3.5 bar: the scoping work is do
    "watch": 2
   },
   "failure_reasons": {},
-  "signals": 13,
-  "sources": 42,
+  "signals": 15,
+  "sources": 44,
   "lessons": 7
  },
  "triage": {
@@ -102,16 +102,16 @@ Reason: S-0010 (HPQ) scores 3.45, just under the 3.5 bar: the scoping work is do
   "none_selected": 2
  },
  "runs": {
-  "runs": 7,
+  "runs": 8,
   "by_status": {
-   "ok": 7
+   "ok": 8
   },
   "usage_total": {
-   "api_sec": 79,
+   "api_sec": 92,
    "api_tencent": 1,
-   "api_yahoo": 35,
+   "api_yahoo": 41,
    "deep_dives": 3,
-   "minutes": 170,
+   "minutes": 195,
    "subagents": 5,
    "web_searches": 76
   },

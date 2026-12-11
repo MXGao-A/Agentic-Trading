@@ -208,6 +208,34 @@ def search(query: str, forms: str = "", start: str = "", end: str = "", limit=20
     return out
 
 
+def scan(start: str, end: str, items=("2.02",), top=1000, max_pages=12) -> list[dict]:
+    """Discovery screen: 8-Ks filed in [start, end] by the `top` largest SEC registrants (company_tickers.json is
+    ordered by market value) that carry any of the given items (2.02 = results, 1.01 = material agreement,
+    2.05/2.06 = restructuring/impairment, 5.02 = officer change, 7.01/8.01 = other disclosure)."""
+    raw = json.loads(_get("https://www.sec.gov/files/company_tickers.json"))
+    rank = {}
+    for k, v in raw.items():
+        rank.setdefault(int(v["cik_str"]), (int(k), v["ticker"], v["title"]))
+    seen, out = set(), []
+    for page in range(max_pages):
+        params = {"q": "report", "forms": "8-K", "dateRange": "custom", "startdt": start, "enddt": end, "from": page * 100}
+        hits = json.loads(_get("https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(params)))["hits"]["hits"]
+        if not hits:
+            break
+        for h in hits:
+            s = h["_source"]
+            c = int(s["ciks"][0])
+            if s["adsh"] in seen or c not in rank or rank[c][0] >= top:
+                continue
+            if not set(s.get("items") or []) & set(items):
+                continue
+            seen.add(s["adsh"])
+            out.append({"rank": rank[c][0] + 1, "ticker": rank[c][1], "company": rank[c][2], "filed": s["file_date"],
+                        "items": ",".join(s.get("items") or []),
+                        "index": f"https://www.sec.gov/Archives/edgar/data/{c}/{s['adsh'].replace('-', '')}/"})
+    return sorted(out, key=lambda r: r["rank"])
+
+
 def fetch_text(url: str) -> str:
     """Download a filing document from sec.gov and reduce it to plain text."""
     if not re.match(r"https://(www|data)\.sec\.gov/", url):

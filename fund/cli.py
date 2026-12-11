@@ -1,6 +1,7 @@
 """`python -m fund <command>` - the deterministic tool layer the research agent works through."""
 import argparse
 import atexit
+import datetime as dt
 import hashlib
 import json
 import re
@@ -47,6 +48,15 @@ def _pct(x):
 def c_add(L, a):
     e = registry.add(L, a.type, _body(a), today())
     print(f"recorded {e['type']} {e['id'] or ''} (seq {e['seq']})")
+
+
+def c_scan(L, a):
+    end = dt.date.today()
+    start = end - dt.timedelta(days=a.days)
+    rows = sec.scan(start.isoformat(), end.isoformat(), items=tuple(a.items.split(",")), top=a.top)
+    for r in rows:
+        print(f"#{r['rank']:<5} {r['ticker']:<6} {r['filed']} items {r['items']:<16} {r['company'][:38]:<38} {r['index']}")
+    print(f"{len(rows)} filings from the {a.top} largest registrants, {start} to {end}, items {a.items}")
 
 
 def c_model(L, a):
@@ -429,6 +439,9 @@ def main(argv=None):
     p = cmd("add", c_add, "record a source|signal|triage|thesis|review|prediction|checkin|lesson|decision (JSON)")
     p.add_argument("type", choices=["source", "signal", "triage", "thesis", "review", "prediction", "checkin", "lesson", "decision"])
     p.add_argument("--file"); p.add_argument("--json")
+    p = cmd("scan", c_scan, "discovery screen: recent 8-Ks from the largest companies, filtered by item")
+    p.add_argument("--days", type=int, default=1); p.add_argument("--top", type=int, default=1000)
+    p.add_argument("--items", default="2.02")
     p = cmd("model", c_model, "run a driver-based forecast model file (research/models/TICK.json)")
     p.add_argument("path")
     p = cmd("note", c_note, "register a research note file (industry/company/daily/weekly/monthly/worldview)")

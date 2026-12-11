@@ -46,6 +46,9 @@ dated catalysts. Sources: company filings and calls, trade press, government/ind
 commodity data, estimate revisions. Rotate sectors across days (note which you covered in the journal) so the
 scan does not collapse onto whatever is in the headlines. Lenses: `lens-themes`, `lens-supply-chain`,
 `lens-alt-plays`, `lens-idea-generation`, `lens-sector-overview`.
+- Start with `fund scan --days 1` (3 on Mondays): results and other 8-Ks from the largest companies; measure the
+  price reaction with `fund bars` and look first at large moves against the market. Web search is for context on
+  a specific company or industry, not for "what happened today" (lesson L-0007).
 - First `fund recall <keywords>` - do not rediscover something already logged or already rejected, and apply
   stored lessons.
 - Register each observation worth keeping: sources first (`fund add source`), then `fund add signal` with
