@@ -1,6 +1,6 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-11T18:53-05:00 ET from `data/ledger.jsonl` (139 events). **Paper portfolio - no real money.**
+Generated 2026-12-12T10:24-05:00 ET from `data/ledger.jsonl` (145 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
@@ -13,21 +13,23 @@ No positions (100% cash).
 | ID | Ticker | Status | v | Exp. return | Horizon | Next review | Last check-in | Title |
 |---|---|---|---|---|---|---|---|---|
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
-| T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-18 | 2026-12-09 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
+| T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-17 | 2026-12-12 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
 
-## Latest triage (G-0003, 2026-12-08)
+## Latest triage (G-0004, 2026-12-12)
 
 | Candidate | gap_size | edge | verifiability | time_to_evidence | downside | Total | Selected |
 |---|---|---|---|---|---|---|---|
+| S-0014 Adobe at 11x earnings: what revenue decline does the price assume? | 4 | 3 | 4 | 4 | 3 | 3.6 | yes |
 | S-0010 Memory buyers as the long-only way to own 'memory is a cycle' (HPQ first) | 3 | 3 | 5 | 2 | 4 | 3.45 |  |
 | S-0003 Boston Scientific: third guidance cut, '2027 trough' framing | 4 | 2 | 4 | 4 | 3 | 3.35 |  |
 | S-0002 CY2027 OPPS rule shifts 340B dollars to non-340B (for-profit) hospitals | 2 | 3 | 5 | 4 | 3 | 3.2 |  |
+| S-0015 lululemon at 7.6x earnings after revenue stalls | 3 | 2 | 4 | 4 | 3 | 3.05 |  |
 | S-0004 Record Class 8 truck orders after EPA27 clarity | 3 | 2 | 3 | 4 | 3 | 2.85 |  |
 | S-0007 FIS: -23% on guidance cut and CFO exit | 3 | 2 | 4 | 2 | 3 | 2.85 |  |
 | S-0006 Supply-constrained optical names de-rated with AI beta | 3 | 2 | 3 | 5 | 2 | 2.8 |  |
 | S-0008 Oil: physical supply normalising vs persistent risk premium | 3 | 1 | 2 | 3 | 3 | 2.3 |  |
 
-Reason: S-0010 (HPQ) scores 3.45, just under the 3.5 bar: the scoping work is done and the base rate is mixed (1 of 2), and the payoff depends on a memory price fall that my own belief W-01 dates to 2028. Trigger to re-triage, set in advance: first quarter in which DRAM contract prices fall, or HPQ below ~$26 (FCF yield ~12.5% on the guide). S-0005 excluded: it became thesis T-0002.
+Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on guided GAAP earnings and a business still guiding growth is large and testable every quarter. Deep dive (with own driver model and skeptic review) is the first task of Monday's daily run; the weekly run has no deep-dive budget.
 
 ## Open predictions
 
@@ -89,29 +91,30 @@ Reason: S-0010 (HPQ) scores 3.45, just under the 3.5 bar: the scoping work is do
   },
   "failure_reasons": {},
   "signals": 15,
-  "sources": 44,
+  "sources": 45,
   "lessons": 7
  },
  "triage": {
-  "triages": 3,
-  "candidates_scored": 21,
-  "selected_avg_score": 3.65,
+  "triages": 4,
+  "candidates_scored": 30,
+  "selected_avg_score": 3.62,
   "selected_outcomes": {
-   "watch": 1
+   "watch": 1,
+   "no thesis yet": 1
   },
   "none_selected": 2
  },
  "runs": {
-  "runs": 8,
+  "runs": 9,
   "by_status": {
-   "ok": 8
+   "ok": 9
   },
   "usage_total": {
    "api_sec": 92,
    "api_tencent": 1,
-   "api_yahoo": 41,
+   "api_yahoo": 42,
    "deep_dives": 3,
-   "minutes": 195,
+   "minutes": 215,
    "subagents": 5,
    "web_searches": 76
   },
