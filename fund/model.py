@@ -59,7 +59,9 @@ def run(model: dict, scenario: str) -> dict:
             else:
                 cogs *= (1 + vol_w) * (1 + ph.get("unit_cost", 0.0))
                 da *= 1 + ph.get("da_growth", 0.0)
-            interest = max(cash, 0) * pr["cash_yield"] / 4
+            # Free cash flow is valued as if paid out each quarter, so interest is earned only on the
+            # starting net cash. Earning it on accumulated cash as well would count that cash twice.
+            interest = max(s0["net_cash"], 0) * pr["cash_yield"] / 4
             pretax = rev - cogs - opex + interest
             ni = pretax * (1 - pr["tax_rate"]) if pretax > 0 else pretax
             new_ar = rev * pr["dso_days"] / 91
@@ -80,7 +82,8 @@ def run(model: dict, scenario: str) -> dict:
     for i, q in enumerate(quarters, 1):
         pv += q["fcf"] / (1 + r) ** (i / 4)
     # terminal value on the LAST QUARTER annualised, so a still-falling year is not capitalised at its average
-    term_fcf = min(quarters[-1]["fcf"], quarters[-1]["net_income"]) if s0.get("ppe") else quarters[-1]["fcf"]
+    # never capitalise cash flow above net income: the excess is depreciation not being reinvested
+    term_fcf = min(quarters[-1]["fcf"], quarters[-1]["net_income"])
     tv = max(term_fcf * 4, 0) * pr["terminal_fcf_multiple"] / (1 + r) ** (len(quarters) / 4)
     credit = pr.get("retained_cash_credit", 1.0)
     value = (s0["net_cash"] + pv + tv) / shares

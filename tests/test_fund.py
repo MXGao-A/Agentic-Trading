@@ -407,6 +407,24 @@ class ModelTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             model.run_all(m)
 
+    def test_model_does_not_count_cash_twice(self):
+        # A business earning a constant amount, valued as a perpetuity, must be worth income / rate.
+        # Interest on accumulated cash (already valued as paid out) or a terminal value on cash flow
+        # above net income would push the value higher.
+        from fund import model
+        m = {"start": {"label": "Q4", "fiscal_q": 4, "fiscal_year": 2026, "lines": {"A": 100.0}, "cogs": 40.0, "opex": 10.0,
+                       "da": 5.0, "receivables": 0.0, "net_cash": 0.0, "shares": 1.0},
+             "params": {"tax_rate": 0.2, "dso_days": 0, "cash_yield": 0.05, "discount_rate": 0.10, "terminal_fcf_multiple": 10},
+             "scenarios": {"flat": {"prob": 1.0, "phases": [{"quarters": 20, "lines": {"A": {"volume": 0.0, "price": 0.0}},
+                                                             "capex": 5.0}]}}}
+        r = model.run(m, "flat")
+        self.assertAlmostEqual(r["quarters"][-1]["net_income"], 40.0)          # no interest on retained cash
+        self.assertLess(abs(r["value_per_share"] / 1600.0 - 1), 0.05)          # 160 a year / 10%
+        m["scenarios"]["flat"]["phases"][0]["capex"] = 0.0                      # cash flow now above net income
+        r2 = model.run(m, "flat")
+        tv = lambda o: o["value_per_share"] - o["value_ex_terminal"]
+        self.assertAlmostEqual(tv(r2), tv(r))                                   # terminal value stays on net income
+
 
 if __name__ == "__main__":
     unittest.main()

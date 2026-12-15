@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-12T10:24-05:00 ET from `data/ledger.jsonl` (145 events). **Paper portfolio - no real money.**
+Generated 2026-12-14T19:06-05:00 ET from `data/ledger.jsonl` (178 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-11 | return +0.0% | SPY -3.1% | excess +3.1% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-14 | return +0.0% | SPY -4.2% | excess +4.2% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -13,7 +13,8 @@ No positions (100% cash).
 | ID | Ticker | Status | v | Exp. return | Horizon | Next review | Last check-in | Title |
 |---|---|---|---|---|---|---|---|---|
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
-| T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-17 | 2026-12-12 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
+| T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-17 | 2026-12-14 weakened | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
+| T-0003 | ADBE | candidate | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
 
 ## Latest triage (G-0004, 2026-12-12)
 
@@ -50,6 +51,12 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 | P-0013 | T-0002 | earnings | 264 [225, 285] USD billion | 2027-10-31 | Micron fiscal year 2027 reported revenue (own model, probability-weighted 264; bear 232, bull 280) |
 | P-0014 | T-0002 | earnings | 148 [115, 165] USD billion | 2027-10-31 | Micron fiscal year 2027 adjusted free cash flow as reported in its earnings release (own model, probability-weighted 148; bear 135, bull 154) |
 | P-0015 | T-0002 | earnings | 170 [138, 188] USD per share | 2027-10-31 | Micron fiscal year 2027 GAAP diluted EPS (own model, probability-weighted 170; bear 147, bull 183) |
+| P-0016 | T-0003 | earnings | p=0.70 | 2027-03-31 | Adobe reports FQ1-27 (quarter ending about 2027-03-05, 14 weeks) total revenue above $7.35B, the top of its target range. |
+| P-0017 | T-0003 | earnings | 3.22 [3.12, 3.3] USD billion | 2027-03-31 | Adobe FQ1-27 Creativity subscription revenue as reported (14-week quarter), USD billion. |
+| P-0018 | T-0003 | earnings | p=0.35 | 2027-06-30 | Adobe reports FQ2-27 (13-week quarter ending about 2027-06-04) total revenue below $6.87B, i.e. below FQ4-26. |
+| P-0019 | T-0003 | earnings | p=0.60 | 2027-12-24 | Adobe reports FY2027 total revenue above $28.10B, the top of its initial target range. |
+| P-0020 | T-0003 | earnings | 28.2 [27.6, 28.8] USD billion | 2027-12-24 | Adobe FY2027 total revenue as reported (53 weeks), USD billion. |
+| P-0021 | T-0003 | industry_trend | p=0.30 | 2027-12-24 | Adobe reports FY2027 Creativity subscription revenue below FY2026's $11.89B, despite the 53rd week. |
 
 ## Due now
 
@@ -61,12 +68,12 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 15 | 0 | - | - | - | - | - |
-| earnings | 10 | 0 | - | - | - | - | - |
-| industry_trend | 4 | 0 | - | - | - | - | - |
+| all | 21 | 0 | - | - | - | - | - |
+| earnings | 15 | 0 | - | - | - | - | - |
+| industry_trend | 5 | 0 | - | - | - | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
-| basis:base_rate | 3 | 0 | - | - | - | - | - |
-| basis:judgment | 2 | 0 | - | - | - | - | - |
+| basis:base_rate | 5 | 0 | - | - | - | - | - |
+| basis:judgment | 4 | 0 | - | - | - | - | - |
 | basis:legacy_unstated | 3 | 0 | - | - | - | - | - |
 | view:W-01 | 10 | 0 | - | - | - | - | - |
 
@@ -82,17 +89,18 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
   "short_round_trips_under_60d": 0,
   "avg_holding_days_closed": null,
   "orders_cancelled_or_expired": 0,
-  "thesis_revisions": 2,
+  "thesis_revisions": 3,
   "thesis_status_changes": 2
  },
  "theses": {
   "by_status": {
-   "watch": 2
+   "watch": 2,
+   "candidate": 1
   },
   "failure_reasons": {},
-  "signals": 15,
-  "sources": 45,
-  "lessons": 7
+  "signals": 16,
+  "sources": 57,
+  "lessons": 9
  },
  "triage": {
   "triages": 4,
@@ -100,23 +108,23 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
   "selected_avg_score": 3.62,
   "selected_outcomes": {
    "watch": 1,
-   "no thesis yet": 1
+   "candidate": 1
   },
   "none_selected": 2
  },
  "runs": {
-  "runs": 9,
+  "runs": 10,
   "by_status": {
-   "ok": 9
+   "ok": 10
   },
   "usage_total": {
-   "api_sec": 92,
+   "api_sec": 141,
    "api_tencent": 1,
-   "api_yahoo": 42,
-   "deep_dives": 3,
-   "minutes": 215,
-   "subagents": 5,
-   "web_searches": 76
+   "api_yahoo": 61,
+   "deep_dives": 4,
+   "minutes": 290,
+   "subagents": 7,
+   "web_searches": 78
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
  }
@@ -132,6 +140,8 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 - **L-0005 A new model is a hypothesis, not a conclusion** (2026-12-06): When a freshly built model overturns the previous view, check it against the base rate it is supposed to respect (do scenarios reproduce the historical fall?), show value without the terminal value, tie depreciation and capex together, and haircut cash the company has never returned - before changing the conclusion. _Applies when: A valuation model gives a large upside, especially when most of the value is terminal value or one scenario_
 - **L-0006 Search the filing for guidance before calling it unknown** (2026-12-06): Before writing 'no guidance found' or 'consensus unknown', search the 10-K liquidity section and run one consensus search; an avoidable unknown weakens the whole thesis. _Applies when: Recording an input as unknown or as an own assumption_
 - **L-0007 Web search cannot explain same-day price moves; classify them with data instead** (2026-12-09): For a same-day move, do not spend searches on "why did X move today" (three attempts returned only older articles). Check EDGAR for a new filing and compare the move with peers and the sector ETF to classify it as company-specific or sector-wide; record the cause as unknown if no filing explains it. _Applies when: A watched or held stock moves sharply on the day of a run_
+- **L-0008 Test a valuation engine against a case with a known answer before trusting it** (2026-12-14): Before any model output is registered, run the engine on a flat business and check that value = income / discount rate. Cash valued as paid out must not also earn interest inside the model, and the terminal value must never sit on cash flow above net income. _Applies when: Building or changing fund/model.py; registering any scenario value_
+- **L-0009 Read what a target excludes, and measure a price reaction from before the run-up** (2026-12-14): When comparing results with earlier targets, check whether the targets excluded pending acquisitions; compare like with like and label organic figures as inference. When citing a share-price reaction as evidence of what was priced in, show the path over the prior month against the sector, not one close-to-close window. _Applies when: Guidance-versus-actual comparisons; any 'the market already knew' argument_
 
 ## Recent decisions
 
@@ -141,3 +151,5 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 - 2026-12-06 D-0004 watch T-0002: Skeptic verdict on v2: revise (R-0002). Accepted. The model showed something real (cash before the downturn) but my +24% rested on a 25% bull case, a too-mild base, an overstated trough cash flow and no haircut for cash that may never be returned; with the reviewer's corrections the expected return is about zero. No order. Next: fix the model and scenarios, then re-test after the fiscal Q1 report and 10-Q.
 - 2026-12-07 D-0005 watch T-0002: Model corrected per R-0002: weighted value $659 ($580 with a haircut on retained cash) against a $678 price; the price roughly equals the normal-cycle path. No margin of safety, no order. Sell-side targets near $1,562 need the plateau case that my base rate scores 0 of 4. Re-test after the 2026-12-17 report.
 - 2026-12-08 D-0006 research S-0010: HPQ scoped from primary filings; triage G-0003 total 3.45, below the bar, so no deep dive. Kept as a prepared idea with pre-set triggers (first quarterly fall in DRAM contract prices, or price below ~$26). No order; portfolio stays 100% cash.
+- 2026-12-14 D-0007 watch T-0003: Adobe: corrected weighted value $166 vs price $204.93 (-19%); base case equals the price; 45% weight on paths worth $86-130. Skeptic verdict 'revise' (R-0003) accepted in full and thesis revised to v2. No variant view against the market or the sell side ($180-215 targets). Not a candidate: a purchase needs Creativity at or above $3.22B in FQ1-27 with unit cost of revenue no longer rising, or a price near $125. Opportunity cost: none, cash stays at 100%.
+- 2026-12-14 D-0008 no_action portfolio: No thesis is active. MU's corrected model value ($584) is further below the price ($740) than before; MOS and HPQ unchanged (HPQ $27.52, trigger ~$26 not reached). 100% cash.

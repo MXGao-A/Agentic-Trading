@@ -1,0 +1,319 @@
+{
+ "ticker": "ADBE",
+ "version": 2,
+ "units": "USD billion",
+ "as_of": "2026-12-15",
+ "sources": [
+  "E-0045",
+  "E-0046",
+  "E-0047"
+ ],
+ "notes": {
+  "changes_from_v1": "After skeptic review R-0003: (1) engine fixed - cash flow is valued as paid out, so no interest is earned on it, and the terminal value never capitalises cash flow above net income; (2) start costs set to reported FQ4-26 cost of revenue 0.813 and operating expenses 3.635; (3) cost of revenue per dollar of revenue rises every quarter (it rose 30% y/y in FQ4-26 against ~12% revenue growth, E-0045); (4) base case no longer assumes cost cuts; (5) a middle 'erosion' path added; (6) bear terminal multiple is applied in the thesis at 6x.",
+  "basis": "All quarters are 13 weeks. FY2027 has a 53rd week that the company says adds about 0.52 of revenue (E-0045); add it (and roughly 0.15-0.2 of net income, my estimate) when comparing with reported figures or targets.",
+  "calibration": "Company FY27 targets less the extra week: revenue 27.38-27.58, net income about 7.65. The base case gives 27.55 and about 7.6 for FY27.",
+  "drivers": "'volume' is my assumed quarterly growth of each subscription line (price not separated). Net income is GAAP: stock compensation (~2.1 a year) is a cost. Buybacks and acquisitions are not modelled; Adobe spent ~2.2 on acquisitions in FY26, so owner cash flow is, if anything, below net income.",
+  "bear_multiple": "The thesis values bear at 6x and erosion at 8x terminal cash flow instead of the 10x in this file (lesson L-0003)."
+ },
+ "start": {
+  "label": "FQ4-26",
+  "fiscal_q": 4,
+  "fiscal_year": 2026,
+  "lines": {
+   "Creativity": 3.01,
+   "Productivity": 1.95,
+   "CXO": 1.69,
+   "Other": 0.22
+  },
+  "cogs": 0.813,
+  "opex": 3.635,
+  "da": 0.2,
+  "receivables": 0.0,
+  "net_cash": -0.14,
+  "shares": 0.38
+ },
+ "params": {
+  "tax_rate": 0.205,
+  "dso_days": 0,
+  "cash_yield": 0.0,
+  "discount_rate": 0.1,
+  "terminal_fcf_multiple": 10,
+  "retained_cash_credit": 1.0
+ },
+ "scenarios": {
+  "bull": {
+   "prob": 0.15,
+   "label": "Transition works: Creativity flat in FY27 then +2% a year, Productivity +6%, CXO +10%; operating costs +3% a year; unit cost of revenue +2% a year",
+   "phases": [
+    {
+     "quarters": 4,
+     "lines": {
+      "Creativity": {
+       "volume": 0.0,
+       "price": 0
+      },
+      "Productivity": {
+       "volume": 0.01,
+       "price": 0
+      },
+      "CXO": {
+       "volume": 0.018,
+       "price": 0
+      },
+      "Other": {
+       "volume": -0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.003,
+     "capex": 0.05,
+     "da_growth": 0.0
+    },
+    {
+     "quarters": 16,
+     "lines": {
+      "Creativity": {
+       "volume": 0.005,
+       "price": 0
+      },
+      "Productivity": {
+       "volume": 0.015,
+       "price": 0
+      },
+      "CXO": {
+       "volume": 0.024,
+       "price": 0
+      },
+      "Other": {
+       "volume": -0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.008,
+     "capex": 0.05,
+     "da_growth": 0.0
+    }
+   ]
+  },
+  "base": {
+   "prob": 0.4,
+   "label": "FY27 as targeted, then Creativity -6% a year for two years and -4% after; Productivity +2% then flat; CXO +6% then +4%; operating costs flat; unit cost of revenue +4% a year",
+   "phases": [
+    {
+     "quarters": 4,
+     "lines": {
+      "Creativity": {
+       "volume": -0.007,
+       "price": 0
+      },
+      "Productivity": {
+       "volume": 0.006,
+       "price": 0
+      },
+      "CXO": {
+       "volume": 0.012,
+       "price": 0
+      },
+      "Other": {
+       "volume": -0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": 0.0,
+     "capex": 0.05,
+     "da_growth": 0.0
+    },
+    {
+     "quarters": 8,
+     "lines": {
+      "Creativity": {
+       "volume": -0.015,
+       "price": 0
+      },
+      "Productivity": {
+       "volume": 0.005,
+       "price": 0
+      },
+      "CXO": {
+       "volume": 0.015,
+       "price": 0
+      },
+      "Other": {
+       "volume": -0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": 0.0,
+     "capex": 0.05,
+     "da_growth": 0.0
+    },
+    {
+     "quarters": 8,
+     "lines": {
+      "Creativity": {
+       "volume": -0.01,
+       "price": 0
+      },
+      "Productivity": {
+       "volume": 0.0,
+       "price": 0
+      },
+      "CXO": {
+       "volume": 0.01,
+       "price": 0
+      },
+      "Other": {
+       "volume": -0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": 0.0,
+     "capex": 0.05,
+     "da_growth": 0.0
+    }
+   ]
+  },
+  "erosion": {
+   "prob": 0.2,
+   "label": "Creativity -4% in FY27 then -10% a year; Productivity flat then -2% a year; CXO +4% then +2%; operating costs cut 1% a year from FY28",
+   "phases": [
+    {
+     "quarters": 4,
+     "lines": {
+      "Creativity": {
+       "volume": -0.012,
+       "price": 0
+      },
+      "Productivity": {
+       "volume": 0.003,
+       "price": 0
+      },
+      "CXO": {
+       "volume": 0.01,
+       "price": 0
+      },
+      "Other": {
+       "volume": -0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": 0.0,
+     "capex": 0.05,
+     "da_growth": 0.0
+    },
+    {
+     "quarters": 16,
+     "lines": {
+      "Creativity": {
+       "volume": -0.026,
+       "price": 0
+      },
+      "Productivity": {
+       "volume": -0.005,
+       "price": 0
+      },
+      "CXO": {
+       "volume": 0.005,
+       "price": 0
+      },
+      "Other": {
+       "volume": -0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": -0.0025,
+     "capex": 0.05,
+     "da_growth": 0.0
+    }
+   ]
+  },
+  "bear": {
+   "prob": 0.25,
+   "label": "Substitution: Creativity misses the FY27 target and falls ~19% a year for three years, Productivity -6% a year, CXO stalls; operating costs cut only 2-3% a year",
+   "phases": [
+    {
+     "quarters": 4,
+     "lines": {
+      "Creativity": {
+       "volume": -0.02,
+       "price": 0
+      },
+      "Productivity": {
+       "volume": 0.0,
+       "price": 0
+      },
+      "CXO": {
+       "volume": 0.008,
+       "price": 0
+      },
+      "Other": {
+       "volume": -0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": 0.0,
+     "capex": 0.05,
+     "da_growth": 0.0
+    },
+    {
+     "quarters": 12,
+     "lines": {
+      "Creativity": {
+       "volume": -0.05,
+       "price": 0
+      },
+      "Productivity": {
+       "volume": -0.015,
+       "price": 0
+      },
+      "CXO": {
+       "volume": 0.003,
+       "price": 0
+      },
+      "Other": {
+       "volume": -0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.015,
+     "opex_growth": -0.006,
+     "capex": 0.05,
+     "da_growth": 0.0
+    },
+    {
+     "quarters": 4,
+     "lines": {
+      "Creativity": {
+       "volume": -0.02,
+       "price": 0
+      },
+      "Productivity": {
+       "volume": -0.01,
+       "price": 0
+      },
+      "CXO": {
+       "volume": 0.0,
+       "price": 0
+      },
+      "Other": {
+       "volume": -0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.01,
+     "opex_growth": -0.008,
+     "capex": 0.05,
+     "da_growth": 0.0
+    }
+   ]
+  }
+ }
+}
