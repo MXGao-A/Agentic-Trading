@@ -75,6 +75,59 @@ turn first.
 
 ---
 
+## W-02 AI data-centre spending has outrun the cash flow of the companies paying for it; growth slows sharply in 2027
+Created 2026-12-15 · confidence that the core claim holds: **0.60**
+
+**Claim.** Combined capital spending of the five largest buyers (Microsoft, Alphabet, Amazon, Meta, Oracle) more
+than doubled in a year and now exceeds their combined operating cash flow. Spending keeps rising in dollars, but
+year-on-year growth falls from ~113% (quarter to September 2026) to **under 30% by the quarter to September
+2027**. The brake is funding, not demand: each further dollar now has to come from debt, new shares, leases or
+customers' prepayments, and those providers ask for a return.
+
+**What I counted (fact; E-0058 to E-0062, SEC XBRL, USD billion, five companies combined; Oracle's quarters end
+two months later).**
+
+| Quarter to | Sep-25 | Dec-25 | Mar-26 | Jun-26 | Sep-26 |
+|---|---|---|---|---|---|
+| Capex | 109.3 | 137.3 | 146.3 | 193.5 | 232.8 |
+| Operating cash flow | 161.1 | 186.1 | 165.3 | 194.9 | 181.9 |
+| Capex / operating cash flow | 0.68 | 0.74 | 0.89 | 0.99 | **1.28** |
+
+Capex +113% in a year; operating cash flow +13%. In the latest quarter Amazon (77.3 vs 42.4), Alphabet (51.4 vs
+42.3), Meta (33.9 vs 32.8) and Oracle (30.8 vs 6.4) each spent more than they generated; only Microsoft did not
+(39.4 vs 58.0). Oracle sold 227M new shares in two quarters and reports ~$110B of spending covered by customer
+prepayments, customer-supplied hardware and vendor financing (E-0055). Finance leases are not in these capex
+figures, so true commitments are larger.
+
+**Causal chain.**
+1. (fact) The group has moved from spending 68% of operating cash flow to 128% in four quarters.
+2. (inference) Buybacks and dividends compete for the same cash; the gap is being filled by debt, equity and
+   vendor or customer financing. That is sustainable for a while - these are the strongest balance sheets in the
+   world - but each quarter at +20% sequential growth adds ~$45B to the gap.
+3. (assumption) Boards and lenders tolerate capex above cash flow for a year or two, not indefinitely, unless
+   AI revenue is visibly catching up. Oracle's backlog ($638B) shows demand is contracted; it does not show that
+   the end customers can pay.
+4. (inference) Growth therefore slows by flattening, not by cuts: a level of ~$250-300B a quarter held through
+   2027 is still more than twice 2025. For suppliers priced on continued doubling, flat is a disappointment.
+5. (unknown) How much of 2027 spending is already committed in purchase obligations; what each company has
+   guided for 2027 (I have not read the calls); how fast AI revenue is growing against depreciation.
+
+**What the price assumes.** Not measured yet. SMH fell from $427 to $410 in two sessions with Oracle up 10%,
+which fits no simple story. Before this belief is used for any position I need the 2027 capex guidance of each
+company and the revenue growth embedded in two or three supplier share prices.
+
+**Link to W-01.** A funding-driven flattening of demand growth during 2027 would arrive as memory supply
+additions come on line (Micron's Idaho fab, mid-2027) - the combination W-01 needs for prices to fall.
+
+**What would change my mind.** Combined operating cash flow growing faster than 30% a year for two quarters
+(AI revenue arriving); or the group holding capex above 1.3x cash flow through mid-2027 with credit spreads and
+share prices unaffected - then funding is not a constraint and the claim is wrong.
+
+**Predictions.** P-0022, P-0023 (tagged W-02).
+
+**Log**
+- 2026-12-15: created. Evidence is cash-flow statements only; no call transcripts read (sites blocked).
+
 ## Open questions (no view yet - research agenda, most valuable first)
 1. How long does AI data-center capex keep growing, and what is the next binding constraint after memory
    (power, packaging, networking)? Drives W-01's demand side and a dozen other industries.
@@ -82,3 +135,4 @@ turn first.
 3. US healthcare policy direction (exchange subsidies, Medicare Advantage rates): who is structurally hurt.
 4. Fertiliser: does phosphate margin recover when sulfur normalises (see T-0001; the skeptic rejected my first try).
 5. Medical devices: is BSX's share loss one-off or structural (S-0003).
+- 2026-12-15: question 1 now has a first answer in belief W-02 (funding side). Still open inside it: the next physical constraint after memory, and each buyer's 2027 guidance.

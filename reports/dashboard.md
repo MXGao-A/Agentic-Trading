@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-14T19:06-05:00 ET from `data/ledger.jsonl` (178 events). **Paper portfolio - no real money.**
+Generated 2026-12-15T18:53-05:00 ET from `data/ledger.jsonl` (191 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-14 | return +0.0% | SPY -4.2% | excess +4.2% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-15 | return +0.0% | SPY -5.4% | excess +5.4% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -57,6 +57,8 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 | P-0019 | T-0003 | earnings | p=0.60 | 2027-12-24 | Adobe reports FY2027 total revenue above $28.10B, the top of its initial target range. |
 | P-0020 | T-0003 | earnings | 28.2 [27.6, 28.8] USD billion | 2027-12-24 | Adobe FY2027 total revenue as reported (53 weeks), USD billion. |
 | P-0021 | T-0003 | industry_trend | p=0.30 | 2027-12-24 | Adobe reports FY2027 Creativity subscription revenue below FY2026's $11.89B, despite the 53rd week. |
+| P-0022 | - | industry_trend | p=0.75 | 2027-03-31 | Combined capex of Microsoft, Alphabet, Amazon, Meta (quarter ending 2026-12-31) and Oracle (quarter ending 2027-02-28) exceeds their combined operating cash flow for the same quarters. |
+| P-0023 | - | industry_trend | p=0.55 | 2027-12-31 | Combined capex of Microsoft, Alphabet, Amazon, Meta (quarter ending 2027-09-30) and Oracle (quarter ending 2027-11-30) is below $302.6B, i.e. less than 30% above the $232.8B of a year earlier. |
 
 ## Due now
 
@@ -68,14 +70,15 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 21 | 0 | - | - | - | - | - |
+| all | 23 | 0 | - | - | - | - | - |
 | earnings | 15 | 0 | - | - | - | - | - |
-| industry_trend | 5 | 0 | - | - | - | - | - |
+| industry_trend | 7 | 0 | - | - | - | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
 | basis:base_rate | 5 | 0 | - | - | - | - | - |
-| basis:judgment | 4 | 0 | - | - | - | - | - |
+| basis:judgment | 6 | 0 | - | - | - | - | - |
 | basis:legacy_unstated | 3 | 0 | - | - | - | - | - |
 | view:W-01 | 10 | 0 | - | - | - | - | - |
+| view:W-02 | 2 | 0 | - | - | - | - | - |
 
 ### Selection, stability, theses, runs
 
@@ -99,7 +102,7 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
   },
   "failure_reasons": {},
   "signals": 16,
-  "sources": 57,
+  "sources": 62,
   "lessons": 9
  },
  "triage": {
@@ -113,16 +116,16 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
   "none_selected": 2
  },
  "runs": {
-  "runs": 10,
+  "runs": 11,
   "by_status": {
-   "ok": 10
+   "ok": 11
   },
   "usage_total": {
-   "api_sec": 141,
+   "api_sec": 193,
    "api_tencent": 1,
-   "api_yahoo": 61,
+   "api_yahoo": 75,
    "deep_dives": 4,
-   "minutes": 290,
+   "minutes": 315,
    "subagents": 7,
    "web_searches": 78
   },
@@ -153,3 +156,4 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 - 2026-12-08 D-0006 research S-0010: HPQ scoped from primary filings; triage G-0003 total 3.45, below the bar, so no deep dive. Kept as a prepared idea with pre-set triggers (first quarterly fall in DRAM contract prices, or price below ~$26). No order; portfolio stays 100% cash.
 - 2026-12-14 D-0007 watch T-0003: Adobe: corrected weighted value $166 vs price $204.93 (-19%); base case equals the price; 45% weight on paths worth $86-130. Skeptic verdict 'revise' (R-0003) accepted in full and thesis revised to v2. No variant view against the market or the sell side ($180-215 targets). Not a candidate: a purchase needs Creativity at or above $3.22B in FQ1-27 with unit cost of revenue no longer rising, or a price near $125. Opportunity cost: none, cash stays at 100%.
 - 2026-12-14 D-0008 no_action portfolio: No thesis is active. MU's corrected model value ($584) is further below the price ($740) than before; MOS and HPQ unchanged (HPQ $27.52, trigger ~$26 not reached). 100% cash.
+- 2026-12-15 D-0009 no_action portfolio: No active thesis and no new candidate. Day spent forming belief W-02 on AI capital spending from SEC cash-flow data; it is not yet tied to any price. MU reports 12-17 with predictions already registered. 100% cash.
