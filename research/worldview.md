@@ -127,6 +127,15 @@ share prices unaffected - then funding is not a constraint and the claim is wron
 
 **Log**
 - 2026-12-15: created. Evidence is cash-flow statements only; no call transcripts read (sites blocked).
+- 2026-12-16: read the buyers' releases, which I should have done before registering predictions. (1) Amazon
+  expects ~$220B of capex for 2026; with $172B (net) spent in nine months that implies ~$45-50B in the fourth
+  quarter, down from $77B (E-0063). With a seasonally strong December quarter for cash flow, the combined ratio
+  could fall back to about 1.0: my 75% on P-0022 was too high; today I would say about 50%. The prediction stays
+  as registered. (2) Meta's 2026 outlook ($135-145B including leases, E-0064) implies a higher fourth quarter.
+  (3) Jabil expects AI-related revenue +92% in the year to August 2027 (E-0065) - a supplier's order book says
+  spending is still nearly doubling into mid-2027, which is evidence against P-0023. Net: the fact (capex above
+  cash flow) stands; the timing of the slowdown is less supported than I wrote. **Confidence lowered 0.60 -> 0.50.**
+  Micron rose 8% to $802 and SMH 5.5% today; the market is leaning the other way from this belief.
 
 ## Open questions (no view yet - research agenda, most valuable first)
 1. How long does AI data-center capex keep growing, and what is the next binding constraint after memory

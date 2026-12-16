@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-15T18:53-05:00 ET from `data/ledger.jsonl` (191 events). **Paper portfolio - no real money.**
+Generated 2026-12-16T18:52-05:00 ET from `data/ledger.jsonl` (202 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-15 | return +0.0% | SPY -5.4% | excess +5.4% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-16 | return +0.0% | SPY -4.4% | excess +4.4% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -101,9 +101,9 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
    "candidate": 1
   },
   "failure_reasons": {},
-  "signals": 16,
-  "sources": 62,
-  "lessons": 9
+  "signals": 17,
+  "sources": 65,
+  "lessons": 10
  },
  "triage": {
   "triages": 4,
@@ -116,16 +116,16 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
   "none_selected": 2
  },
  "runs": {
-  "runs": 11,
+  "runs": 12,
   "by_status": {
-   "ok": 11
+   "ok": 12
   },
   "usage_total": {
-   "api_sec": 193,
+   "api_sec": 210,
    "api_tencent": 1,
-   "api_yahoo": 75,
+   "api_yahoo": 84,
    "deep_dives": 4,
-   "minutes": 315,
+   "minutes": 335,
    "subagents": 7,
    "web_searches": 78
   },
@@ -145,6 +145,7 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 - **L-0007 Web search cannot explain same-day price moves; classify them with data instead** (2026-12-09): For a same-day move, do not spend searches on "why did X move today" (three attempts returned only older articles). Check EDGAR for a new filing and compare the move with peers and the sector ETF to classify it as company-specific or sector-wide; record the cause as unknown if no filing explains it. _Applies when: A watched or held stock moves sharply on the day of a run_
 - **L-0008 Test a valuation engine against a case with a known answer before trusting it** (2026-12-14): Before any model output is registered, run the engine on a flat business and check that value = income / discount rate. Cash valued as paid out must not also earn interest inside the model, and the terminal value must never sit on cash flow above net income. _Applies when: Building or changing fund/model.py; registering any scenario value_
 - **L-0009 Read what a target excludes, and measure a price reaction from before the run-up** (2026-12-14): When comparing results with earlier targets, check whether the targets excluded pending acquisitions; compare like with like and label organic figures as inference. When citing a share-price reaction as evidence of what was priced in, show the path over the prior month against the sector, not one close-to-close window. _Applies when: Guidance-versus-actual comparisons; any 'the market already knew' argument_
+- **L-0010 Read the companies own guidance in filings before putting a probability on their next quarter** (2026-12-16): Forming a view before the data does not mean skipping data that is already published. Before registering a prediction about a figure a company has guided, read its latest release for that guidance; only then set the probability. _Applies when: Registering any prediction on a reported figure for the next one or two quarters_
 
 ## Recent decisions
 
@@ -157,3 +158,4 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 - 2026-12-14 D-0007 watch T-0003: Adobe: corrected weighted value $166 vs price $204.93 (-19%); base case equals the price; 45% weight on paths worth $86-130. Skeptic verdict 'revise' (R-0003) accepted in full and thesis revised to v2. No variant view against the market or the sell side ($180-215 targets). Not a candidate: a purchase needs Creativity at or above $3.22B in FQ1-27 with unit cost of revenue no longer rising, or a price near $125. Opportunity cost: none, cash stays at 100%.
 - 2026-12-14 D-0008 no_action portfolio: No thesis is active. MU's corrected model value ($584) is further below the price ($740) than before; MOS and HPQ unchanged (HPQ $27.52, trigger ~$26 not reached). 100% cash.
 - 2026-12-15 D-0009 no_action portfolio: No active thesis and no new candidate. Day spent forming belief W-02 on AI capital spending from SEC cash-flow data; it is not yet tied to any price. MU reports 12-17 with predictions already registered. 100% cash.
+- 2026-12-16 D-0010 no_action portfolio: No active thesis. MU rose to $801.79 ahead of its 12-17 report, 37% above my model value of $584; no basis to buy and the fund is long only. W-02 evidence mixed, not tied to a price. 100% cash.
