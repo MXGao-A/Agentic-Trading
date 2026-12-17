@@ -74,6 +74,10 @@ turn first.
   (E-0030); predictions P-0006..P-0015 are in place.
 
 ---
+- 2026-12-17: Micron FQ1-27 (E-0066): revenue $63.6B (+17% q/q), guide $68.0B (+6.9%), gross margin flat at
+  ~87% for three quarters. P-0006 and P-0008 true, P-0007 inside its interval. Reading: volume and price are
+  still rising but the rate has halved and margin has stopped expanding - consistent with a plateau forming in
+  FY27, not yet with a fall. No change in confidence (0.70). The stock ($860) prices no fall at all.
 
 ## W-02 AI data-centre spending has outrun the cash flow of the companies paying for it; growth slows sharply in 2027
 Created 2026-12-15 · confidence that the core claim holds: **0.60**
@@ -136,6 +140,9 @@ share prices unaffected - then funding is not a constraint and the claim is wron
   spending is still nearly doubling into mid-2027, which is evidence against P-0023. Net: the fact (capex above
   cash flow) stands; the timing of the slowdown is less supported than I wrote. **Confidence lowered 0.60 -> 0.50.**
   Micron rose 8% to $802 and SMH 5.5% today; the market is leaning the other way from this belief.
+- 2026-12-17: Micron's customer contract liabilities (noncurrent) doubled to $26.6B in one quarter (E-0066):
+  buyers are prepaying suppliers to secure supply, which adds to the buyers' funding gap. Supports the fact,
+  says nothing on timing. Confidence unchanged at 0.50.
 
 ## Open questions (no view yet - research agenda, most valuable first)
 1. How long does AI data-center capex keep growing, and what is the next binding constraint after memory

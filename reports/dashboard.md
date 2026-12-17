@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-16T18:52-05:00 ET from `data/ledger.jsonl` (202 events). **Paper portfolio - no real money.**
+Generated 2026-12-17T18:52-05:00 ET from `data/ledger.jsonl` (213 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-16 | return +0.0% | SPY -4.4% | excess +4.4% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-17 | return +0.0% | SPY -1.2% | excess +1.2% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -13,7 +13,7 @@ No positions (100% cash).
 | ID | Ticker | Status | v | Exp. return | Horizon | Next review | Last check-in | Title |
 |---|---|---|---|---|---|---|---|---|
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
-| T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-17 | 2026-12-14 weakened | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
+| T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-29 | 2026-12-17 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
 | T-0003 | ADBE | candidate | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
 
 ## Latest triage (G-0004, 2026-12-12)
@@ -41,9 +41,6 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 | P-0003 | T-0001 | industry_trend | p=0.62 | 2027-03-15 | Mosaic discloses a Q1 2027 sulfur supply contract price (or Argus reports the Q1 2027 Tampa molten sulfur settlement) below $615 per long ton |
 | P-0004 | T-0001 | earnings | 1870 [1250, 2700] USD millions | 2028-03-15 | Mosaic full-year 2027 consolidated adjusted EBITDA |
 | P-0005 | T-0001 | stock_relative | p=0.42 | 2027-12-10 | MOS total return (dividend-adjusted close) exceeds SPY total return from the 2026-12-04 close to the 2027-12-03 close |
-| P-0006 | T-0002 | earnings | p=0.65 | 2027-01-15 | Micron's reported fiscal Q1 2027 revenue is above $63.0B (the high end of its $61.5B +/- $1.5B guidance) |
-| P-0007 | T-0002 | earnings | 64.5 [62, 68] USD billion | 2027-01-15 | Micron fiscal Q1 2027 reported revenue |
-| P-0008 | T-0002 | earnings | p=0.62 | 2027-01-15 | Micron's fiscal Q2 2027 revenue guidance midpoint, given with FQ1-27 results, is less than 8% above reported FQ1-27 revenue (including any guided decline) |
 | P-0009 | T-0002 | industry_trend | p=0.55 | 2027-01-31 | Micron's 10-Q for fiscal Q1 2027 discloses remaining performance obligations of $150B or more (vs ~$134B at 2026-09-03) |
 | P-0010 | T-0002 | industry_trend | p=0.35 | 2027-10-31 | In at least one of fiscal quarters FQ2-27, FQ3-27 or FQ4-27, Micron reports revenue lower than the preceding quarter |
 | P-0011 | T-0002 | industry_trend | p=0.50 | 2028-11-15 | Micron's fiscal 2028 gross profit (10-K) is lower than its fiscal 2027 gross profit, i.e. FY2027 is the peak year |
@@ -70,15 +67,17 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 23 | 0 | - | - | - | - | - |
-| earnings | 15 | 0 | - | - | - | - | - |
+| all | 23 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| earnings | 15 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
 | industry_trend | 7 | 0 | - | - | - | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
-| basis:base_rate | 5 | 0 | - | - | - | - | - |
+| basis:base_rate | 5 | 2 | 0.1334 | 0.0 | 1.0 | - | - |
 | basis:judgment | 6 | 0 | - | - | - | - | - |
 | basis:legacy_unstated | 3 | 0 | - | - | - | - | - |
-| view:W-01 | 10 | 0 | - | - | - | - | - |
+| view:W-01 | 10 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
 | view:W-02 | 2 | 0 | - | - | - | - | - |
+
+Calibration: 0.6-0.8: forecast 0.635 vs realised 1.0 (n=2)
 
 ### Selection, stability, theses, runs
 
@@ -102,7 +101,7 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
   },
   "failure_reasons": {},
   "signals": 17,
-  "sources": 65,
+  "sources": 66,
   "lessons": 10
  },
  "triage": {
@@ -116,16 +115,16 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
   "none_selected": 2
  },
  "runs": {
-  "runs": 12,
+  "runs": 13,
   "by_status": {
-   "ok": 12
+   "ok": 13
   },
   "usage_total": {
-   "api_sec": 210,
+   "api_sec": 211,
    "api_tencent": 1,
-   "api_yahoo": 84,
+   "api_yahoo": 88,
    "deep_dives": 4,
-   "minutes": 335,
+   "minutes": 360,
    "subagents": 7,
    "web_searches": 78
   },
@@ -159,3 +158,4 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 - 2026-12-14 D-0008 no_action portfolio: No thesis is active. MU's corrected model value ($584) is further below the price ($740) than before; MOS and HPQ unchanged (HPQ $27.52, trigger ~$26 not reached). 100% cash.
 - 2026-12-15 D-0009 no_action portfolio: No active thesis and no new candidate. Day spent forming belief W-02 on AI capital spending from SEC cash-flow data; it is not yet tied to any price. MU reports 12-17 with predictions already registered. 100% cash.
 - 2026-12-16 D-0010 no_action portfolio: No active thesis. MU rose to $801.79 ahead of its 12-17 report, 37% above my model value of $584; no basis to buy and the fund is long only. W-02 evidence mixed, not tied to a price. 100% cash.
+- 2026-12-17 D-0011 no_action portfolio: Micron report confirmed my near-term forecasts (revenue $63.6B, guide $68.0B) but not the price: $859.81 is 47% above my weighted model value of $584 and needs ~25% on a no-downturn path. Growth is slowing and margin is flat. No other candidate. 100% cash; opportunity cost acknowledged in the journal (MU +27% since 12-07).
