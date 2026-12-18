@@ -78,6 +78,11 @@ turn first.
   ~87% for three quarters. P-0006 and P-0008 true, P-0007 inside its interval. Reading: volume and price are
   still rising but the rate has halved and margin has stopped expanding - consistent with a plateau forming in
   FY27, not yet with a fall. No change in confidence (0.70). The stock ($860) prices no fall at all.
+- 2026-12-18: Micron 10-Q (E-0067): contracted backlog $172B (P-0009 true), but only about a quarter of it
+  (~$43B) falls in the next twelve months, against a revenue run-rate above $250B a year, and it is counted at
+  minimum prices. So the contracts cover roughly a sixth of next year's revenue at floor prices: they protect
+  volume and a floor, not today's price level - the belief's title. Customer deposits of $26.7B are repayable
+  2028-2033. Confidence unchanged (0.70). MU fell 6% to $806 the day after the report.
 
 ## W-02 AI data-centre spending has outrun the cash flow of the companies paying for it; growth slows sharply in 2027
 Created 2026-12-15 · confidence that the core claim holds: **0.60**

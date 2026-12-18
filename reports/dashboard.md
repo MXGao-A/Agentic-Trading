@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-17T18:52-05:00 ET from `data/ledger.jsonl` (213 events). **Paper portfolio - no real money.**
+Generated 2026-12-18T18:53-05:00 ET from `data/ledger.jsonl` (225 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-17 | return +0.0% | SPY -1.2% | excess +1.2% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-18 | return +0.0% | SPY -0.1% | excess +0.1% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -16,21 +16,13 @@ No positions (100% cash).
 | T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-29 | 2026-12-17 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
 | T-0003 | ADBE | candidate | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
 
-## Latest triage (G-0004, 2026-12-12)
+## Latest triage (G-0005, 2026-12-18)
 
 | Candidate | gap_size | edge | verifiability | time_to_evidence | downside | Total | Selected |
 |---|---|---|---|---|---|---|---|
-| S-0014 Adobe at 11x earnings: what revenue decline does the price assume? | 4 | 3 | 4 | 4 | 3 | 3.6 | yes |
-| S-0010 Memory buyers as the long-only way to own 'memory is a cycle' (HPQ first) | 3 | 3 | 5 | 2 | 4 | 3.45 |  |
-| S-0003 Boston Scientific: third guidance cut, '2027 trough' framing | 4 | 2 | 4 | 4 | 3 | 3.35 |  |
-| S-0002 CY2027 OPPS rule shifts 340B dollars to non-340B (for-profit) hospitals | 2 | 3 | 5 | 4 | 3 | 3.2 |  |
-| S-0015 lululemon at 7.6x earnings after revenue stalls | 3 | 2 | 4 | 4 | 3 | 3.05 |  |
-| S-0004 Record Class 8 truck orders after EPA27 clarity | 3 | 2 | 3 | 4 | 3 | 2.85 |  |
-| S-0007 FIS: -23% on guidance cut and CFO exit | 3 | 2 | 4 | 2 | 3 | 2.85 |  |
-| S-0006 Supply-constrained optical names de-rated with AI beta | 3 | 2 | 3 | 5 | 2 | 2.8 |  |
-| S-0008 Oil: physical supply normalising vs persistent risk premium | 3 | 1 | 2 | 3 | 3 | 2.3 |  |
+| S-0018 Nike: revenue -11%, margin guided to ~6%, share price halved in a year | 3 | 3 | 4 | 4 | 3 | 3.3 |  |
 
-Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on guided GAAP earnings and a business still guiding growth is large and testable every quarter. Deep dive (with own driver model and skeptic review) is the first task of Monday's daily run; the weekly run has no deep-dive budget.
+Reason: Nike scores 3.3, below the 3.5 minimum: applying the new first-pass 'what are flat earnings worth' check shows the price already assumes most of a recovery. No deep dive today.
 
 ## Open predictions
 
@@ -41,7 +33,6 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 | P-0003 | T-0001 | industry_trend | p=0.62 | 2027-03-15 | Mosaic discloses a Q1 2027 sulfur supply contract price (or Argus reports the Q1 2027 Tampa molten sulfur settlement) below $615 per long ton |
 | P-0004 | T-0001 | earnings | 1870 [1250, 2700] USD millions | 2028-03-15 | Mosaic full-year 2027 consolidated adjusted EBITDA |
 | P-0005 | T-0001 | stock_relative | p=0.42 | 2027-12-10 | MOS total return (dividend-adjusted close) exceeds SPY total return from the 2026-12-04 close to the 2027-12-03 close |
-| P-0009 | T-0002 | industry_trend | p=0.55 | 2027-01-31 | Micron's 10-Q for fiscal Q1 2027 discloses remaining performance obligations of $150B or more (vs ~$134B at 2026-09-03) |
 | P-0010 | T-0002 | industry_trend | p=0.35 | 2027-10-31 | In at least one of fiscal quarters FQ2-27, FQ3-27 or FQ4-27, Micron reports revenue lower than the preceding quarter |
 | P-0011 | T-0002 | industry_trend | p=0.50 | 2028-11-15 | Micron's fiscal 2028 gross profit (10-K) is lower than its fiscal 2027 gross profit, i.e. FY2027 is the peak year |
 | P-0012 | T-0002 | earnings | 66.5 [61, 70] USD billion | 2027-04-15 | Micron fiscal Q2 2027 reported revenue (own model: research/models/MU.json, probability-weighted) |
@@ -67,17 +58,17 @@ Reason: Weekly triage. ADBE leads at 3.6: the gap between a 9.7x multiple on gui
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 23 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| all | 23 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
 | earnings | 15 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
-| industry_trend | 7 | 0 | - | - | - | - | - |
+| industry_trend | 7 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
 | basis:base_rate | 5 | 2 | 0.1334 | 0.0 | 1.0 | - | - |
-| basis:judgment | 6 | 0 | - | - | - | - | - |
+| basis:judgment | 6 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
 | basis:legacy_unstated | 3 | 0 | - | - | - | - | - |
-| view:W-01 | 10 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| view:W-01 | 10 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
 | view:W-02 | 2 | 0 | - | - | - | - | - |
 
-Calibration: 0.6-0.8: forecast 0.635 vs realised 1.0 (n=2)
+Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.635 vs realised 1.0 (n=2)
 
 ### Selection, stability, theses, runs
 
@@ -100,31 +91,31 @@ Calibration: 0.6-0.8: forecast 0.635 vs realised 1.0 (n=2)
    "candidate": 1
   },
   "failure_reasons": {},
-  "signals": 17,
-  "sources": 66,
+  "signals": 18,
+  "sources": 69,
   "lessons": 10
  },
  "triage": {
-  "triages": 4,
-  "candidates_scored": 30,
+  "triages": 5,
+  "candidates_scored": 31,
   "selected_avg_score": 3.62,
   "selected_outcomes": {
    "watch": 1,
    "candidate": 1
   },
-  "none_selected": 2
+  "none_selected": 3
  },
  "runs": {
-  "runs": 13,
+  "runs": 14,
   "by_status": {
-   "ok": 13
+   "ok": 14
   },
   "usage_total": {
-   "api_sec": 211,
+   "api_sec": 240,
    "api_tencent": 1,
-   "api_yahoo": 88,
+   "api_yahoo": 100,
    "deep_dives": 4,
-   "minutes": 360,
+   "minutes": 385,
    "subagents": 7,
    "web_searches": 78
   },
@@ -159,3 +150,4 @@ Calibration: 0.6-0.8: forecast 0.635 vs realised 1.0 (n=2)
 - 2026-12-15 D-0009 no_action portfolio: No active thesis and no new candidate. Day spent forming belief W-02 on AI capital spending from SEC cash-flow data; it is not yet tied to any price. MU reports 12-17 with predictions already registered. 100% cash.
 - 2026-12-16 D-0010 no_action portfolio: No active thesis. MU rose to $801.79 ahead of its 12-17 report, 37% above my model value of $584; no basis to buy and the fund is long only. W-02 evidence mixed, not tied to a price. 100% cash.
 - 2026-12-17 D-0011 no_action portfolio: Micron report confirmed my near-term forecasts (revenue $63.6B, guide $68.0B) but not the price: $859.81 is 47% above my weighted model value of $584 and needs ~25% on a no-downturn path. Growth is slowing and margin is flat. No other candidate. 100% cash; opportunity cost acknowledged in the journal (MU +27% since 12-07).
+- 2026-12-18 D-0012 no_action portfolio: No active thesis. Nike triage G-0005 below the bar (price already assumes a margin recovery). Micron fell to $806 after its report, still 38% above my model value of $584. 100% cash.
