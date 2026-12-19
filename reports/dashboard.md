@@ -1,6 +1,6 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-18T18:53-05:00 ET from `data/ledger.jsonl` (225 events). **Paper portfolio - no real money.**
+Generated 2026-12-19T10:25-05:00 ET from `data/ledger.jsonl` (229 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
@@ -14,7 +14,7 @@ No positions (100% cash).
 |---|---|---|---|---|---|---|---|---|
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
 | T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-29 | 2026-12-17 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
-| T-0003 | ADBE | candidate | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
+| T-0003 | ADBE | watch | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
 
 ## Latest triage (G-0005, 2026-12-18)
 
@@ -83,12 +83,11 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   "avg_holding_days_closed": null,
   "orders_cancelled_or_expired": 0,
   "thesis_revisions": 3,
-  "thesis_status_changes": 2
+  "thesis_status_changes": 3
  },
  "theses": {
   "by_status": {
-   "watch": 2,
-   "candidate": 1
+   "watch": 3
   },
   "failure_reasons": {},
   "signals": 18,
@@ -100,22 +99,21 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   "candidates_scored": 31,
   "selected_avg_score": 3.62,
   "selected_outcomes": {
-   "watch": 1,
-   "candidate": 1
+   "watch": 2
   },
   "none_selected": 3
  },
  "runs": {
-  "runs": 14,
+  "runs": 15,
   "by_status": {
-   "ok": 14
+   "ok": 15
   },
   "usage_total": {
-   "api_sec": 240,
+   "api_sec": 242,
    "api_tencent": 1,
-   "api_yahoo": 100,
+   "api_yahoo": 110,
    "deep_dives": 4,
-   "minutes": 385,
+   "minutes": 415,
    "subagents": 7,
    "web_searches": 78
   },

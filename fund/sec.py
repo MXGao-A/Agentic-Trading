@@ -160,6 +160,15 @@ def snapshot(ticker: str) -> dict:
         out["balance"][name] = latest_instant(facts, tags)
     shares = latest_instant(facts, ["EntityCommonStockSharesOutstanding"])
     out["balance"]["shares_outstanding"] = shares
+    # A balance-sheet tag the company stopped using years ago must not be mixed with current figures.
+    cutoff = (dt.date.today() - dt.timedelta(days=400)).isoformat()
+    old = [k for k, x in out["balance"].items() if x and x["as_of"] < cutoff]
+    for k in old:
+        out["balance"][k] = dict(out["balance"][k], stale=True, value=None, stale_value=out["balance"][k]["value"])
+    if old:
+        out["warnings"].append(f"balance items older than 400 days dropped from derived figures: {', '.join(old)}")
+    if "shares_outstanding" in old:
+        shares = None
     v = lambda group, k: (out[group].get(k) or {}).get("value")
     d = out["derived"]
     if shares and shares["value"]:

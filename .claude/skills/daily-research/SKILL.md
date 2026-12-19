@@ -68,6 +68,11 @@ Choosing what to research is itself a recorded, scored decision. Whenever a deep
 `watch` thesis: score each 1-5 on gap_size, edge, verifiability, time_to_evidence and downside, with a one-line
 reason per score (weights and the minimum total are in `fund/registry.py` / `fund/config.py`). Score from evidence
 in hand; if a score would be a guess, do the cheap check first (`fund snapshot`, one filing, one search).
+Before scoring `gap_size` above 2, run the flat-earnings check in Python and put the result in the reason: the
+value of the latest (or guided) earnings held flat forever at a 10% required return, per share, against the
+price - and the earnings or margin the price needs. A low multiple or a fallen price alone never scores above 2
+(lesson from G-0004 / T-0003). Every number written into a ledger record is computed in Python in the same step
+that writes the record.
 `edge` scores what our own work can establish before the data is published - never score it low, or defer a
 candidate, because "the print will tell us".
 The registry only accepts the top-scoring candidate, and only if it reaches the minimum; otherwise select `null`
