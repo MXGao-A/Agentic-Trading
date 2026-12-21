@@ -256,3 +256,75 @@ def fetch_text(url: str) -> str:
     text = html.unescape(re.sub(r"<[^>]+>", "", raw)).replace("\xa0", " ")
     text = re.sub(r"[ \t]+", " ", text)
     return re.sub(r"\n\s*\n+", "\n\n", text).strip()
+
+
+def _frame(tax: str, tag: str, unit: str, period: str) -> dict:
+    """One XBRL concept for every filer in one call (SEC frames API). Returns {cik: value}."""
+    try:
+        j = json.loads(_get(f"https://data.sec.gov/api/xbrl/frames/{tax}/{tag}/{unit}/{period}.json"))
+    except Exception:
+        return {}
+    return {d["cik"]: d["val"] for d in j.get("data", [])}
+
+
+def screen(year: int, rank_lo: int = 300, rank_hi: int = 3000, discount: float = 0.10, min_ratio: float = 1.25,
+           min_income: float = 50e6, max_price_calls: int = 300) -> dict:
+    """First-pass idea screen, not a signal: companies whose latest full-year net income, held flat forever at
+    `discount`, is worth at least `min_ratio` x the market value - and whose income is positive, not collapsing
+    and backed by cash flow. Every hit still needs the reading a deep dive gives; financial companies pass the
+    cash filter for reasons that mean little."""
+    def first(tags, period):
+        out = {}
+        for t in tags:
+            for c, v in _frame("us-gaap", t, "USD", period).items():
+                out.setdefault(c, v)
+        return out
+    ni, ni0 = first(["NetIncomeLoss"], f"CY{year}"), first(["NetIncomeLoss"], f"CY{year - 1}")
+    rev, rev0 = first(REVENUE_TAGS, f"CY{year}"), first(REVENUE_TAGS, f"CY{year - 1}")
+    ocf = first(["NetCashProvidedByUsedInOperatingActivities"], f"CY{year}")
+    capex = first(["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"], f"CY{year}")
+    shares = {}
+    for q in ("Q4I", "Q3I", "Q2I", "Q1I"):
+        for c, v in _frame("dei", "EntityCommonStockSharesOutstanding", "shares", f"CY{year + 1}{q}").items():
+            shares.setdefault(c, v)
+    raw = json.loads(_get("https://www.sec.gov/files/company_tickers.json"))
+    seen, universe = set(), []
+    for k in sorted(raw, key=int):
+        v = raw[k]
+        if v["cik_str"] in seen:
+            continue
+        seen.add(v["cik_str"])
+        universe.append((len(seen), v["cik_str"], v["ticker"], v["title"]))
+    stats = {"universe": 0, "has_data": 0, "passed_fundamentals": 0, "priced": 0}
+    cand = []
+    for rank, c, tick, title in universe:
+        if not rank_lo <= rank <= rank_hi:
+            continue
+        stats["universe"] += 1
+        if not all(c in d for d in (ni, ni0, rev, rev0, ocf, shares)):
+            continue
+        stats["has_data"] += 1
+        fcf = ocf[c] - capex.get(c, 0)
+        if ni[c] >= min_income and ni0[c] > 0 and ni[c] >= 0.8 * ni0[c] and rev[c] >= 0.95 * rev0[c] \
+                and fcf >= 0.6 * ni[c] and shares[c] > 0:
+            cand.append((rank, c, tick, title, fcf))
+    stats["passed_fundamentals"] = len(cand)
+    rows = []
+    for rank, c, tick, title, fcf in cand[:max_price_calls]:
+        try:
+            day, px = market.last_close(tick)
+        except Exception:
+            continue
+        stats["priced"] += 1
+        cap = px * shares[c]
+        ratio = ni[c] / discount / cap
+        if ratio >= min_ratio:
+            rows.append({"rank": rank, "ticker": tick, "name": title, "price": px, "price_date": day,
+                         "market_cap": cap, "net_income": ni[c], "net_income_prior": ni0[c], "revenue": rev[c],
+                         "revenue_prior": rev0[c], "fcf": fcf, "pe": cap / ni[c], "flat_value_ratio": ratio})
+    rows.sort(key=lambda r: -r["flat_value_ratio"])
+    return {"year": year, "stats": stats, "rows": rows,
+            "warnings": ["market value uses the cover-page share count: wrong for multi-class companies and after "
+                         "splits or large buybacks - verify before any use",
+                         "fiscal years ending inside the calendar-year frame; some filers are missing from frames",
+                         "a screen hit is a place to start reading, never a thesis"]}

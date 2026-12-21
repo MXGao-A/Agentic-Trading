@@ -56,6 +56,7 @@ evaluation). Use it for every number and every record; do arithmetic that matter
 |---|---|
 | Where are we? | `fund brief`, `fund due`, `fund recall <keywords>` |
 | Daily discovery screen (large-company 8-Ks by item) | `fund scan --days 1 --top 1000 --items 2.02` |
+| First-pass idea screen (flat-earnings value vs market value, all filers) | `fund screen --lo 300 --hi 3000` |
 | Filings / XBRL / full-text search | `fund filings`, `fund snapshot`, `fund facts`, `fund search`, `fund text` |
 | Prices | `fund price`, `fund bars` |
 | Own forecast (revenue, EPS, cash flow by scenario) | `fund model research/models/TICK.json` |

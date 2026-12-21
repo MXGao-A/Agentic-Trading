@@ -50,6 +50,17 @@ def c_add(L, a):
     print(f"recorded {e['type']} {e['id'] or ''} (seq {e['seq']})")
 
 
+def c_screen(L, a):
+    r = sec.screen(a.year, a.lo, a.hi, min_ratio=a.min_ratio, max_price_calls=a.max_prices)
+    print(f"flat-earnings screen, fiscal {r['year']}, ranks {a.lo}-{a.hi}: {r['stats']}")
+    for x in r["rows"]:
+        print(f"#{x['rank']:<5} {x['ticker']:<6} P/E {x['pe']:5.1f}  flat value/price {x['flat_value_ratio']:4.2f}  "
+              f"cap ${x['market_cap'] / 1e9:6.2f}B  NI {x['net_income'] / 1e6:8.0f}M (prior {x['net_income_prior'] / 1e6:8.0f}M)  "
+              f"rev {x['revenue'] / 1e9:6.2f}B (prior {x['revenue_prior'] / 1e9:6.2f}B)  FCF {x['fcf'] / 1e6:8.0f}M  {x['name'][:34]}")
+    for w in r["warnings"]:
+        print("note:", w)
+
+
 def c_scan(L, a):
     end = dt.date.today()
     start = end - dt.timedelta(days=a.days)
@@ -439,6 +450,12 @@ def main(argv=None):
     p = cmd("add", c_add, "record a source|signal|triage|thesis|review|prediction|checkin|lesson|decision (JSON)")
     p.add_argument("type", choices=["source", "signal", "triage", "thesis", "review", "prediction", "checkin", "lesson", "decision"])
     p.add_argument("--file"); p.add_argument("--json")
+    p = cmd("screen", c_screen, "first-pass idea screen: flat-earnings value vs market value across SEC filers")
+    p.add_argument("--year", type=int, default=dt.date.today().year - 1)
+    p.add_argument("--lo", type=int, default=300)
+    p.add_argument("--hi", type=int, default=3000)
+    p.add_argument("--min-ratio", type=float, default=1.25, dest="min_ratio")
+    p.add_argument("--max-prices", type=int, default=300, dest="max_prices")
     p = cmd("scan", c_scan, "discovery screen: recent 8-Ks from the largest companies, filtered by item")
     p.add_argument("--days", type=int, default=1); p.add_argument("--top", type=int, default=1000)
     p.add_argument("--items", default="2.02")

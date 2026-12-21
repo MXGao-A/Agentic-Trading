@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-19T10:25-05:00 ET from `data/ledger.jsonl` (229 events). **Paper portfolio - no real money.**
+Generated 2026-12-21T18:57-05:00 ET from `data/ledger.jsonl` (237 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-18 | return +0.0% | SPY -0.1% | excess +0.1% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-21 | return +0.0% | SPY +0.5% | excess -0.5% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -90,8 +90,8 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
    "watch": 3
   },
   "failure_reasons": {},
-  "signals": 18,
-  "sources": 69,
+  "signals": 19,
+  "sources": 70,
   "lessons": 10
  },
  "triage": {
@@ -104,16 +104,16 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   "none_selected": 3
  },
  "runs": {
-  "runs": 15,
+  "runs": 16,
   "by_status": {
-   "ok": 15
+   "ok": 16
   },
   "usage_total": {
-   "api_sec": 242,
+   "api_sec": 330,
    "api_tencent": 1,
-   "api_yahoo": 110,
+   "api_yahoo": 1487,
    "deep_dives": 4,
-   "minutes": 415,
+   "minutes": 465,
    "subagents": 7,
    "web_searches": 78
   },
@@ -149,3 +149,4 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - 2026-12-16 D-0010 no_action portfolio: No active thesis. MU rose to $801.79 ahead of its 12-17 report, 37% above my model value of $584; no basis to buy and the fund is long only. W-02 evidence mixed, not tied to a price. 100% cash.
 - 2026-12-17 D-0011 no_action portfolio: Micron report confirmed my near-term forecasts (revenue $63.6B, guide $68.0B) but not the price: $859.81 is 47% above my weighted model value of $584 and needs ~25% on a no-downturn path. Growth is slowing and margin is flat. No other candidate. 100% cash; opportunity cost acknowledged in the journal (MU +27% since 12-07).
 - 2026-12-18 D-0012 no_action portfolio: No active thesis. Nike triage G-0005 below the bar (price already assumes a margin recovery). Micron fell to $806 after its report, still 38% above my model value of $584. 100% cash.
+- 2026-12-21 D-0013 no_action portfolio: No active thesis. Day spent widening discovery with a flat-earnings screen; four names shortlisted for reading (S-0019), none researched yet. 100% cash.
