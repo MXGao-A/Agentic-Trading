@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-21T18:57-05:00 ET from `data/ledger.jsonl` (237 events). **Paper portfolio - no real money.**
+Generated 2026-12-22T18:53-05:00 ET from `data/ledger.jsonl` (249 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-21 | return +0.0% | SPY +0.5% | excess -0.5% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-22 | return +0.0% | SPY +0.1% | excess -0.1% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -16,13 +16,14 @@ No positions (100% cash).
 | T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-29 | 2026-12-17 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
 | T-0003 | ADBE | watch | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
 
-## Latest triage (G-0005, 2026-12-18)
+## Latest triage (G-0006, 2026-12-22)
 
 | Candidate | gap_size | edge | verifiability | time_to_evidence | downside | Total | Selected |
 |---|---|---|---|---|---|---|---|
-| S-0018 Nike: revenue -11%, margin guided to ~6%, share price halved in a year | 3 | 3 | 4 | 4 | 3 | 3.3 |  |
+| S-0020 SkyWest: contracted regional flying at 7x earnings, stock down a quarter in a year | 4 | 3 | 4 | 4 | 3 | 3.6 | yes |
+| S-0021 Yelp: 8x earnings with net cash, but core advertising is shrinking | 3 | 3 | 4 | 4 | 3 | 3.3 |  |
 
-Reason: Nike scores 3.3, below the 3.5 minimum: applying the new first-pass 'what are flat earnings worth' check shows the price already assumes most of a recovery. No deep dive today.
+Reason: SkyWest scores 3.60 against Yelp 3.30; Sally Beauty (2.80) and Fiserv (2.80) from the same screen were scored but have no signal of their own and are dropped (reasons in the journal). SkyWest is the only one where earnings are rising while the price implies a fall. Deep dive starts in the next run: this run's time went to reading four filings.
 
 ## Open predictions
 
@@ -90,30 +91,31 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
    "watch": 3
   },
   "failure_reasons": {},
-  "signals": 19,
-  "sources": 70,
+  "signals": 21,
+  "sources": 74,
   "lessons": 10
  },
  "triage": {
-  "triages": 5,
-  "candidates_scored": 31,
+  "triages": 6,
+  "candidates_scored": 33,
   "selected_avg_score": 3.62,
   "selected_outcomes": {
-   "watch": 2
+   "watch": 2,
+   "no thesis yet": 1
   },
   "none_selected": 3
  },
  "runs": {
-  "runs": 16,
+  "runs": 17,
   "by_status": {
-   "ok": 16
+   "ok": 17
   },
   "usage_total": {
-   "api_sec": 330,
+   "api_sec": 352,
    "api_tencent": 1,
-   "api_yahoo": 1487,
+   "api_yahoo": 1502,
    "deep_dives": 4,
-   "minutes": 465,
+   "minutes": 510,
    "subagents": 7,
    "web_searches": 78
   },
@@ -150,3 +152,4 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - 2026-12-17 D-0011 no_action portfolio: Micron report confirmed my near-term forecasts (revenue $63.6B, guide $68.0B) but not the price: $859.81 is 47% above my weighted model value of $584 and needs ~25% on a no-downturn path. Growth is slowing and margin is flat. No other candidate. 100% cash; opportunity cost acknowledged in the journal (MU +27% since 12-07).
 - 2026-12-18 D-0012 no_action portfolio: No active thesis. Nike triage G-0005 below the bar (price already assumes a margin recovery). Micron fell to $806 after its report, still 38% above my model value of $584. 100% cash.
 - 2026-12-21 D-0013 no_action portfolio: No active thesis. Day spent widening discovery with a flat-earnings screen; four names shortlisted for reading (S-0019), none researched yet. 100% cash.
+- 2026-12-22 D-0014 research SKYW: Triage G-0006: SkyWest 3.6 (flat-earnings value 1.38x price, income rising and contracted). Deep dive in the next run. No position; 100% cash.
