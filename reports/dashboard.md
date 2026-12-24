@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-22T18:53-05:00 ET from `data/ledger.jsonl` (249 events). **Paper portfolio - no real money.**
+Generated 2026-12-23T19:00-05:00 ET from `data/ledger.jsonl` (266 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-22 | return +0.0% | SPY +0.1% | excess -0.1% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-23 | return +0.0% | SPY +0.9% | excess -0.9% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -15,6 +15,7 @@ No positions (100% cash).
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
 | T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-29 | 2026-12-17 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
 | T-0003 | ADBE | watch | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
+| T-0004 | SKYW | candidate | 1 | -9% | 24m | 2027-02-05 | - | SkyWest at $81 is priced about right: reported income hides a 10% fall in underlying profit |
 
 ## Latest triage (G-0006, 2026-12-22)
 
@@ -48,6 +49,10 @@ Reason: SkyWest scores 3.60 against Yelp 3.30; Sally Beauty (2.80) and Fiserv (2
 | P-0021 | T-0003 | industry_trend | p=0.30 | 2027-12-24 | Adobe reports FY2027 Creativity subscription revenue below FY2026's $11.89B, despite the 53rd week. |
 | P-0022 | - | industry_trend | p=0.75 | 2027-03-31 | Combined capex of Microsoft, Alphabet, Amazon, Meta (quarter ending 2026-12-31) and Oracle (quarter ending 2027-02-28) exceeds their combined operating cash flow for the same quarters. |
 | P-0023 | - | industry_trend | p=0.55 | 2027-12-31 | Combined capex of Microsoft, Alphabet, Amazon, Meta (quarter ending 2027-09-30) and Oracle (quarter ending 2027-11-30) is below $302.6B, i.e. less than 30% above the $232.8B of a year earlier. |
+| P-0024 | T-0004 | earnings | p=0.80 | 2027-03-05 | SkyWest's operating income for fiscal 2026 (year ending 2026-12-31) is below $617.8M, the fiscal 2025 figure. |
+| P-0025 | T-0004 | earnings | 140 [120, 160] USD million | 2027-03-05 | SkyWest Q4 2026 operating income, USD million. |
+| P-0026 | T-0004 | earnings | p=0.70 | 2027-03-05 | SkyWest's salaries, wages and benefits per block hour in Q4 2026 are more than 4% above Q4 2025 (both from the Q4 2026 earnings release). |
+| P-0027 | T-0004 | earnings | 670 [560, 780] USD million | 2028-03-05 | SkyWest fiscal 2027 operating income, USD million. |
 
 ## Due now
 
@@ -59,12 +64,12 @@ Reason: SkyWest scores 3.60 against Yelp 3.30; Sally Beauty (2.80) and Fiserv (2
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 23 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
-| earnings | 15 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| all | 27 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| earnings | 19 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
 | industry_trend | 7 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
 | basis:base_rate | 5 | 2 | 0.1334 | 0.0 | 1.0 | - | - |
-| basis:judgment | 6 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
+| basis:judgment | 8 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
 | basis:legacy_unstated | 3 | 0 | - | - | - | - | - |
 | view:W-01 | 10 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
 | view:W-02 | 2 | 0 | - | - | - | - | - |
@@ -88,12 +93,13 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
  },
  "theses": {
   "by_status": {
-   "watch": 3
+   "watch": 3,
+   "candidate": 1
   },
   "failure_reasons": {},
   "signals": 21,
-  "sources": 74,
-  "lessons": 10
+  "sources": 78,
+  "lessons": 11
  },
  "triage": {
   "triages": 6,
@@ -101,22 +107,22 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   "selected_avg_score": 3.62,
   "selected_outcomes": {
    "watch": 2,
-   "no thesis yet": 1
+   "candidate": 1
   },
   "none_selected": 3
  },
  "runs": {
-  "runs": 17,
+  "runs": 18,
   "by_status": {
-   "ok": 17
+   "ok": 18
   },
   "usage_total": {
-   "api_sec": 352,
+   "api_sec": 378,
    "api_tencent": 1,
-   "api_yahoo": 1502,
-   "deep_dives": 4,
-   "minutes": 510,
-   "subagents": 7,
+   "api_yahoo": 1517,
+   "deep_dives": 5,
+   "minutes": 585,
+   "subagents": 8,
    "web_searches": 78
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
@@ -136,6 +142,7 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - **L-0008 Test a valuation engine against a case with a known answer before trusting it** (2026-12-14): Before any model output is registered, run the engine on a flat business and check that value = income / discount rate. Cash valued as paid out must not also earn interest inside the model, and the terminal value must never sit on cash flow above net income. _Applies when: Building or changing fund/model.py; registering any scenario value_
 - **L-0009 Read what a target excludes, and measure a price reaction from before the run-up** (2026-12-14): When comparing results with earlier targets, check whether the targets excluded pending acquisitions; compare like with like and label organic figures as inference. When citing a share-price reaction as evidence of what was priced in, show the path over the prior month against the sector, not one close-to-close window. _Applies when: Guidance-versus-actual comparisons; any 'the market already knew' argument_
 - **L-0010 Read the companies own guidance in filings before putting a probability on their next quarter** (2026-12-16): Forming a view before the data does not mean skipping data that is already published. Before registering a prediction about a figure a company has guided, read its latest release for that guidance; only then set the probability. _Applies when: Registering any prediction on a reported figure for the next one or two quarters_
+- **L-0011 Before triage, check the reaction to the last earnings report and read the guidance** (2026-12-23): A screen hit does not go to triage as 'earnings rising, price falling' until I have the one-day price move after the last earnings release and the company's own guidance. Cash flow in a model must exclude revenue recognised without cash. _Applies when: Scoring any candidate from a screen or scan; building any driver model_
 
 ## Recent decisions
 
@@ -153,3 +160,4 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - 2026-12-18 D-0012 no_action portfolio: No active thesis. Nike triage G-0005 below the bar (price already assumes a margin recovery). Micron fell to $806 after its report, still 38% above my model value of $584. 100% cash.
 - 2026-12-21 D-0013 no_action portfolio: No active thesis. Day spent widening discovery with a flat-earnings screen; four names shortlisted for reading (S-0019), none researched yet. 100% cash.
 - 2026-12-22 D-0014 research SKYW: Triage G-0006: SkyWest 3.6 (flat-earnings value 1.38x price, income rising and contracted). Deep dive in the next run. No position; 100% cash.
+- 2026-12-23 D-0015 watch SKYW: T-0004 stays on watch, not investable: skeptic review verdict 'revise' with five high-severity points (guidance unread, non-cash revenue capitalised, fuel vs wages not separated). No order. Revision and re-review in the next run; open question is whether the fall in jet fuel since October creates an upside gap.

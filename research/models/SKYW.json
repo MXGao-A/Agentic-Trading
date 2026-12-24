@@ -1,0 +1,144 @@
+{
+ "ticker": "SKYW",
+ "version": 1,
+ "units": "USD billion",
+ "as_of": "2026-12-23",
+ "sources": [
+  "E-0071",
+  "E-0075",
+  "E-0076"
+ ],
+ "notes": {
+  "basis": "Enterprise basis: interest is left out of costs and net debt (2.36 debt less 0.57 cash and securities) is subtracted once in the value. 'Net income' in the output is therefore before interest (about 0.05 a year after tax higher than reported).",
+  "start": "Seasonally neutral start: trailing-twelve-month revenue 4.26 and operating income 0.590 (E-0071) divided by four, plus the E175 depreciation change (0.0185 a quarter, E-0075) for the three trailing quarters that pre-date it -> revenue 1.065, operating income 0.1614 a quarter. Q3 alone (1.117 / 0.176) is the seasonal peak and would overstate the run-rate by ~8%. 'Other operating expenses' 0.0906 treated as fixed. PP&E 6.061, depreciation 0.0763 (Q3 actual). Diluted shares 39.0M.",
+  "drivers": "'volume' = my assumed growth in block hours per quarter; 'price' = change in revenue per block hour; 'unit_cost' = change in cash cost per block hour (wages are 45% of costs). Depreciation follows PP&E (life implied by Q3 depreciation, which already includes the July 2026 change from 22 to 30 years for E175s).",
+  "capex": "0.14 a quarter while the 16 Delta E175s and CRJ550 conversions arrive (2027-28), then 0.09 (about depreciation). 2025 actual was 0.58 for the year (E-0076).",
+  "not_modelled": "Debt amortisation and refinancing, buybacks, the prorate/contract mix, fuel on prorate flying, aircraft residual values, taxes paid vs booked (NOLs)."
+ },
+ "start": {
+  "label": "TTM/4 to Q3-26",
+  "fiscal_q": 3,
+  "fiscal_year": 2026,
+  "lines": {
+   "Flying": 1.065
+  },
+  "cogs": 0.813,
+  "opex": 0.0906,
+  "da": 0.0763,
+  "ppe": 6.061,
+  "receivables": 0.0,
+  "net_cash": -1.79,
+  "shares": 0.039
+ },
+ "params": {
+  "tax_rate": 0.245,
+  "dso_days": 0,
+  "cash_yield": 0.0,
+  "discount_rate": 0.1,
+  "terminal_fcf_multiple": 9
+ },
+ "scenarios": {
+  "bull": {
+   "prob": 0.2,
+   "label": "Fleet growth lands and renewals reprice: block hours +6% a year for two years then +2%; rates +3% a year; unit cost +2.4% a year",
+   "phases": [
+    {
+     "quarters": 9,
+     "lines": {
+      "Flying": {
+       "volume": 0.015,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.006,
+     "opex_growth": 0.0075,
+     "capex": 0.14
+    },
+    {
+     "quarters": 12,
+     "lines": {
+      "Flying": {
+       "volume": 0.005,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.006,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    }
+   ]
+  },
+  "base": {
+   "prob": 0.45,
+   "label": "Slow squeeze: block hours +4% a year for two years then +1%; rates +2% a year; unit cost +3% a year",
+   "phases": [
+    {
+     "quarters": 9,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.005
+      }
+     },
+     "unit_cost": 0.0075,
+     "opex_growth": 0.0075,
+     "capex": 0.14
+    },
+    {
+     "quarters": 12,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.005
+      }
+     },
+     "unit_cost": 0.0075,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    }
+   ]
+  },
+  "bear": {
+   "prob": 0.35,
+   "label": "A repeat of 2022-23: after a year, block hours fall 12% over four quarters while unit cost jumps 8%, then a slow recovery with better rates",
+   "phases": [
+    {
+     "quarters": 5,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.005
+      }
+     },
+     "unit_cost": 0.0075,
+     "opex_growth": 0.0075,
+     "capex": 0.14
+    },
+    {
+     "quarters": 4,
+     "lines": {
+      "Flying": {
+       "volume": -0.03,
+       "price": 0.0
+      }
+     },
+     "unit_cost": 0.02,
+     "opex_growth": 0.0075,
+     "capex": 0.1
+    },
+    {
+     "quarters": 12,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    }
+   ]
+  }
+ }
+}

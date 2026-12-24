@@ -78,6 +78,9 @@ candidate, because "the print will tell us".
 The registry only accepts the top-scoring candidate, and only if it reaches the minimum; otherwise select `null`
 ("nothing clears the bar") and do no deep dive. Then run the `deep-dive` skill on the selected candidate; the
 thesis record must cite the triage id. Re-triage when new evidence changes a score - do not edit old triages.
+Also before scoring `gap_size` above 2: (a) `fund bars` around the last earnings date - state the one-day price
+move after the release; (b) read that release (and any guidance in it or in call summaries) and state the
+company's own outlook in the reason. A candidate whose bad news was repriced at the last report is not a gap.
 
 ## 6. Decide
 For each thesis touched today, record the decision: trades via `fund order buy|add|reduce|exit`, everything else
