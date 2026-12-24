@@ -1,0 +1,819 @@
+{
+ "ticker": "SKYW",
+ "version": 3,
+ "units": "USD billion",
+ "as_of": "2026-12-24",
+ "sources": [
+  "E-0071",
+  "E-0075",
+  "E-0076",
+  "E-0077",
+  "E-0078",
+  "E-0079"
+ ],
+ "notes": {
+  "basis": "Enterprise basis: interest is left out of costs and net debt (2.36 debt less 0.57 cash and securities) is subtracted once in the value. 'Net income' in the output is therefore before interest (about 0.05 a year after tax higher than reported).",
+  "start": "Guidance anchor (UNVERIFIED secondary summaries, E-0078): 2027 EPS ~10.60 on 37.5M shares, 24.5% tax, 0.066 net interest -> operating income 0.592; less 0.070 non-cash revenue = 0.522 a year. Revenue is trailing 4.26/4 less non-cash 0.025 a quarter.",
+  "fuel": "Guide assumes 4.30 a gallon on 60M gallons. Spot 2.806 (E-0079) plus my 0.85 average premium = 3.66. Entered as a one-off cut in unit cost in the first quarter: base keeps 40%, bull 100%, bear none (reported Q2 fare recapture ~60%, snippet only).",
+  "not_modelled": "Debt amortisation, buybacks, aircraft residual values, taxes paid vs booked.",
+  "capex_v3": "2027: 0.825 (search summary of the call, UNVERIFIED). 2028-30: 0.53 a year = firm aircraft commitments of 0.334/0.326/0.336 (10-Q, E-0080) plus ~0.20 maintenance (UNVERIFIED). Then 0.36. 33 of 63 committed E175s have no customer yet; if they are growth, their revenue is not modelled and the value is too low."
+ },
+ "start": {
+  "label": "guided 2027 / 4, cash basis",
+  "fiscal_q": 4,
+  "fiscal_year": 2026,
+  "lines": {
+   "Flying": 1.04
+  },
+  "cogs": 0.8188,
+  "opex": 0.0906,
+  "da": 0.0763,
+  "ppe": 6.061,
+  "receivables": 0.0,
+  "net_cash": -1.79,
+  "shares": 0.039
+ },
+ "params": {
+  "tax_rate": 0.245,
+  "dso_days": 0,
+  "cash_yield": 0.0,
+  "discount_rate": 0.1,
+  "terminal_fcf_multiple": 9
+ },
+ "scenarios": {
+  "bull": {
+   "prob": 0.25,
+   "label": "Fuel saving kept in full; renewals reprice: hours +1.5% in 2027, +4% 2028, then +1.5%; rates +3%, unit cost +2.5% [v3: aircraft replace one-for-one, so no 2028 growth step]",
+   "phases": [
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": -0.005465637268937538,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.0075
+      }
+     },
+     "unit_cost": 0.00625,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    }
+   ]
+  },
+  "base": {
+   "prob": 0.45,
+   "label": "40% of fuel saving kept; hours +1.5% in 2027, +3% 2028, then +1%; rates +2.5%, unit cost +2.75% [v3: aircraft replace one-for-one, so no 2028 growth step]",
+   "phases": [
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.002188745092424984,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00375,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.0025,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.006875,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    }
+   ]
+  },
+  "bear": {
+   "prob": 0.3,
+   "label": "Attrition repeats a smaller 2022-23: flat 2027, then hours -12% and unit cost +8% over four quarters, slow recovery [v3: aircraft replace one-for-one, so no 2028 growth step]",
+   "phases": [
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00125,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.0075,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00125,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.0075,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00125,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.0075,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.00125,
+       "price": 0.00625
+      }
+     },
+     "unit_cost": 0.0075,
+     "opex_growth": 0.0075,
+     "capex": 0.20625
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": -0.03,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.02,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": -0.03,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.02,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": -0.03,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.02,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": -0.03,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.02,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.1325
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "Flying": {
+       "volume": 0.01,
+       "price": 0.01
+      }
+     },
+     "unit_cost": 0.005,
+     "opex_growth": 0.0075,
+     "capex": 0.09
+    }
+   ]
+  }
+ }
+}

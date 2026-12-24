@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-23T19:00-05:00 ET from `data/ledger.jsonl` (266 events). **Paper portfolio - no real money.**
+Generated 2026-12-24T18:57-05:00 ET from `data/ledger.jsonl` (280 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-23 | return +0.0% | SPY +0.9% | excess -0.9% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-24 | return +0.0% | SPY +1.7% | excess -1.7% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -15,7 +15,7 @@ No positions (100% cash).
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
 | T-0002 | MU | watch | 3 | -29% | 24m | 2026-12-29 | 2026-12-17 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
 | T-0003 | ADBE | watch | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
-| T-0004 | SKYW | candidate | 1 | -9% | 24m | 2027-02-05 | - | SkyWest at $81 is priced about right: reported income hides a 10% fall in underlying profit |
+| T-0004 | SKYW | candidate | 2 | -30% | 24m | 2027-02-05 | 2026-12-24 intact | SkyWest at $82: cheaper fuel is worth little after fares adjust, and non-cash revenue flatters earnings - no buy |
 
 ## Latest triage (G-0006, 2026-12-22)
 
@@ -53,6 +53,8 @@ Reason: SkyWest scores 3.60 against Yelp 3.30; Sally Beauty (2.80) and Fiserv (2
 | P-0025 | T-0004 | earnings | 140 [120, 160] USD million | 2027-03-05 | SkyWest Q4 2026 operating income, USD million. |
 | P-0026 | T-0004 | earnings | p=0.70 | 2027-03-05 | SkyWest's salaries, wages and benefits per block hour in Q4 2026 are more than 4% above Q4 2025 (both from the Q4 2026 earnings release). |
 | P-0027 | T-0004 | earnings | 670 [560, 780] USD million | 2028-03-05 | SkyWest fiscal 2027 operating income, USD million. |
+| P-0028 | T-0004 | earnings | 4.73 [4.5, 4.95] USD per gallon | 2027-03-05 | SkyWest's average price per gallon of aircraft fuel for Q4 2026, USD (from the FY2026 10-K, or derived as full-year less nine-month fuel cost over gallons). |
+| P-0029 | T-0004 | earnings | 610 [530, 690] USD million | 2028-03-05 | SkyWest fiscal 2027 operating income, USD million, as reported (supersedes nothing: P-0027 at 670 stands and is scored; this is the forecast after reading guidance and fuel data). |
 
 ## Due now
 
@@ -64,8 +66,8 @@ Reason: SkyWest scores 3.60 against Yelp 3.30; Sally Beauty (2.80) and Fiserv (2
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 27 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
-| earnings | 19 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| all | 29 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| earnings | 21 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
 | industry_trend | 7 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
 | basis:base_rate | 5 | 2 | 0.1334 | 0.0 | 1.0 | - | - |
@@ -88,7 +90,7 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   "short_round_trips_under_60d": 0,
   "avg_holding_days_closed": null,
   "orders_cancelled_or_expired": 0,
-  "thesis_revisions": 3,
+  "thesis_revisions": 4,
   "thesis_status_changes": 3
  },
  "theses": {
@@ -98,7 +100,7 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   },
   "failure_reasons": {},
   "signals": 21,
-  "sources": 78,
+  "sources": 80,
   "lessons": 11
  },
  "triage": {
@@ -112,18 +114,18 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   "none_selected": 3
  },
  "runs": {
-  "runs": 18,
+  "runs": 19,
   "by_status": {
-   "ok": 18
+   "ok": 19
   },
   "usage_total": {
-   "api_sec": 378,
+   "api_sec": 413,
    "api_tencent": 1,
-   "api_yahoo": 1517,
-   "deep_dives": 5,
-   "minutes": 585,
-   "subagents": 8,
-   "web_searches": 78
+   "api_yahoo": 1535,
+   "deep_dives": 6,
+   "minutes": 615,
+   "subagents": 9,
+   "web_searches": 80
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
  }
@@ -146,7 +148,6 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 
 ## Recent decisions
 
-- 2026-12-06 D-0001 no_action T-0001 MOS: No position. Probability-weighted return +6% on author's numbers, about -6% on the skeptic's; no informational edge on Hormuz/sulfur timing. Portfolio stays 100% cash.
 - 2026-12-06 D-0002 research S-0005 NAND vs DRAM (MU): Next deep-dive candidate after Micron's fiscal Q1 report; sector in a 34% drawdown with a company-specific (Nvidia) shock - possible indiscriminate selling.
 - 2026-12-06 D-0003 watch T-0002: MU at $727 already discounts roughly a 60% memory price fall, about where contract floors sit (own arithmetic from E-0024/E-0025). Expected 24-month return ~+3%: no margin of safety, so no order. Six predictions (P-0006..P-0011) registered before the fiscal Q1 report to test worldview belief W-01. Supersedes the wait-for-the-print stance in D-0002.
 - 2026-12-06 D-0004 watch T-0002: Skeptic verdict on v2: revise (R-0002). Accepted. The model showed something real (cash before the downturn) but my +24% rested on a 25% bull case, a too-mild base, an overstated trough cash flow and no haircut for cash that may never be returned; with the reviewer's corrections the expected return is about zero. No order. Next: fix the model and scenarios, then re-test after the fiscal Q1 report and 10-Q.
@@ -161,3 +162,4 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - 2026-12-21 D-0013 no_action portfolio: No active thesis. Day spent widening discovery with a flat-earnings screen; four names shortlisted for reading (S-0019), none researched yet. 100% cash.
 - 2026-12-22 D-0014 research SKYW: Triage G-0006: SkyWest 3.6 (flat-earnings value 1.38x price, income rising and contracted). Deep dive in the next run. No position; 100% cash.
 - 2026-12-23 D-0015 watch SKYW: T-0004 stays on watch, not investable: skeptic review verdict 'revise' with five high-severity points (guidance unread, non-cash revenue capitalised, fuel vs wages not separated). No order. Revision and re-review in the next run; open question is whether the fall in jet fuel since October creates an upside gap.
+- 2026-12-24 D-0016 watch SKYW: T-0004 v2 reviewed (revise); corrected value ~$46, range 41-51, against $81.75. No gap on the long side; no order. No further work until the Q4 report and 10-K in February 2027 unless fuel or guidance changes.

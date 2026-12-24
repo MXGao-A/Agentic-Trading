@@ -57,3 +57,48 @@ read.
 
 Predictions P-0024..P-0027: FY2026 operating income below FY2025 (80%); Q4 2026 operating income $140M
 [120, 160]; Q4 wages per block hour up more than 4% (70%); FY2027 operating income $670M [560, 780].
+
+---
+# Version 2 - 2026-12-24 (after skeptic review R-0004)
+
+**Still not a buy; value $57 (was $74) against $81.75.** Version 1 above is kept as written; its errors are listed
+in the journal of 2026-12-23. Model `research/models/SKYW_v2.json`, sources E-0077..E-0079.
+
+## Nine-month profit bridge ($M; components fact, residual inference)
+| | |
+|---|---|
+| Operating income 2025 | 483.6 |
+| Longer aircraft lives | +18.5 |
+| More revenue recognised without cash (74.2 vs 53.0) | +21.3 |
+| Fuel price ($2.98 -> $4.19, 39.6M gallons) | -47.9 |
+| Everything else (fares, volume, wages, training, mix) | -20.0 |
+| Operating income 2026 | 455.5 |
+
+"Everything else" includes higher fares charged to recover fuel. If 60% was recovered (one unverified summary for Q2),
+the rest of the business was about $49M worse. So fuel was a large part, but not the whole, of the decline.
+
+## Is cheaper fuel an unpriced upside?
+Mostly no. EIA spot fell from $4.62 to $2.81 (-39%) while the stock did not move. But SkyWest pays $0.79-0.92 above
+spot, so $2.81 means ~$3.66 against the $4.30 reportedly guided: $38M, or $0.76 of EPS, if fares hold and ~$0.30 if
+60% is given back - 3-7% of earnings.
+
+## What lowers the value
+Non-cash revenue: $70M guided for 2027 (unverified) is ~$1.45 of EPS with no cash behind it, and the balance
+($190M) runs out. Flat forever at 10%: reported income is worth $69 a share, cash income $55.
+
+| Scenario | Prob | 2027 cash operating income | Value |
+|---|---|---|---|
+| Bull | 25% | $0.59B | $104 |
+| Base | 45% | $0.55B | $57 |
+| Bear | 30% | $0.52B, trough ~$0.2B in 2029 | $19 |
+
+9x for all: $58; discount 8% / 12%: $66 / $49.
+
+**Main doubt:** the value is below book equity (~$74 a share). If the aircraft would sell for book or more, my
+cash-flow value is too low. Aircraft market values are unknown.
+
+## Correction after review R-0005 (same day)
+The 10-Q (E-0080) shows $2.06B of firm aircraft commitments ($561M in 2027, ~$330M a year in 2028-30), and the new
+Delta and American aircraft replace old ones one-for-one. Version 2 had too little spending and a growth step that
+does not exist. `research/models/SKYW_v3.json`: weighted **~$46** (range $41-51 for discount rates of 10-8%), not $57.
+At 12x for every scenario it would be $77, so the level is low-confidence; the decision (no buy) is not.
