@@ -425,6 +425,19 @@ class ModelTest(unittest.TestCase):
         tv = lambda o: o["value_per_share"] - o["value_ex_terminal"]
         self.assertAlmostEqual(tv(r2), tv(r))                                   # terminal value stays on net income
 
+    def test_report_move_spans_the_release_and_never_guesses(self):
+        from fund import sec
+        b = {d: {"adj_close": c} for d, c in {"2026-10-28": 100.0, "2026-10-29": 101.0, "2026-10-30": 85.0}.items()}
+        self.assertAlmostEqual(sec.report_move(b, "2026-10-29"), -0.15)        # close before to close after
+        self.assertIsNone(sec.report_move(b, "2026-10-30"))                     # no session after it yet
+
+    def test_screen_check_leaves_failed_lookups_unknown(self):
+        from unittest import mock
+        from fund import sec
+        with mock.patch.object(sec, "company_facts", side_effect=OSError), mock.patch.object(sec, "filings", side_effect=OSError):
+            r = sec._screen_check("XXXX", 1e9, 0.1)
+        self.assertEqual(set(r.values()), {None})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -57,6 +57,9 @@ def c_screen(L, a):
         print(f"#{x['rank']:<5} {x['ticker']:<6} P/E {x['pe']:5.1f}  flat value/price {x['flat_value_ratio']:4.2f}  "
               f"cap ${x['market_cap'] / 1e9:6.2f}B  NI {x['net_income'] / 1e6:8.0f}M (prior {x['net_income_prior'] / 1e6:8.0f}M)  "
               f"rev {x['revenue'] / 1e9:6.2f}B (prior {x['revenue_prior'] / 1e9:6.2f}B)  FCF {x['fcf'] / 1e6:8.0f}M  {x['name'][:34]}")
+        pct = lambda v: "unknown" if v is None else f"{v:+.1%}"
+        ttm = "unknown" if x["ttm_net_income"] is None else f"{x['ttm_net_income'] / 1e6:.0f}M, flat value/price {x['ttm_ratio']:.2f}"
+        print(f"        trailing NI {ttm} | last report {x['report_date'] or 'unknown'}: price {pct(x['report_move'])}")
     for w in r["warnings"]:
         print("note:", w)
 
@@ -455,7 +458,7 @@ def main(argv=None):
     p.add_argument("--lo", type=int, default=300)
     p.add_argument("--hi", type=int, default=3000)
     p.add_argument("--min-ratio", type=float, default=1.25, dest="min_ratio")
-    p.add_argument("--max-prices", type=int, default=300, dest="max_prices")
+    p.add_argument("--max-prices", type=int, default=1000, dest="max_prices")
     p = cmd("scan", c_scan, "discovery screen: recent 8-Ks from the largest companies, filtered by item")
     p.add_argument("--days", type=int, default=1); p.add_argument("--top", type=int, default=1000)
     p.add_argument("--items", default="2.02")

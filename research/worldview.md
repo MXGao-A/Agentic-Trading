@@ -148,6 +148,15 @@ share prices unaffected - then funding is not a constraint and the claim is wron
 - 2026-12-17: Micron's customer contract liabilities (noncurrent) doubled to $26.6B in one quarter (E-0066):
   buyers are prepaying suppliers to secure supply, which adds to the buyers' funding gap. Supports the fact,
   says nothing on timing. Confidence unchanged at 0.50.
+- 2026-12-26: read the five buyers' 10-Qs for commitments (E-0082 to E-0086), which answers part of step 5. Leases signed but
+  not yet started: Microsoft $364.6B, Meta $355.7B, Amazon $164.9B, Alphabet $130.5B = **$1,016B, against $282B a year
+  earlier (3.6x)**; Oracle adds $263B. Meta has $121B of non-cancelable commitments due in 2027 alone; Amazon has $64B of
+  equipment already ordered for 2027. Two consequences. (1) 2027 spending is far more locked in than I assumed, so a
+  sharp slowdown within 2027 is less likely. (2) The buyers are moving spending from capex to leases, so my measure
+  (capex over cash flow) understates the build-out: P-0023 could come true while total spending still accelerates.
+  That would not be support for the belief. Against that, the funding strain itself is larger than I had counted.
+  **Confidence in the timing claim lowered 0.50 -> 0.35**; the risk moves to 2028 and later, when leases start and rent
+  falls due whether or not revenue has arrived. Alphabet's $802B is stated at maximum prices and is not comparable.
 
 ## Open questions (no view yet - research agenda, most valuable first)
 1. How long does AI data-center capex keep growing, and what is the next binding constraint after memory

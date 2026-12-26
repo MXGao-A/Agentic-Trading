@@ -267,8 +267,37 @@ def _frame(tax: str, tag: str, unit: str, period: str) -> dict:
     return {d["cik"]: d["val"] for d in j.get("data", [])}
 
 
+def _screen_check(ticker: str, cap: float, discount: float) -> dict:
+    """Second pass on a screen hit: trailing-twelve-month income (the fiscal-year figure can be a year old) and the
+    share price move across the last earnings release (8-K item 2.02), which shows whether bad news is already priced.
+    Unknown values stay None."""
+    out = {"ttm_net_income": None, "ttm_ratio": None, "report_date": None, "report_move": None}
+    try:
+        t = ttm(company_facts(ticker), ["NetIncomeLoss"])
+        if t:
+            out["ttm_net_income"], out["ttm_ratio"] = t["value"], t["value"] / discount / cap
+    except Exception:
+        pass
+    try:
+        f = next((x for x in filings(ticker, forms=("8-K",), limit=40) if "2.02" in (x["items"] or "")), None)
+        if f:
+            d = dt.date.fromisoformat(f["filed"])
+            b = market.bars(ticker, (d - dt.timedelta(days=10)).isoformat(), (d + dt.timedelta(days=10)).isoformat())
+            out["report_date"], out["report_move"] = f["filed"], report_move(b, f["filed"])
+    except Exception:
+        pass
+    return out
+
+
+def report_move(bars: dict, filed: str) -> float | None:
+    """Close before the filing date to the close of the session after it: covers releases before the open and after
+    the close. None if either side is missing."""
+    before, after = [d for d in sorted(bars) if d < filed], [d for d in sorted(bars) if d > filed]
+    return bars[after[0]]["adj_close"] / bars[before[-1]]["adj_close"] - 1 if before and after else None
+
+
 def screen(year: int, rank_lo: int = 300, rank_hi: int = 3000, discount: float = 0.10, min_ratio: float = 1.25,
-           min_income: float = 50e6, max_price_calls: int = 300) -> dict:
+           min_income: float = 50e6, max_price_calls: int = 1000) -> dict:
     """First-pass idea screen, not a signal: companies whose latest full-year net income, held flat forever at
     `discount`, is worth at least `min_ratio` x the market value - and whose income is positive, not collapsing
     and backed by cash flow. Every hit still needs the reading a deep dive gives; financial companies pass the
@@ -322,6 +351,8 @@ def screen(year: int, rank_lo: int = 300, rank_hi: int = 3000, discount: float =
             rows.append({"rank": rank, "ticker": tick, "name": title, "price": px, "price_date": day,
                          "market_cap": cap, "net_income": ni[c], "net_income_prior": ni0[c], "revenue": rev[c],
                          "revenue_prior": rev0[c], "fcf": fcf, "pe": cap / ni[c], "flat_value_ratio": ratio})
+    for r in rows:
+        r.update(_screen_check(r["ticker"], r["market_cap"], discount))
     rows.sort(key=lambda r: -r["flat_value_ratio"])
     return {"year": year, "stats": stats, "rows": rows,
             "warnings": ["market value uses the cover-page share count: wrong for multi-class companies and after "

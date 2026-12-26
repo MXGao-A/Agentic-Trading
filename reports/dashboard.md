@@ -1,6 +1,6 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-25T18:52-05:00 ET from `data/ledger.jsonl` (288 events). **Paper portfolio - no real money.**
+Generated 2026-12-26T10:28-05:00 ET from `data/ledger.jsonl` (299 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
@@ -101,8 +101,8 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
    "candidate": 1
   },
   "failure_reasons": {},
-  "signals": 21,
-  "sources": 81,
+  "signals": 22,
+  "sources": 87,
   "lessons": 11
  },
  "triage": {
@@ -116,16 +116,16 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   "none_selected": 3
  },
  "runs": {
-  "runs": 20,
+  "runs": 21,
   "by_status": {
-   "ok": 20
+   "ok": 21
   },
   "usage_total": {
-   "api_sec": 417,
+   "api_sec": 550,
    "api_tencent": 1,
-   "api_yahoo": 1537,
+   "api_yahoo": 2413,
    "deep_dives": 6,
-   "minutes": 635,
+   "minutes": 665,
    "subagents": 9,
    "web_searches": 80
   },

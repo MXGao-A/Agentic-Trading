@@ -1,0 +1,62 @@
+flat-earnings screen, fiscal 2025, ranks 300-3000: {'universe': 2701, 'has_data': 1421, 'passed_fundamentals': 532, 'priced': 532}
+#1905  BBWI   P/E   4.2  flat value/price 2.38  cap $  2.73B  NI      649M (prior      798M)  rev   7.29B (prior   7.31B)  FCF      865M  Bath & Body Works, Inc.
+        trailing NI 742M, flat value/price 2.72 | last report 2026-11-19: price +1.1%
+#2710  HRTG   P/E   4.7  flat value/price 2.14  cap $  0.92B  NI      196M (prior       62M)  rev   0.85B (prior   0.82B)  FCF      174M  Heritage Insurance Holdings, Inc.
+        trailing NI 216M, flat value/price 2.36 | last report 2026-10-28: price -0.2%
+#1422  CTVA   P/E   4.7  flat value/price 2.12  cap $  5.16B  NI     1094M (prior      907M)  rev  17.40B (prior  16.91B)  FCF     2815M  Corteva, Inc.
+        trailing NI 759M, flat value/price 1.47 | last report 2026-11-12: price -22.3%
+#2329  BHF    P/E   4.9  flat value/price 2.02  cap $  1.64B  NI      331M (prior      286M)  rev   6.77B (prior   4.72B)  FCF      259M  Brighthouse Financial, Inc.
+        trailing NI 578M, flat value/price 3.54 | last report 2026-11-05: price +0.4%
+#832   RNR    P/E   5.0  flat value/price 2.01  cap $ 13.34B  NI     2682M (prior     1870M)  rev  12.85B (prior  11.70B)  FCF     3693M  RENAISSANCERE HOLDINGS LTD
+        trailing NI 1564M, flat value/price 1.17 | last report 2026-10-27: price -5.5%
+#2818  REPX   P/E   5.1  flat value/price 1.96  cap $  0.82B  NI      161M (prior       89M)  rev   0.39B (prior   0.41B)  FCF      213M  Riley Exploration Permian, Inc.
+        trailing NI 100M, flat value/price 1.22 | last report 2026-11-04: price -14.5%
+#2960  GTM    P/E   5.4  flat value/price 1.86  cap $  0.67B  NI      124M (prior       29M)  rev   1.25B (prior   1.21B)  FCF      389M  ZoomInfo Technologies Inc.
+        trailing NI -578M, flat value/price -8.67 | last report 2026-11-04: price -17.8%
+#2596  JCAP   P/E   5.8  flat value/price 1.71  cap $  1.10B  NI      188M (prior      129M)  rev   0.61B (prior   0.43B)  FCF      269M  Jefferson Capital, Inc. / DE
+        trailing NI 164M, flat value/price 1.49 | last report 2026-11-12: price +4.7%
+#2106  GRBK   P/E   6.1  flat value/price 1.65  cap $  2.08B  NI      344M (prior      417M)  rev   2.04B (prior   2.06B)  FCF      208M  Green Brick Partners, Inc.
+        trailing NI 303M, flat value/price 1.46 | last report 2026-10-28: price -2.4%
+#1172  PPC    P/E   6.6  flat value/price 1.51  cap $  7.16B  NI     1082M (prior     1086M)  rev  18.50B (prior  17.88B)  FCF     1117M  PILGRIMS PRIDE CORP
+        trailing NI 320M, flat value/price 0.45 | last report 2026-10-29: price +8.9%
+#2490  UVE    P/E   6.8  flat value/price 1.48  cap $  1.24B  NI      183M (prior       59M)  rev   1.60B (prior   1.52B)  FCF      377M  UNIVERSAL INSURANCE HOLDINGS, INC.
+        trailing NI 233M, flat value/price 1.88 | last report 2026-10-22: price +2.3%
+#2651  YELP   P/E   6.8  flat value/price 1.46  cap $  0.99B  NI      146M (prior      133M)  rev   1.46B (prior   1.41B)  FCF      324M  YELP INC
+        trailing NI 122M, flat value/price 1.22 | last report 2026-11-05: price -11.7%
+#2026  HCI    P/E   7.0  flat value/price 1.42  cap $  2.25B  NI      320M (prior      128M)  rev   0.90B (prior   0.75B)  FCF      441M  HCI Group, Inc.
+        trailing NI 350M, flat value/price 1.55 | last report 2026-11-04: price -4.8%
+#1782  SLDE   P/E   7.0  flat value/price 1.42  cap $  3.12B  NI      444M (prior      201M)  rev   1.16B (prior   0.85B)  FCF      795M  Slide Insurance Holdings, Inc.
+        trailing NI 583M, flat value/price 1.87 | last report 2026-10-27: price -6.5%
+#2433  CASH   P/E   7.2  flat value/price 1.39  cap $  1.33B  NI      186M (prior      183M)  rev   0.84B (prior   0.80B)  FCF      439M  PATHWARD FINANCIAL, INC.
+        trailing NI 176M, flat value/price 1.32 | last report 2026-10-21: price +3.8%
+#1389  MTG    P/E   7.2  flat value/price 1.39  cap $  5.30B  NI      738M (prior      763M)  rev   1.21B (prior   1.21B)  FCF      852M  MGIC INVESTMENT CORP
+        trailing NI 692M, flat value/price 1.31 | last report 2026-11-04: price +2.5%
+#1815  SKYW   P/E   7.3  flat value/price 1.38  cap $  3.11B  NI      428M (prior      323M)  rev   4.06B (prior   3.53B)  FCF      908M  SKYWEST INC
+        trailing NI 413M, flat value/price 1.33 | last report 2026-10-29: price -13.6%
+#1497  M      P/E   7.3  flat value/price 1.38  cap $  4.67B  NI      642M (prior      582M)  rev  21.76B (prior  22.29B)  FCF     1057M  Macy's, Inc.
+        trailing NI 756M, flat value/price 1.62 | last report 2026-12-02: price -17.5%
+#1877  NMIH   P/E   7.3  flat value/price 1.36  cap $  2.85B  NI      389M (prior      360M)  rev   0.71B (prior   0.65B)  FCF      413M  NMI Holdings, Inc.
+        trailing NI 393M, flat value/price 1.38 | last report 2026-11-05: price -11.2%
+#2769  WLFC   P/E   7.4  flat value/price 1.35  cap $  0.84B  NI      114M (prior      109M)  rev   0.73B (prior   0.57B)  FCF      252M  WILLIS LEASE FINANCE CORP
+        trailing NI 79M, flat value/price 0.94 | last report 2026-11-03: price +8.4%
+#1369  INGR   P/E   7.5  flat value/price 1.34  cap $  5.44B  NI      729M (prior      647M)  rev   7.22B (prior   7.43B)  FCF      511M  Ingredion Inc
+        trailing NI 563M, flat value/price 1.03 | last report 2026-11-05: price -5.8%
+#2997  CCSI   P/E   7.5  flat value/price 1.33  cap $  0.64B  NI       85M (prior       89M)  rev   0.35B (prior   0.35B)  FCF      106M  Consensus Cloud Solutions, Inc.
+        trailing NI 95M, flat value/price 1.49 | last report 2026-11-05: price +16.1%
+#1651  ABG    P/E   7.6  flat value/price 1.32  cap $  3.73B  NI      492M (prior      430M)  rev  18.00B (prior  17.19B)  FCF      775M  ASBURY AUTOMOTIVE GROUP INC
+        trailing NI 468M, flat value/price 1.25 | last report 2026-10-27: price +11.9%
+#1129  VNO    P/E   7.6  flat value/price 1.32  cap $  7.11B  NI      937M (prior       20M)  rev   1.81B (prior   1.79B)  FCF     1258M  VORNADO REALTY TRUST
+        trailing NI 100M, flat value/price 0.14 | last report 2026-11-02: price -2.0%
+#453   ACGL   P/E   7.6  flat value/price 1.31  cap $ 33.63B  NI     4399M (prior     4312M)  rev  19.93B (prior  17.44B)  FCF     6128M  ARCH CAPITAL GROUP LTD.
+        trailing NI 4377M, flat value/price 1.30 | last report 2026-10-27: price +0.2%
+#541   FISV   P/E   7.7  flat value/price 1.29  cap $ 26.95B  NI     3480M (prior     3131M)  rev  21.19B (prior  20.46B)  FCF     4299M  FISERV INC
+        trailing NI -3932M, flat value/price -1.46 | last report 2026-11-03: price +19.5%
+#2220  WAFD   P/E   7.9  flat value/price 1.27  cap $  1.78B  NI      226M (prior      200M)  rev   0.03B (prior   0.03B)  FCF      208M  WAFD INC
+        trailing NI 256M, flat value/price 1.44 | last report 2026-10-16: price -3.5%
+#2312  SBH    P/E   7.9  flat value/price 1.26  cap $  1.55B  NI      196M (prior      153M)  rev   3.70B (prior   3.72B)  FCF      173M  Sally Beauty Holdings, Inc.
+        trailing NI 200M, flat value/price 1.29 | last report 2026-11-10: price -1.4%
+#1476  LKQ    P/E   8.0  flat value/price 1.25  cap $  4.86B  NI      608M (prior      693M)  rev  13.65B (prior  13.82B)  FCF      847M  LKQ CORP
+        trailing NI 254M, flat value/price 0.52 | last report 2026-10-29: price +8.0%
+note: market value uses the cover-page share count: wrong for multi-class companies and after splits or large buybacks - verify before any use
+note: fiscal years ending inside the calendar-year frame; some filers are missing from frames
+note: a screen hit is a place to start reading, never a thesis
