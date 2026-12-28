@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-26T10:28-05:00 ET from `data/ledger.jsonl` (299 events). **Paper portfolio - no real money.**
+Generated 2026-12-28T18:57-05:00 ET from `data/ledger.jsonl` (314 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-24 | return +0.0% | SPY +1.7% | excess -1.7% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-28 | return +0.0% | SPY +1.4% | excess -1.4% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -17,14 +17,14 @@ No positions (100% cash).
 | T-0003 | ADBE | watch | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
 | T-0004 | SKYW | candidate | 2 | -30% | 24m | 2027-02-05 | 2026-12-24 intact | SkyWest at $82: cheaper fuel is worth little after fares adjust, and non-cash revenue flatters earnings - no buy |
 
-## Latest triage (G-0006, 2026-12-22)
+## Latest triage (G-0007, 2026-12-28)
 
 | Candidate | gap_size | edge | verifiability | time_to_evidence | downside | Total | Selected |
 |---|---|---|---|---|---|---|---|
-| S-0020 SkyWest: contracted regional flying at 7x earnings, stock down a quarter in a year | 4 | 3 | 4 | 4 | 3 | 3.6 | yes |
-| S-0021 Yelp: 8x earnings with net cash, but core advertising is shrinking | 3 | 3 | 4 | 4 | 3 | 3.3 |  |
+| S-0022 Bath & Body Works at 3.7x trailing income, with income up and no fall after the last report | 3 | 3 | 4 | 4 | 2 | 3.15 |  |
+| S-0023 Florida home insurers at 4-6x peak earnings while rates start to fall | 2 | 2 | 4 | 3 | 1 | 2.35 |  |
 
-Reason: SkyWest scores 3.60 against Yelp 3.30; Sally Beauty (2.80) and Fiserv (2.80) from the same screen were scored but have no signal of their own and are dropped (reasons in the journal). SkyWest is the only one where earnings are rising while the price implies a fall. Deep dive starts in the next run: this run's time went to reading four filings.
+Reason: Neither reaches 3.5: Bath & Body Works 3.15, Florida insurers 2.35. Bath & Body Works was modelled (research/models/BBWI.json) before scoring; the price needs volumes to fall no more than ~1% a year.
 
 ## Open predictions
 
@@ -57,6 +57,8 @@ Reason: SkyWest scores 3.60 against Yelp 3.30; Sally Beauty (2.80) and Fiserv (2
 | P-0029 | T-0004 | earnings | 610 [530, 690] USD million | 2028-03-05 | SkyWest fiscal 2027 operating income, USD million, as reported (supersedes nothing: P-0027 at 670 stands and is scored; this is the forecast after reading guidance and fuel data). |
 | P-0030 | T-0002 | earnings | 166 [80, 320] USD billion | 2028-11-15 | Micron fiscal year 2028 reported revenue, USD billion (own model v3, probability-weighted 166; bull 342, base 211, bear 102, severe 76). |
 | P-0031 | T-0002 | earnings | p=0.75 | 2027-04-30 | Micron's 10-Q for fiscal Q2 2027 discloses remaining performance obligations above $172 billion. |
+| P-0032 | - | earnings | 1.46 [1.28, 1.62] USD per share | 2027-03-31 | Bath & Body Works adjusted earnings per diluted share for Q4 fiscal 2026 (quarter ending January 2027), as reported by the company |
+| P-0033 | - | earnings | p=0.78 | 2027-03-31 | The midpoint of Bath & Body Works first adjusted (or, if none is given, reported) EPS guidance for fiscal 2027 is below $2.70 |
 
 ## Due now
 
@@ -68,12 +70,12 @@ Reason: SkyWest scores 3.60 against Yelp 3.30; Sally Beauty (2.80) and Fiserv (2
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 31 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
-| earnings | 23 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| all | 33 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| earnings | 25 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
 | industry_trend | 7 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
 | basis:base_rate | 5 | 2 | 0.1334 | 0.0 | 1.0 | - | - |
-| basis:judgment | 9 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
+| basis:judgment | 10 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
 | basis:legacy_unstated | 3 | 0 | - | - | - | - | - |
 | view:W-01 | 12 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
 | view:W-02 | 2 | 0 | - | - | - | - | - |
@@ -101,33 +103,33 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
    "candidate": 1
   },
   "failure_reasons": {},
-  "signals": 22,
-  "sources": 87,
-  "lessons": 11
+  "signals": 23,
+  "sources": 92,
+  "lessons": 12
  },
  "triage": {
-  "triages": 6,
-  "candidates_scored": 33,
+  "triages": 7,
+  "candidates_scored": 35,
   "selected_avg_score": 3.62,
   "selected_outcomes": {
    "watch": 2,
    "candidate": 1
   },
-  "none_selected": 3
+  "none_selected": 4
  },
  "runs": {
-  "runs": 21,
+  "runs": 22,
   "by_status": {
-   "ok": 21
+   "ok": 22
   },
   "usage_total": {
-   "api_sec": 550,
+   "api_sec": 591,
    "api_tencent": 1,
-   "api_yahoo": 2413,
+   "api_yahoo": 2431,
    "deep_dives": 6,
    "minutes": 665,
    "subagents": 9,
-   "web_searches": 80
+   "web_searches": 84
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
  }
@@ -147,10 +149,10 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - **L-0009 Read what a target excludes, and measure a price reaction from before the run-up** (2026-12-14): When comparing results with earlier targets, check whether the targets excluded pending acquisitions; compare like with like and label organic figures as inference. When citing a share-price reaction as evidence of what was priced in, show the path over the prior month against the sector, not one close-to-close window. _Applies when: Guidance-versus-actual comparisons; any 'the market already knew' argument_
 - **L-0010 Read the companies own guidance in filings before putting a probability on their next quarter** (2026-12-16): Forming a view before the data does not mean skipping data that is already published. Before registering a prediction about a figure a company has guided, read its latest release for that guidance; only then set the probability. _Applies when: Registering any prediction on a reported figure for the next one or two quarters_
 - **L-0011 Before triage, check the reaction to the last earnings report and read the guidance** (2026-12-23): A screen hit does not go to triage as 'earnings rising, price falling' until I have the one-day price move after the last earnings release and the company's own guidance. Cash flow in a model must exclude revenue recognised without cash. _Applies when: Scoring any candidate from a screen or scan; building any driver model_
+- **L-0012 Copy source dates and comparisons from output, never from memory** (2026-12-28): Fill the publication date of a source only from the filing index, and compute any 'x times' claim before writing it. The ledger cannot be edited, so a wrong field stays visible forever. _Applies when: Registering any source or signal_
 
 ## Recent decisions
 
-- 2026-12-06 D-0003 watch T-0002: MU at $727 already discounts roughly a 60% memory price fall, about where contract floors sit (own arithmetic from E-0024/E-0025). Expected 24-month return ~+3%: no margin of safety, so no order. Six predictions (P-0006..P-0011) registered before the fiscal Q1 report to test worldview belief W-01. Supersedes the wait-for-the-print stance in D-0002.
 - 2026-12-06 D-0004 watch T-0002: Skeptic verdict on v2: revise (R-0002). Accepted. The model showed something real (cash before the downturn) but my +24% rested on a 25% bull case, a too-mild base, an overstated trough cash flow and no haircut for cash that may never be returned; with the reviewer's corrections the expected return is about zero. No order. Next: fix the model and scenarios, then re-test after the fiscal Q1 report and 10-Q.
 - 2026-12-07 D-0005 watch T-0002: Model corrected per R-0002: weighted value $659 ($580 with a haircut on retained cash) against a $678 price; the price roughly equals the normal-cycle path. No margin of safety, no order. Sell-side targets near $1,562 need the plateau case that my base rate scores 0 of 4. Re-test after the 2026-12-17 report.
 - 2026-12-08 D-0006 research S-0010: HPQ scoped from primary filings; triage G-0003 total 3.45, below the bar, so no deep dive. Kept as a prepared idea with pre-set triggers (first quarterly fall in DRAM contract prices, or price below ~$26). No order; portfolio stays 100% cash.
@@ -165,3 +167,4 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - 2026-12-23 D-0015 watch SKYW: T-0004 stays on watch, not investable: skeptic review verdict 'revise' with five high-severity points (guidance unread, non-cash revenue capitalised, fuel vs wages not separated). No order. Revision and re-review in the next run; open question is whether the fall in jet fuel since October creates an upside gap.
 - 2026-12-24 D-0016 watch SKYW: T-0004 v2 reviewed (revise); corrected value ~$46, range 41-51, against $81.75. No gap on the long side; no order. No further work until the Q4 report and 10-K in February 2027 unless fuel or guidance changes.
 - 2026-12-25 D-0017 watch MU: Model v3: value $596 vs $760. Contract floors add only $15-23 a share. The price needs about a 19% chance of a multi-year plateau against my 10%. No order.
+- 2026-12-28 D-0018 no_action portfolio: No active thesis. Bath & Body Works: own value ~$9 vs $13.79, highly leveraged to the store decline. Revisit if store sales decline narrows to 2% or better for two quarters, or price near $7. Florida insurers: peak earnings, falling rates. 100% cash.

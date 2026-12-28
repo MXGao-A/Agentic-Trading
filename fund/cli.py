@@ -59,7 +59,7 @@ def c_screen(L, a):
               f"rev {x['revenue'] / 1e9:6.2f}B (prior {x['revenue_prior'] / 1e9:6.2f}B)  FCF {x['fcf'] / 1e6:8.0f}M  {x['name'][:34]}")
         pct = lambda v: "unknown" if v is None else f"{v:+.1%}"
         ttm = "unknown" if x["ttm_net_income"] is None else f"{x['ttm_net_income'] / 1e6:.0f}M, flat value/price {x['ttm_ratio']:.2f}"
-        print(f"        trailing NI {ttm} | last report {x['report_date'] or 'unknown'}: price {pct(x['report_move'])}")
+        print(f"        trailing NI {ttm} | last report {x['report_date'] or 'unknown'}: price {pct(x['report_move'])}, since then {pct(x['since_report'])}")
     for w in r["warnings"]:
         print("note:", w)
 

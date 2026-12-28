@@ -1,0 +1,204 @@
+{
+ "ticker": "BBWI",
+ "version": 1,
+ "units": "USD billion",
+ "as_of": "2026-12-28",
+ "sources": [
+  "E-0088"
+ ],
+ "notes": {
+  "start": "One quarter = fiscal 2026 at the midpoint of guidance divided by four (seasonality removed). Operating income excludes the $80M tariff refund that the company leaves inside its adjusted figures. Channel sales: nine months actual plus my Q4 split of the guided total.",
+  "basis": "Enterprise basis: interest is left out and forecast January 2027 net debt (3.367 debt less 0.782 cash after a guided-FCF fourth quarter) is subtracted once.",
+  "costs": "Variable cost 43.7% of sales (merchandise 39.5% plus my estimate of variable selling cost); buying and occupancy, marketing, G&A and most store payroll treated as fixed. Split is an assumption.",
+  "not_modelled": "Buybacks, dividends, lease commitments as debt, new tariffs separately, working capital."
+ },
+ "start": {
+  "label": "FY26/4",
+  "fiscal_q": 4,
+  "fiscal_year": 2026,
+  "lines": {
+   "Stores": 1.32075,
+   "Direct": 0.354,
+   "Intl": 0.09775
+  },
+  "cogs": 0.8335824999999999,
+  "opex": 0.7196675000000001,
+  "da": 0.059,
+  "ppe": 1.103,
+  "receivables": 0,
+  "net_cash": -2.585,
+  "shares": 0.202
+ },
+ "params": {
+  "tax_rate": 0.25,
+  "dso_days": 0,
+  "cash_yield": 0,
+  "discount_rate": 0.09,
+  "terminal_fcf_multiple": 8,
+  "scenario_multiples": {
+   "bull": 9,
+   "base": 8,
+   "bear": 5
+  }
+ },
+ "scenarios": {
+  "bull": {
+   "prob": 0.2,
+   "label": "Turnaround works: store traffic -2% in 2027 then flat; online +5%; wholesale +15% then +8%; prices +1.5% cover cost",
+   "phases": [
+    {
+     "quarters": 4,
+     "lines": {
+      "Stores": {
+       "volume": -0.008867246419822394,
+       "price": 0.0037290889380929837
+      },
+      "Direct": {
+       "volume": 0.009853406548968824,
+       "price": 0.0037290889380929837
+      },
+      "Intl": {
+       "volume": 0.035558076341622114,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0037290889380929837,
+     "opex_growth": 0.0037290889380929837,
+     "capex": 0.05375
+    },
+    {
+     "quarters": 16,
+     "lines": {
+      "Stores": {
+       "volume": -0.002509430066318874,
+       "price": 0.0037290889380929837
+      },
+      "Direct": {
+       "volume": 0.012272234429039353,
+       "price": 0.0037290889380929837
+      },
+      "Intl": {
+       "volume": 0.0194265469082735,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0037290889380929837,
+     "opex_growth": 0.0049629315732038215,
+     "capex": 0.05375
+    }
+   ]
+  },
+  "base": {
+   "prob": 0.45,
+   "label": "Slow erosion: store volume -5% in 2027, -4% in 2028, then -3%; online +2%; wholesale +12% then +6%; prices +1%, unit cost +1.5%, fixed cost flat (savings offset inflation) then +1%",
+   "phases": [
+    {
+     "quarters": 4,
+     "lines": {
+      "Stores": {
+       "volume": -0.012741455098566168,
+       "price": 0.0024906793143211203
+      },
+      "Direct": {
+       "volume": 0.0049629315732038215,
+       "price": 0.0024906793143211203
+      },
+      "Intl": {
+       "volume": 0.028737344722080227,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0037290889380929837,
+     "opex_growth": 0.0,
+     "capex": 0.05375
+    },
+    {
+     "quarters": 4,
+     "lines": {
+      "Stores": {
+       "volume": -0.01015359923204695,
+       "price": 0.0024906793143211203
+      },
+      "Direct": {
+       "volume": 0.0049629315732038215,
+       "price": 0.0024906793143211203
+      },
+      "Intl": {
+       "volume": 0.02411368908444511,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0037290889380929837,
+     "opex_growth": 0.0012476630625266605,
+     "capex": 0.05375
+    },
+    {
+     "quarters": 12,
+     "lines": {
+      "Stores": {
+       "volume": -0.007585882718504244,
+       "price": 0.0024906793143211203
+      },
+      "Direct": {
+       "volume": 0.0049629315732038215,
+       "price": 0.0024906793143211203
+      },
+      "Intl": {
+       "volume": 0.0146738461686593,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0037290889380929837,
+     "opex_growth": 0.0012476630625266605,
+     "capex": 0.05375
+    }
+   ]
+  },
+  "bear": {
+   "prob": 0.35,
+   "label": "Brand decline: store volume -7% a year, online flat, no pricing, unit cost +1.5%, fixed cost -1% a year with closures",
+   "phases": [
+    {
+     "quarters": 8,
+     "lines": {
+      "Stores": {
+       "volume": -0.01797908571186968,
+       "price": 0.0
+      },
+      "Direct": {
+       "volume": 0.0,
+       "price": 0.0
+      },
+      "Intl": {
+       "volume": 0.0194265469082735,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0037290889380929837,
+     "opex_growth": -0.0012523506095245551,
+     "capex": 0.05375
+    },
+    {
+     "quarters": 12,
+     "lines": {
+      "Stores": {
+       "volume": -0.015349822788181422,
+       "price": 0.0
+      },
+      "Direct": {
+       "volume": 0.0,
+       "price": 0.0
+      },
+      "Intl": {
+       "volume": 0.009853406548968824,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0024906793143211203,
+     "opex_growth": -0.003771280245364328,
+     "capex": 0.0425
+    }
+   ]
+  }
+ }
+}

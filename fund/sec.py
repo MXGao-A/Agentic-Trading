@@ -271,7 +271,7 @@ def _screen_check(ticker: str, cap: float, discount: float) -> dict:
     """Second pass on a screen hit: trailing-twelve-month income (the fiscal-year figure can be a year old) and the
     share price move across the last earnings release (8-K item 2.02), which shows whether bad news is already priced.
     Unknown values stay None."""
-    out = {"ttm_net_income": None, "ttm_ratio": None, "report_date": None, "report_move": None}
+    out = {"ttm_net_income": None, "ttm_ratio": None, "report_date": None, "report_move": None, "since_report": None}
     try:
         t = ttm(company_facts(ticker), ["NetIncomeLoss"])
         if t:
@@ -282,8 +282,11 @@ def _screen_check(ticker: str, cap: float, discount: float) -> dict:
         f = next((x for x in filings(ticker, forms=("8-K",), limit=40) if "2.02" in (x["items"] or "")), None)
         if f:
             d = dt.date.fromisoformat(f["filed"])
-            b = market.bars(ticker, (d - dt.timedelta(days=10)).isoformat(), (d + dt.timedelta(days=10)).isoformat())
+            b = market.bars(ticker, (d - dt.timedelta(days=10)).isoformat(), dt.date.today().isoformat())
             out["report_date"], out["report_move"] = f["filed"], report_move(b, f["filed"])
+            after = [x for x in sorted(b) if x > f["filed"]]
+            if after:   # drift after the report: bad news can arrive between reports
+                out["since_report"] = b[after[-1]]["adj_close"] / b[after[0]]["adj_close"] - 1
     except Exception:
         pass
     return out
