@@ -83,6 +83,9 @@ turn first.
   minimum prices. So the contracts cover roughly a sixth of next year's revenue at floor prices: they protect
   volume and a floor, not today's price level - the belief's title. Customer deposits of $26.7B are repayable
   2028-2033. Confidence unchanged (0.70). MU fell 6% to $806 the day after the report.
+- 2026-12-29: TrendForce (E-0095, search summary, page not read) forecasts 1Q27 contract prices of DRAM +3-8% and
+  NAND -3-8%, a deeper NAND fall than its November note (0-5%). NAND was 26% of Micron's last-quarter revenue. This is the order
+  the belief expects (NAND turns first), but it is a forecast, and DRAM is still rising. Confidence unchanged (0.70).
 
 ## W-02 AI data-centre spending has outrun the cash flow of the companies paying for it; growth slows sharply in 2027
 Created 2026-12-15 · confidence that the core claim holds: **0.60**
@@ -166,3 +169,6 @@ share prices unaffected - then funding is not a constraint and the claim is wron
 4. Fertiliser: does phosphate margin recover when sulfur normalises (see T-0001; the skeptic rejected my first try).
 5. Medical devices: is BSX's share loss one-off or structural (S-0003).
 - 2026-12-15: question 1 now has a first answer in belief W-02 (funding side). Still open inside it: the next physical constraint after memory, and each buyer's 2027 guidance.
+6. (added 2026-12-29) How long do refining margins stay above normal? The 3:2:1 crack averaged $18 in 2017-19, $26.5 in
+   2023-25 and $49 in 2026; refiner shares need $31-40 for good (E-0093, E-0094). First forecast: P-0035, $31 for 2027.
+   Not yet a belief: I have not studied which lost capacity comes back.

@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-28T18:57-05:00 ET from `data/ledger.jsonl` (314 events). **Paper portfolio - no real money.**
+Generated 2026-12-29T18:56-05:00 ET from `data/ledger.jsonl` (327 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-28 | return +0.0% | SPY +1.4% | excess -1.4% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-29 | return +0.0% | SPY +1.1% | excess -1.1% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -13,7 +13,7 @@ No positions (100% cash).
 | ID | Ticker | Status | v | Exp. return | Horizon | Next review | Last check-in | Title |
 |---|---|---|---|---|---|---|---|---|
 | T-0001 | MOS | watch | 1 | +6% | 13m | 2027-01-15 | - | Mosaic: sulfur cost rolls over faster than DAP - phosphate margin recovery in 2027 |
-| T-0002 | MU | watch | 3 | -29% | 24m | 2027-02-05 | 2026-12-25 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
+| T-0002 | MU | watch | 3 | -29% | 24m | 2027-02-05 | 2026-12-29 intact | Micron: after correcting my own model, the price is about fair on cash flows and has no margin of safety against a normal cycle |
 | T-0003 | ADBE | watch | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
 | T-0004 | SKYW | candidate | 2 | -30% | 24m | 2027-02-05 | 2026-12-24 intact | SkyWest at $82: cheaper fuel is worth little after fares adjust, and non-cash revenue flatters earnings - no buy |
 
@@ -59,6 +59,8 @@ Reason: Neither reaches 3.5: Bath & Body Works 3.15, Florida insurers 2.35. Bath
 | P-0031 | T-0002 | earnings | p=0.75 | 2027-04-30 | Micron's 10-Q for fiscal Q2 2027 discloses remaining performance obligations above $172 billion. |
 | P-0032 | - | earnings | 1.46 [1.28, 1.62] USD per share | 2027-03-31 | Bath & Body Works adjusted earnings per diluted share for Q4 fiscal 2026 (quarter ending January 2027), as reported by the company |
 | P-0033 | - | earnings | p=0.78 | 2027-03-31 | The midpoint of Bath & Body Works first adjusted (or, if none is given, reported) EPS guidance for fiscal 2027 is below $2.70 |
+| P-0034 | - | earnings | 3600 [2300, 4900] USD million | 2027-03-01 | Valero Q4 2026 net income attributable to Valero stockholders, as reported |
+| P-0035 | - | industry_trend | 31 [22, 44] USD per barrel | 2028-01-31 | Average 3:2:1 crack spread in calendar 2027, computed as (2 x RB=F + HO=F) x 14 - CL=F on daily closes from fund bars, $ per barrel |
 
 ## Due now
 
@@ -70,9 +72,9 @@ Reason: Neither reaches 3.5: Bath & Body Works 3.15, Florida insurers 2.35. Bath
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 33 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
-| earnings | 25 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
-| industry_trend | 7 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
+| all | 35 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| earnings | 26 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| industry_trend | 8 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
 | basis:base_rate | 5 | 2 | 0.1334 | 0.0 | 1.0 | - | - |
 | basis:judgment | 10 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
@@ -103,8 +105,8 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
    "candidate": 1
   },
   "failure_reasons": {},
-  "signals": 23,
-  "sources": 92,
+  "signals": 24,
+  "sources": 95,
   "lessons": 12
  },
  "triage": {
@@ -118,18 +120,18 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   "none_selected": 4
  },
  "runs": {
-  "runs": 22,
+  "runs": 23,
   "by_status": {
-   "ok": 22
+   "ok": 23
   },
   "usage_total": {
-   "api_sec": 591,
+   "api_sec": 616,
    "api_tencent": 1,
-   "api_yahoo": 2431,
+   "api_yahoo": 2442,
    "deep_dives": 6,
    "minutes": 665,
    "subagents": 9,
-   "web_searches": 84
+   "web_searches": 88
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
  }
@@ -153,7 +155,6 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 
 ## Recent decisions
 
-- 2026-12-06 D-0004 watch T-0002: Skeptic verdict on v2: revise (R-0002). Accepted. The model showed something real (cash before the downturn) but my +24% rested on a 25% bull case, a too-mild base, an overstated trough cash flow and no haircut for cash that may never be returned; with the reviewer's corrections the expected return is about zero. No order. Next: fix the model and scenarios, then re-test after the fiscal Q1 report and 10-Q.
 - 2026-12-07 D-0005 watch T-0002: Model corrected per R-0002: weighted value $659 ($580 with a haircut on retained cash) against a $678 price; the price roughly equals the normal-cycle path. No margin of safety, no order. Sell-side targets near $1,562 need the plateau case that my base rate scores 0 of 4. Re-test after the 2026-12-17 report.
 - 2026-12-08 D-0006 research S-0010: HPQ scoped from primary filings; triage G-0003 total 3.45, below the bar, so no deep dive. Kept as a prepared idea with pre-set triggers (first quarterly fall in DRAM contract prices, or price below ~$26). No order; portfolio stays 100% cash.
 - 2026-12-14 D-0007 watch T-0003: Adobe: corrected weighted value $166 vs price $204.93 (-19%); base case equals the price; 45% weight on paths worth $86-130. Skeptic verdict 'revise' (R-0003) accepted in full and thesis revised to v2. No variant view against the market or the sell side ($180-215 targets). Not a candidate: a purchase needs Creativity at or above $3.22B in FQ1-27 with unit cost of revenue no longer rising, or a price near $125. Opportunity cost: none, cash stays at 100%.
@@ -168,3 +169,4 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - 2026-12-24 D-0016 watch SKYW: T-0004 v2 reviewed (revise); corrected value ~$46, range 41-51, against $81.75. No gap on the long side; no order. No further work until the Q4 report and 10-K in February 2027 unless fuel or guidance changes.
 - 2026-12-25 D-0017 watch MU: Model v3: value $596 vs $760. Contract floors add only $15-23 a share. The price needs about a 19% chance of a multi-year plateau against my 10%. No order.
 - 2026-12-28 D-0018 no_action portfolio: No active thesis. Bath & Body Works: own value ~$9 vs $13.79, highly leveraged to the store decline. Revisit if store sales decline narrows to 2% or better for two quarters, or price near $7. Florida insurers: peak earnings, falling rates. 100% cash.
+- 2026-12-29 D-0019 no_action portfolio: No active thesis. Energy first look: refiners priced above normal-margin value. Producers: a rough fit (EOG, nine quarters, R2 0.73) puts the oil price needed for a 10% cash yield at about $79 WTI, equal to spot, so no gap found and I have no own oil view. MU nearer to value but still 16% above it. 100% cash.
