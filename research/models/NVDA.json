@@ -1,0 +1,296 @@
+{
+ "ticker": "NVDA",
+ "version": 1,
+ "units": "USD billion",
+ "as_of": "2026-12-30",
+ "sources": [],
+ "notes": {
+  "start": "FQ3-27 (Oct 2026) from the 10-Q. First forecast quarter = company guidance (130B, 71.5% margin, 14 weeks).",
+  "net_cash": "53.5 cash and debt securities less 32.4 debt. Equity stakes (44.2 listed current + 4.7 listed long-term + 65.5 private) are added per scenario in NVDA_value.py: 90% / 60% / 25% of book.",
+  "commitments": "Bear case deducts a write-down on supply commitments and guarantee losses in NVDA_value.py.",
+  "all_assumptions": "Volumes, prices, cost, opex and capex after FQ4-27 are my own assumptions."
+ },
+ "start": {
+  "label": "FQ3-27",
+  "fiscal_q": 3,
+  "fiscal_year": 2027,
+  "lines": {
+   "DataCenter": 107.6,
+   "Edge": 8.244
+  },
+  "cogs": 29.168,
+  "opex": 9.156,
+  "da": 1.25,
+  "ppe": 19.227,
+  "receivables": 81.0,
+  "net_cash": 21.1,
+  "shares": 24.186
+ },
+ "params": {
+  "tax_rate": 0.17,
+  "dso_days": 62,
+  "cash_yield": 0.04,
+  "discount_rate": 0.11,
+  "terminal_fcf_multiple": 14
+ },
+ "scenarios": {
+  "bull": {
+   "prob": 0.25,
+   "label": "Guidance met (FY28 about +75%), FY29 +~15%, then slow growth; margin fades from 71% to about 69%",
+   "phases": [
+    {
+     "quarters": 1,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.125,
+       "price": 0.0
+      },
+      "Edge": {
+       "volume": 0.05,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.142,
+     "opex_growth": 0.2,
+     "capex": 3.5
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.085,
+       "price": 0
+      },
+      "Edge": {
+       "volume": 0,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.06,
+     "capex": 4
+    },
+    {
+     "quarters": 3,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.185,
+       "price": 0
+      },
+      "Edge": {
+       "volume": 0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.06,
+     "capex": 4.5
+    },
+    {
+     "quarters": 4,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.0,
+       "price": 0
+      },
+      "Edge": {
+       "volume": 0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.04,
+     "capex": 5
+    },
+    {
+     "quarters": 12,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.01,
+       "price": -0.005
+      },
+      "Edge": {
+       "volume": 0.01,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.015,
+     "capex": 5
+    }
+   ]
+  },
+  "base": {
+   "prob": 0.45,
+   "label": "Growth a little short of guidance, flat FY29, then a normal digestion: volume -5% and price -3% a quarter for five quarters, then recovery",
+   "phases": [
+    {
+     "quarters": 1,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.125,
+       "price": 0.0
+      },
+      "Edge": {
+       "volume": 0.05,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.142,
+     "opex_growth": 0.2,
+     "capex": 3.5
+    },
+    {
+     "quarters": 1,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.02,
+       "price": 0
+      },
+      "Edge": {
+       "volume": 0,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.06,
+     "capex": 4
+    },
+    {
+     "quarters": 3,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.135,
+       "price": 0
+      },
+      "Edge": {
+       "volume": 0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.06,
+     "capex": 4.5
+    },
+    {
+     "quarters": 4,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.01,
+       "price": -0.01
+      },
+      "Edge": {
+       "volume": 0.01,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.03,
+     "capex": 5
+    },
+    {
+     "quarters": 5,
+     "lines": {
+      "DataCenter": {
+       "volume": -0.05,
+       "price": -0.03
+      },
+      "Edge": {
+       "volume": 0,
+       "price": 0
+      }
+     },
+     "unit_cost": -0.01,
+     "opex_growth": 0.0,
+     "capex": 4
+    },
+    {
+     "quarters": 7,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.03,
+       "price": -0.01
+      },
+      "Edge": {
+       "volume": 0.01,
+       "price": 0
+      }
+     },
+     "unit_cost": -0.01,
+     "opex_growth": 0.01,
+     "capex": 4
+    }
+   ]
+  },
+  "bear": {
+   "prob": 0.3,
+   "label": "Funding or policy breaks the boom in FY28: volume -12% and price -5% a quarter for six quarters, then partial recovery",
+   "phases": [
+    {
+     "quarters": 1,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.125,
+       "price": 0.0
+      },
+      "Edge": {
+       "volume": 0.05,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.142,
+     "opex_growth": 0.2,
+     "capex": 3.5
+    },
+    {
+     "quarters": 3,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.05,
+       "price": 0
+      },
+      "Edge": {
+       "volume": 0,
+       "price": 0
+      }
+     },
+     "unit_cost": 0.0,
+     "opex_growth": 0.05,
+     "capex": 4
+    },
+    {
+     "quarters": 6,
+     "lines": {
+      "DataCenter": {
+       "volume": -0.12,
+       "price": -0.05
+      },
+      "Edge": {
+       "volume": -0.02,
+       "price": 0
+      }
+     },
+     "unit_cost": -0.01,
+     "opex_growth": -0.02,
+     "capex": 3
+    },
+    {
+     "quarters": 11,
+     "lines": {
+      "DataCenter": {
+       "volume": 0.03,
+       "price": -0.005
+      },
+      "Edge": {
+       "volume": 0.01,
+       "price": 0
+      }
+     },
+     "unit_cost": -0.005,
+     "opex_growth": 0.005,
+     "capex": 3
+    }
+   ]
+  }
+ }
+}

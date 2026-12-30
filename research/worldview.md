@@ -160,6 +160,13 @@ share prices unaffected - then funding is not a constraint and the claim is wron
   That would not be support for the belief. Against that, the funding strain itself is larger than I had counted.
   **Confidence in the timing claim lowered 0.50 -> 0.35**; the risk moves to 2028 and later, when leases start and rent
   falls due whether or not revenue has arrived. Alphabet's $802B is stated at maximum prices and is not comparable.
+- 2026-12-30: NVIDIA (E-0096, E-0097) is on the other side of this spending. (1) Its data center revenue equalled 47% of the five
+  buyers' capex a year ago and 46% in the latest quarter. At that ratio its reported ~75% growth guide for fiscal 2028
+  (E-0098, search summary) needs about $1.54T from the five, against $931B annualised now. (2) It backs the guide with $390B of
+  supply commitments, $203B of them for fiscal 2028. A supplier contracting at that scale is evidence against a slowdown in
+  2027. **Timing confidence 0.35 -> 0.30.** (3) It also finances demand: $58B of equity stakes bought in nine months and up to
+  $105B of guarantees for an OpenAI site. That is the funding strain this belief describes, moved to the supplier.
+  Missing: spending by buyers outside the five. Predictions P-0036, P-0037.
 
 ## Open questions (no view yet - research agenda, most valuable first)
 1. How long does AI data-center capex keep growing, and what is the next binding constraint after memory
