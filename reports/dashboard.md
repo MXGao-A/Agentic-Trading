@@ -1,10 +1,10 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-30T18:59-05:00 ET from `data/ledger.jsonl` (340 events). **Paper portfolio - no real money.**
+Generated 2026-12-31T18:55-05:00 ET from `data/ledger.jsonl` (353 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
-NAV **$100,000.00** as of 2026-12-30 | return +0.0% | SPY +0.2% | excess -0.2% | max drawdown +0.0% | cash 100.0% | costs $0.00
+NAV **$100,000.00** as of 2026-12-31 | return +0.0% | SPY -0.6% | excess +0.6% | max drawdown +0.0% | cash 100.0% | costs $0.00
 
 No positions (100% cash).
 
@@ -17,13 +17,13 @@ No positions (100% cash).
 | T-0003 | ADBE | watch | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
 | T-0004 | SKYW | candidate | 2 | -30% | 24m | 2027-02-05 | 2026-12-24 intact | SkyWest at $82: cheaper fuel is worth little after fares adjust, and non-cash revenue flatters earnings - no buy |
 
-## Latest triage (G-0008, 2026-12-30)
+## Latest triage (G-0009, 2026-12-31)
 
 | Candidate | gap_size | edge | verifiability | time_to_evidence | downside | Total | Selected |
 |---|---|---|---|---|---|---|---|
-| S-0025 NVIDIA at 13x annualised earnings after its governance and export crisis | 3 | 3 | 5 | 5 | 2 | 3.45 |  |
+| S-0025 NVIDIA at 13x annualised earnings after its governance and export crisis | 2 | 4 | 5 | 5 | 2 | 3.4 |  |
 
-Reason: Total 3.45, below 3.5. Modelled before scoring (research/models/NVDA.json, NVDA_value.py). Re-triage once spending by buyers outside the five largest has been counted, or if the price falls.
+Reason: Total 3.40. The question set in G-0008 is answered: buyers outside the five spent about $40B last quarter (x4 in a year) and do not close the gap to the guidance.
 
 ## Open predictions
 
@@ -62,6 +62,7 @@ Reason: Total 3.45, below 3.5. Modelled before scoring (research/models/NVDA.jso
 | P-0035 | - | industry_trend | 31 [22, 44] USD per barrel | 2028-01-31 | Average 3:2:1 crack spread in calendar 2027, computed as (2 x RB=F + HO=F) x 14 - CL=F on daily closes from fund bars, $ per barrel |
 | P-0036 | - | earnings | 131.5 [126, 137] USD billion | 2027-03-20 | NVIDIA fiscal Q4 2027 revenue as reported |
 | P-0037 | - | earnings | p=0.78 | 2028-03-20 | NVIDIA fiscal 2028 revenue is below $741B (75% above $423.7B, i.e. nine months reported plus the $130B outlook) |
+| P-0038 | - | industry_trend | 21.5 [18.5, 25.5] USD billion | 2027-04-15 | Anthropic revenue for the quarter ended 2026-12-31, as reported |
 
 ## Due now
 
@@ -73,15 +74,15 @@ Reason: Total 3.45, below 3.5. Modelled before scoring (research/models/NVDA.jso
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 37 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| all | 38 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
 | earnings | 28 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
-| industry_trend | 8 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
+| industry_trend | 9 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
 | basis:base_rate | 5 | 2 | 0.1334 | 0.0 | 1.0 | - | - |
 | basis:judgment | 11 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
 | basis:legacy_unstated | 3 | 0 | - | - | - | - | - |
 | view:W-01 | 12 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
-| view:W-02 | 4 | 0 | - | - | - | - | - |
+| view:W-02 | 5 | 0 | - | - | - | - | - |
 
 Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.635 vs realised 1.0 (n=2)
 
@@ -107,32 +108,32 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   },
   "failure_reasons": {},
   "signals": 25,
-  "sources": 98,
+  "sources": 103,
   "lessons": 12
  },
  "triage": {
-  "triages": 8,
-  "candidates_scored": 36,
+  "triages": 9,
+  "candidates_scored": 37,
   "selected_avg_score": 3.62,
   "selected_outcomes": {
    "watch": 2,
    "candidate": 1
   },
-  "none_selected": 5
+  "none_selected": 6
  },
  "runs": {
-  "runs": 24,
+  "runs": 25,
   "by_status": {
-   "ok": 24
+   "ok": 25
   },
   "usage_total": {
-   "api_sec": 643,
+   "api_sec": 684,
    "api_tencent": 1,
-   "api_yahoo": 2445,
+   "api_yahoo": 2453,
    "deep_dives": 6,
    "minutes": 665,
    "subagents": 9,
-   "web_searches": 94
+   "web_searches": 97
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
  }
@@ -156,7 +157,6 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 
 ## Recent decisions
 
-- 2026-12-08 D-0006 research S-0010: HPQ scoped from primary filings; triage G-0003 total 3.45, below the bar, so no deep dive. Kept as a prepared idea with pre-set triggers (first quarterly fall in DRAM contract prices, or price below ~$26). No order; portfolio stays 100% cash.
 - 2026-12-14 D-0007 watch T-0003: Adobe: corrected weighted value $166 vs price $204.93 (-19%); base case equals the price; 45% weight on paths worth $86-130. Skeptic verdict 'revise' (R-0003) accepted in full and thesis revised to v2. No variant view against the market or the sell side ($180-215 targets). Not a candidate: a purchase needs Creativity at or above $3.22B in FQ1-27 with unit cost of revenue no longer rising, or a price near $125. Opportunity cost: none, cash stays at 100%.
 - 2026-12-14 D-0008 no_action portfolio: No thesis is active. MU's corrected model value ($584) is further below the price ($740) than before; MOS and HPQ unchanged (HPQ $27.52, trigger ~$26 not reached). 100% cash.
 - 2026-12-15 D-0009 no_action portfolio: No active thesis and no new candidate. Day spent forming belief W-02 on AI capital spending from SEC cash-flow data; it is not yet tied to any price. MU reports 12-17 with predictions already registered. 100% cash.
@@ -171,3 +171,4 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - 2026-12-28 D-0018 no_action portfolio: No active thesis. Bath & Body Works: own value ~$9 vs $13.79, highly leveraged to the store decline. Revisit if store sales decline narrows to 2% or better for two quarters, or price near $7. Florida insurers: peak earnings, falling rates. 100% cash.
 - 2026-12-29 D-0019 no_action portfolio: No active thesis. Energy first look: refiners priced above normal-margin value. Producers: a rough fit (EOG, nine quarters, R2 0.73) puts the oil price needed for a 10% cash yield at about $79 WTI, equal to spot, so no gap found and I have no own oil view. MU nearer to value but still 16% above it. 100% cash.
 - 2026-12-30 D-0020 no_action portfolio: NVIDIA is the most interesting candidate so far but its triage total is below the minimum and my +11% is inside model error, with a -56% bear case and open federal investigations. Stays in research. Reopen on: a count of non-hyperscaler spending that supports the guidance, or a price near $105 (about 30% below my value). Equipment makers (LRCX, AMAT, KLAC) still at 20-29x annualised latest-quarter income: not cheap. 100% cash.
+- 2026-12-31 D-0021 no_action portfolio: NVIDIA moves from research to watching: re-triage total below the minimum because fiscal 2028 estimates look too high on my count of buyers. Reopen near $105, or if January-February capex guidance adds up to about $1.8T for 2027. 100% cash.

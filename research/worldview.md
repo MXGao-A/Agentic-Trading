@@ -167,6 +167,14 @@ share prices unaffected - then funding is not a constraint and the claim is wron
   2027. **Timing confidence 0.35 -> 0.30.** (3) It also finances demand: $58B of equity stakes bought in nine months and up to
   $105B of guarantees for an OpenAI site. That is the funding strain this belief describes, moved to the supplier.
   Missing: spending by buyers outside the five. Predictions P-0036, P-0037.
+- 2026-12-31: counted the other buyers from filings (`research/models/ai_buyers.py`). SpaceX's AI segment, CoreWeave, Nebius and six
+  smaller ones spent ~$40B in the September quarter against ~$9B a year earlier: 15% of the total, growing far faster than the
+  five. The belief's five-company measure misses this. Two things pull in opposite directions. **Against the belief:** demand is
+  arriving as revenue - Anthropic (E-0099) went from $1.4B to $17.0B a quarter in a year, which weakens step 3 - and Nebius plans
+  $40-45B in 2027 against $27B. **For it:** Anthropic's compute commitments average ~$106B a year to 2030 against $68B of
+  annualised revenue, so the build-out still depends on growth continuing; and outside estimates for the five
+  in 2027 run from $1.0T to $1.3T (E-0103, unverified), an average quarter of $250-325B against $232.8B in September 2026, so my
+  30% line falls inside that range. Timing confidence unchanged at 0.30.
 
 ## Open questions (no view yet - research agenda, most valuable first)
 1. How long does AI data-center capex keep growing, and what is the next binding constraint after memory
