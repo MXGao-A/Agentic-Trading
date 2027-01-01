@@ -1,6 +1,6 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2026-12-31T18:55-05:00 ET from `data/ledger.jsonl` (353 events). **Paper portfolio - no real money.**
+Generated 2027-01-01T18:55-05:00 ET from `data/ledger.jsonl` (366 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
@@ -17,13 +17,13 @@ No positions (100% cash).
 | T-0003 | ADBE | watch | 2 | -19% | 24m | 2027-01-22 | - | Adobe at $205 is priced at my base case with nothing off for the downside - weighted value ~$166, no variant view |
 | T-0004 | SKYW | candidate | 2 | -30% | 24m | 2027-02-05 | 2026-12-24 intact | SkyWest at $82: cheaper fuel is worth little after fares adjust, and non-cash revenue flatters earnings - no buy |
 
-## Latest triage (G-0009, 2026-12-31)
+## Latest triage (G-0010, 2027-01-01)
 
 | Candidate | gap_size | edge | verifiability | time_to_evidence | downside | Total | Selected |
 |---|---|---|---|---|---|---|---|
-| S-0025 NVIDIA at 13x annualised earnings after its governance and export crisis | 2 | 4 | 5 | 5 | 2 | 3.4 |  |
+| S-0003 Boston Scientific: third guidance cut, '2027 trough' framing | 2 | 3 | 5 | 5 | 3 | 3.3 |  |
 
-Reason: Total 3.40. The question set in G-0008 is answered: buyers outside the five spent about $40B last quarter (x4 in a year) and do not close the gap to the guidance.
+Reason: Total 3.30, below 3.5. Reopen near $34 (25% below own value), or if U.S. electrophysiology sales stop falling.
 
 ## Open predictions
 
@@ -63,6 +63,8 @@ Reason: Total 3.40. The question set in G-0008 is answered: buyers outside the f
 | P-0036 | - | earnings | 131.5 [126, 137] USD billion | 2027-03-20 | NVIDIA fiscal Q4 2027 revenue as reported |
 | P-0037 | - | earnings | p=0.78 | 2028-03-20 | NVIDIA fiscal 2028 revenue is below $741B (75% above $423.7B, i.e. nine months reported plus the $130B outlook) |
 | P-0038 | - | industry_trend | 21.5 [18.5, 25.5] USD billion | 2027-04-15 | Anthropic revenue for the quarter ended 2026-12-31, as reported |
+| P-0039 | - | earnings | 825 [765, 880] USD million | 2027-03-15 | Boston Scientific worldwide Electrophysiology net sales, quarter ended 2026-12-31 |
+| P-0040 | - | earnings | 3.12 [2.95, 3.28] USD per share | 2027-03-15 | Midpoint of Boston Scientific's first full-year 2027 adjusted EPS guidance, as issued (with or without Penumbra) |
 
 ## Due now
 
@@ -74,8 +76,8 @@ Reason: Total 3.40. The question set in G-0008 is answered: buyers outside the f
 
 | Category | Registered | Resolved | Brier | Base-rate Brier | Hit rate | Numeric median abs err | 80% interval coverage |
 |---|---|---|---|---|---|---|---|
-| all | 38 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
-| earnings | 28 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| all | 40 | 4 | 0.1565 | 0.0 | 1.0 | 0.0139 | 1.0 |
+| earnings | 30 | 3 | 0.1334 | 0.0 | 1.0 | 0.0139 | 1.0 |
 | industry_trend | 9 | 1 | 0.2025 | 0.0 | 1.0 | - | - |
 | stock_relative | 1 | 0 | - | - | - | - | - |
 | basis:base_rate | 5 | 2 | 0.1334 | 0.0 | 1.0 | - | - |
@@ -108,32 +110,32 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   },
   "failure_reasons": {},
   "signals": 25,
-  "sources": 103,
-  "lessons": 12
+  "sources": 108,
+  "lessons": 13
  },
  "triage": {
-  "triages": 9,
-  "candidates_scored": 37,
+  "triages": 10,
+  "candidates_scored": 38,
   "selected_avg_score": 3.62,
   "selected_outcomes": {
    "watch": 2,
    "candidate": 1
   },
-  "none_selected": 6
+  "none_selected": 7
  },
  "runs": {
-  "runs": 25,
+  "runs": 26,
   "by_status": {
-   "ok": 25
+   "ok": 26
   },
   "usage_total": {
-   "api_sec": 684,
+   "api_sec": 735,
    "api_tencent": 1,
-   "api_yahoo": 2453,
+   "api_yahoo": 2455,
    "deep_dives": 6,
    "minutes": 665,
    "subagents": 9,
-   "web_searches": 97
+   "web_searches": 100
   },
   "note": "Token/USD cost is not observable from inside a session; usage counts are the proxy. All data APIs in use are free (no paid subscriptions)."
  }
@@ -154,10 +156,10 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - **L-0010 Read the companies own guidance in filings before putting a probability on their next quarter** (2026-12-16): Forming a view before the data does not mean skipping data that is already published. Before registering a prediction about a figure a company has guided, read its latest release for that guidance; only then set the probability. _Applies when: Registering any prediction on a reported figure for the next one or two quarters_
 - **L-0011 Before triage, check the reaction to the last earnings report and read the guidance** (2026-12-23): A screen hit does not go to triage as 'earnings rising, price falling' until I have the one-day price move after the last earnings release and the company's own guidance. Cash flow in a model must exclude revenue recognised without cash. _Applies when: Scoring any candidate from a screen or scan; building any driver model_
 - **L-0012 Copy source dates and comparisons from output, never from memory** (2026-12-28): Fill the publication date of a source only from the filing index, and compute any 'x times' claim before writing it. The ledger cannot be edited, so a wrong field stays visible forever. _Applies when: Registering any source or signal_
+- **L-0013 Charge a serial acquirer for its acquisitions** (2027-01-01): When growth depends on buying companies, subtract normal yearly acquisition spending from free cash flow before valuing it, and derive the exit value from cash flow and long-run growth instead of picking a multiple. _Applies when: Valuing medtech, software or industrial companies with yearly acquisitions_
 
 ## Recent decisions
 
-- 2026-12-14 D-0007 watch T-0003: Adobe: corrected weighted value $166 vs price $204.93 (-19%); base case equals the price; 45% weight on paths worth $86-130. Skeptic verdict 'revise' (R-0003) accepted in full and thesis revised to v2. No variant view against the market or the sell side ($180-215 targets). Not a candidate: a purchase needs Creativity at or above $3.22B in FQ1-27 with unit cost of revenue no longer rising, or a price near $125. Opportunity cost: none, cash stays at 100%.
 - 2026-12-14 D-0008 no_action portfolio: No thesis is active. MU's corrected model value ($584) is further below the price ($740) than before; MOS and HPQ unchanged (HPQ $27.52, trigger ~$26 not reached). 100% cash.
 - 2026-12-15 D-0009 no_action portfolio: No active thesis and no new candidate. Day spent forming belief W-02 on AI capital spending from SEC cash-flow data; it is not yet tied to any price. MU reports 12-17 with predictions already registered. 100% cash.
 - 2026-12-16 D-0010 no_action portfolio: No active thesis. MU rose to $801.79 ahead of its 12-17 report, 37% above my model value of $584; no basis to buy and the fund is long only. W-02 evidence mixed, not tied to a price. 100% cash.
@@ -172,3 +174,4 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - 2026-12-29 D-0019 no_action portfolio: No active thesis. Energy first look: refiners priced above normal-margin value. Producers: a rough fit (EOG, nine quarters, R2 0.73) puts the oil price needed for a 10% cash yield at about $79 WTI, equal to spot, so no gap found and I have no own oil view. MU nearer to value but still 16% above it. 100% cash.
 - 2026-12-30 D-0020 no_action portfolio: NVIDIA is the most interesting candidate so far but its triage total is below the minimum and my +11% is inside model error, with a -56% bear case and open federal investigations. Stays in research. Reopen on: a count of non-hyperscaler spending that supports the guidance, or a price near $105 (about 30% below my value). Equipment makers (LRCX, AMAT, KLAC) still at 20-29x annualised latest-quarter income: not cheap. 100% cash.
 - 2026-12-31 D-0021 no_action portfolio: NVIDIA moves from research to watching: re-triage total below the minimum because fiscal 2028 estimates look too high on my count of buyers. Reopen near $105, or if January-February capex guidance adds up to about $1.8T for 2027. 100% cash.
+- 2027-01-01 D-0022 no_action portfolio: Boston Scientific triaged below the minimum after the model was corrected. S-0003 stays on watch with a $34 trigger. 100% cash.
