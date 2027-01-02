@@ -175,6 +175,8 @@ share prices unaffected - then funding is not a constraint and the claim is wron
   annualised revenue, so the build-out still depends on growth continuing; and outside estimates for the five
   in 2027 run from $1.0T to $1.3T (E-0103, unverified), an average quarter of $250-325B against $232.8B in September 2026, so my
   30% line falls inside that range. Timing confidence unchanged at 0.30.
+- 2027-01-02 (monthly check): five predictions open, none resolved, so there is no score yet. Confidence unchanged at 0.30. First tests: P-0036
+  in late February, P-0022 by March 31.
 
 ## Open questions (no view yet - research agenda, most valuable first)
 1. How long does AI data-center capex keep growing, and what is the next binding constraint after memory
@@ -187,3 +189,7 @@ share prices unaffected - then funding is not a constraint and the claim is wron
 6. (added 2026-12-29) How long do refining margins stay above normal? The 3:2:1 crack averaged $18 in 2017-19, $26.5 in
    2023-25 and $49 in 2026; refiner shares need $31-40 for good (E-0093, E-0094). First forecast: P-0035, $31 for 2027.
    Not yet a belief: I have not studied which lost capacity comes back.
+- 2027-01-01: question 5 has an answer: the share loss is structural, mainly to Medtronic (E-0104, E-0106), while the market grows.
+  At $45.90 that was about priced (G-0010). Retired as a question.
+- 2027-01-02: chosen for January: question 3 (hospitals first: exchange-plan losses against the outpatient payment change)
+  and question 1's remaining part (what limits AI data centers after memory).

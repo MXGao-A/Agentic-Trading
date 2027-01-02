@@ -1,6 +1,6 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2027-01-02T10:26-05:00 ET from `data/ledger.jsonl` (370 events). **Paper portfolio - no real money.**
+Generated 2027-01-02T10:27-05:00 ET from `data/ledger.jsonl` (376 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
@@ -111,7 +111,7 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   "failure_reasons": {},
   "signals": 25,
   "sources": 108,
-  "lessons": 13
+  "lessons": 15
  },
  "triage": {
   "triages": 10,
@@ -124,14 +124,14 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   "none_selected": 7
  },
  "runs": {
-  "runs": 27,
+  "runs": 28,
   "by_status": {
-   "ok": 27
+   "ok": 28
   },
   "usage_total": {
    "api_sec": 735,
    "api_tencent": 1,
-   "api_yahoo": 2553,
+   "api_yahoo": 2586,
    "deep_dives": 6,
    "minutes": 665,
    "subagents": 9,
@@ -157,6 +157,8 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - **L-0011 Before triage, check the reaction to the last earnings report and read the guidance** (2026-12-23): A screen hit does not go to triage as 'earnings rising, price falling' until I have the one-day price move after the last earnings release and the company's own guidance. Cash flow in a model must exclude revenue recognised without cash. _Applies when: Scoring any candidate from a screen or scan; building any driver model_
 - **L-0012 Copy source dates and comparisons from output, never from memory** (2026-12-28): Fill the publication date of a source only from the filing index, and compute any 'x times' claim before writing it. The ledger cannot be edited, so a wrong field stays visible forever. _Applies when: Registering any source or signal_
 - **L-0013 Charge a serial acquirer for its acquisitions** (2027-01-01): When growth depends on buying companies, subtract normal yearly acquisition spending from free cash flow before valuing it, and derive the exit value from cash flow and long-run growth instead of picking a multiple. _Applies when: Valuing medtech, software or industrial companies with yearly acquisitions_
+- **L-0014 Turn every value into an expected yearly return before saying no** (2027-01-02): A value below the price at a 10% hurdle only says the return is below 10%. Solve for the rate at which weighted value equals price, compare it with Treasury bills, and repeat with a harsher weighting. Only then is 'cash is better' a finding. _Applies when: Scoring gap_size, or writing that a name has no margin of safety_
+- **L-0015 Check any total by a second independent route** (2027-01-02): Compute important figures two ways that share no code. A test whose fake data copies the code's assumptions proves nothing, and a broad exception handler hides the failure. _Applies when: Changing accounting, data or evaluation code, or quoting a benchmark return_
 
 ## Recent decisions
 
