@@ -79,3 +79,9 @@ return is now required in the gap score; passed ideas are tracked automatically.
 
 ## Usage in December and to date
 26 runs before today, all ok; 100 web searches, 9 subagents, 6 deep dives counted by the runs. No paid data.
+
+## Corrections (added the same day, after first registration)
+- NVIDIA's 7% uses bull 10 / base 40 / bear 50. Exit multiples are held fixed in all yearly-return figures; lower multiples
+  would lower them.
+- The `lens-*` checklists are not "almost never" cited: no note or ledger record names one at all.
+- Framework: no thesis has resolved yet. "One resolved case" was wrong.

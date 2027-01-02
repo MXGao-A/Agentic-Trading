@@ -1,6 +1,6 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2027-01-02T10:27-05:00 ET from `data/ledger.jsonl` (376 events). **Paper portfolio - no real money.**
+Generated 2027-01-02T10:27-05:00 ET from `data/ledger.jsonl` (377 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
