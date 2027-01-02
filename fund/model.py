@@ -110,6 +110,22 @@ def run_all(model: dict) -> dict:
     return out
 
 
+def implied_return(model: dict, price: float, lo=-0.5, hi=1.0) -> float | None:
+    """Yearly return at which the probability-weighted value equals the price (terminal multiple held fixed).
+
+    A value below the price at a 10% hurdle is not the same as 'worse than cash'; this number can be compared
+    with the Treasury yield. None if no rate in [lo, hi] fits."""
+    def gap(r):
+        m = dict(model, params=dict(model["params"], discount_rate=r))
+        return run_all(m)["_expected"]["value_per_share"] - price
+    if gap(lo) < 0 or gap(hi) > 0:
+        return None
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if gap(mid) > 0 else (lo, mid)
+    return (lo + hi) / 2
+
+
 def load(path: str) -> dict:
     with open(path) as f:
         return json.load(f)

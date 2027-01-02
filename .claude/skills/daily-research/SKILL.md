@@ -68,6 +68,9 @@ Choosing what to research is itself a recorded, scored decision. Whenever a deep
 `watch` thesis: score each 1-5 on gap_size, edge, verifiability, time_to_evidence and downside, with a one-line
 reason per score (weights and the minimum total are in `fund/registry.py` / `fund/config.py`). Score from evidence
 in hand; if a score would be a guess, do the cheap check first (`fund snapshot`, one filing, one search).
+When an own model exists, state the **expected yearly return** at today's price in the `gap_size` reason
+(`fund model FILE --price P`, or solve for it in the model script) next to the 3-month Treasury yield (`fund bars ^IRX`),
+with the same number under a more pessimistic weighting. "Below my value at a 10% hurdle" is not "worse than cash".
 Before scoring `gap_size` above 2, run the flat-earnings check in Python and put the result in the reason: the
 value of the latest (or guided) earnings held flat forever at a 10% required return, per share, against the
 price - and the earnings or margin the price needs. A low multiple or a fallen price alone never scores above 2

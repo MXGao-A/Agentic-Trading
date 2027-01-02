@@ -175,12 +175,16 @@ def settle(ledger, fetch=market.bars, now=None) -> list[dict]:
         tracked |= set(book.last_nav["px"])
     px = {}
     for sym in sorted(tracked):
-        series = fetch(sym, lookback, end)
-        # Yahoo re-bases adjusted prices after each dividend. Rescale so the series
-        # stays continuous with the adjusted close our last NAV record used.
-        ref = book.last_nav["px"].get(sym) if book.last_nav else None
-        cur = series.get(last, {}).get("adj_close") if last else None
-        k = ref / cur if ref and cur else 1.0
+        # Yahoo re-bases adjusted prices after each dividend, sometimes only the day after the ex-date. Rescale
+        # from the FIRST level we ever recorded for the symbol: anchoring on the latest record would lose any
+        # dividend the vendor had not yet applied that evening. The next record then catches up by itself.
+        # (Known limit: a buy filled on the ex-date itself, before the vendor adjusts, is credited that dividend.)
+        first = next((n for n in book.navs if sym in n["px"]), None)
+        series = fetch(sym, min(lookback, first["date"]) if first else lookback, end)
+        ref, cur = (first["px"][sym], series.get(first["date"], {}).get("adj_close")) if first else (None, None)
+        if first and not cur:
+            raise RuntimeError(f"{sym}: no price on {first['date']}, cannot keep the return series continuous")
+        k = ref / cur if cur else 1.0
         px[sym] = {d: dict(bar, adj_open=bar["adj_open"] * k, adj_close=bar["adj_close"] * k)
                    for d, bar in series.items()}
 

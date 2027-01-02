@@ -31,7 +31,7 @@ def feed(overrides=None, dividend=None):
             else:
                 o = c = 100.0
             k = 1.0
-            if dividend and sym == dividend["sym"] and d < dividend["ex"] and end >= dividend["ex"]:
+            if dividend and sym == dividend["sym"] and d < dividend["ex"] and end >= dividend.get("known", dividend["ex"]):
                 k = dividend["factor"]  # earlier adjusted prices are scaled down once the dividend is known
             out[d] = {"open": o, "close": c, "adj_open": o * k, "adj_close": c * k}
         if overrides and sym in overrides:
@@ -342,6 +342,17 @@ class PortfolioTests(Base):
         nav6 = portfolio.Book(self.L).last_nav  # past the ex-date: holder earned the 2% dividend
         self.assertAlmostEqual(nav6["positions"]["ACME"]["value"], shares * 57.0 / 0.98, delta=1.0)
 
+    def test_dividend_applied_late_by_the_vendor_is_not_lost(self):
+        tid = self.active_thesis()
+        portfolio.place_order(self.L, "buy", "ACME", 0.10, tid, RATIONALE, at(DAYS[0]))
+        portfolio.settle(self.L, feed(), at(DAYS[3]))
+        shares = portfolio.Book(self.L).last_nav["positions"]["ACME"]["shares_equiv"]
+        late = {"sym": "ACME", "ex": DAYS[5], "factor": 0.98, "known": DAYS[6]}  # history re-based a day after the ex-date
+        for d in DAYS[4:9]:  # one settlement per evening, as in production
+            portfolio.settle(self.L, feed(dividend=late), at(d))
+        value = portfolio.Book(self.L).last_nav["positions"]["ACME"]["value"]
+        self.assertAlmostEqual(value, shares * 59.0 / 0.98, delta=1.0)
+
 
 class EvaluationTests(Base):
     def test_brier_and_calibration(self):
@@ -387,6 +398,33 @@ class EvaluationTests(Base):
 
 
 class ModelTest(unittest.TestCase):
+    def test_implied_return_recovers_the_discount_rate(self):
+        from fund import model
+        m = {"start": {"label": "FQ4-26", "fiscal_q": 4, "fiscal_year": 2026, "lines": {"a": 10.0}, "cogs": 5.0, "opex": 2.0,
+                       "da": 1.0, "receivables": 0.0, "net_cash": 0.0, "shares": 1.0},
+             "params": {"tax_rate": 0.2, "dso_days": 0, "cash_yield": 0.0, "discount_rate": 0.11, "terminal_fcf_multiple": 12},
+             "scenarios": {"only": {"prob": 1.0, "phases": [{"quarters": 12, "lines": {"a": {"volume": 0.01, "price": 0}}, "capex": 1.0}]}}}
+        price = model.run_all(m)["_expected"]["value_per_share"]
+        self.assertAlmostEqual(model.implied_return(m, price), 0.11, places=6)
+        self.assertLess(model.implied_return(m, price * 1.3), 0.11)
+        self.assertIsNone(model.implied_return(m, 1e9))
+
+    def test_passed_ideas_measure_from_first_triage_and_list_failures(self):
+        class St:
+            theses = {}
+            signals = {"S-1": {"tickers": ["ACME"]}, "S-2": {"tickers": ["GONE"]}}
+            triages = {"G-1": {"id": "G-1", "date": "2026-01-10", "candidates": [{"ref": "S-1", "total": 3.0}, {"ref": "S-2", "total": 2.0}]},
+                       "G-2": {"id": "G-2", "date": "2026-01-14", "candidates": [{"ref": "S-1", "total": 3.4}]}}
+
+        def bars(sym, start, end):
+            if sym == "GONE":
+                raise RuntimeError("no data")
+            px = {"ACME": (50, 60), "SPY": (100, 110)}[sym]
+            return {"2026-01-09": {"adj_close": px[0]}, "2026-01-16": {"adj_close": px[1]}}
+        out = evaluate.passed_ideas(St, bars, "2026-01-16")
+        self.assertEqual(out["no_price"], ["GONE"])
+        self.assertEqual((out["n"], out["rows"][0]["from_close"], out["rows"][0]["excess"]), (1, "2026-01-09", 0.1))
+
     def test_driver_model_arithmetic(self):
         from fund import model
         ph = lambda n, price: {"quarters": n, "lines": {"A": {"volume": 0.0, "price": price}}, "capex": 1.0}

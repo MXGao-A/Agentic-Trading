@@ -1,6 +1,6 @@
 # Agentic Equity Fund - dashboard
 
-Generated 2027-01-01T18:55-05:00 ET from `data/ledger.jsonl` (366 events). **Paper portfolio - no real money.**
+Generated 2027-01-02T10:26-05:00 ET from `data/ledger.jsonl` (370 events). **Paper portfolio - no real money.**
 
 ## Portfolio
 
@@ -124,14 +124,14 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
   "none_selected": 7
  },
  "runs": {
-  "runs": 26,
+  "runs": 27,
   "by_status": {
-   "ok": 26
+   "ok": 27
   },
   "usage_total": {
    "api_sec": 735,
    "api_tencent": 1,
-   "api_yahoo": 2455,
+   "api_yahoo": 2553,
    "deep_dives": 6,
    "minutes": 665,
    "subagents": 9,
@@ -160,7 +160,6 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 
 ## Recent decisions
 
-- 2026-12-14 D-0008 no_action portfolio: No thesis is active. MU's corrected model value ($584) is further below the price ($740) than before; MOS and HPQ unchanged (HPQ $27.52, trigger ~$26 not reached). 100% cash.
 - 2026-12-15 D-0009 no_action portfolio: No active thesis and no new candidate. Day spent forming belief W-02 on AI capital spending from SEC cash-flow data; it is not yet tied to any price. MU reports 12-17 with predictions already registered. 100% cash.
 - 2026-12-16 D-0010 no_action portfolio: No active thesis. MU rose to $801.79 ahead of its 12-17 report, 37% above my model value of $584; no basis to buy and the fund is long only. W-02 evidence mixed, not tied to a price. 100% cash.
 - 2026-12-17 D-0011 no_action portfolio: Micron report confirmed my near-term forecasts (revenue $63.6B, guide $68.0B) but not the price: $859.81 is 47% above my weighted model value of $584 and needs ~25% on a no-downturn path. Growth is slowing and margin is flat. No other candidate. 100% cash; opportunity cost acknowledged in the journal (MU +27% since 12-07).
@@ -175,3 +174,4 @@ Calibration: 0.4-0.6: forecast 0.55 vs realised 1.0 (n=1); 0.6-0.8: forecast 0.6
 - 2026-12-30 D-0020 no_action portfolio: NVIDIA is the most interesting candidate so far but its triage total is below the minimum and my +11% is inside model error, with a -56% bear case and open federal investigations. Stays in research. Reopen on: a count of non-hyperscaler spending that supports the guidance, or a price near $105 (about 30% below my value). Equipment makers (LRCX, AMAT, KLAC) still at 20-29x annualised latest-quarter income: not cheap. 100% cash.
 - 2026-12-31 D-0021 no_action portfolio: NVIDIA moves from research to watching: re-triage total below the minimum because fiscal 2028 estimates look too high on my count of buyers. Reopen near $105, or if January-February capex guidance adds up to about $1.8T for 2027. 100% cash.
 - 2027-01-01 D-0022 no_action portfolio: Boston Scientific triaged below the minimum after the model was corrected. S-0003 stays on watch with a $34 trigger. 100% cash.
+- 2027-01-02 D-0023 no_action portfolio: Weekly review. S-0015 lululemon and S-0021 Yelp go from research to monitor: low scores and not pursued. S-0002 hospitals will be researched next week. NVIDIA is re-triaged next run with the expected yearly return stated. 100% cash.

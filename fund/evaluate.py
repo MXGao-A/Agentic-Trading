@@ -79,6 +79,36 @@ def triage_stats(st) -> dict:
             "none_selected": sum(1 for g in st.triages.values() if g["selected"] is None)}
 
 
+def passed_ideas(st, bars, today) -> dict:
+    """What happened to every idea we scored but did not buy, against SPY (total return, close to close).
+
+    One row per ticker (the signal's first), from the first triage date. The fund earns nothing by saying
+    no, so this is the only evidence on whether the bar is too high. A failed price lookup is listed, not guessed."""
+    first = {}
+    active = {t["ticker"] for t in st.theses.values() if t["status"] in ("active", "realized", "invalidated")}
+    for g in st.triages.values():
+        for c in g["candidates"]:
+            src = st.signals.get(c["ref"]) or st.theses.get(c["ref"]) or {}
+            tick = (src.get("tickers") or [src.get("ticker")])[0]
+            if tick and tick not in active:
+                first.setdefault(tick, {"ticker": tick, "ref": c["ref"], "date": g["date"], "total": c["total"]})
+    rows, failed = [], []
+    for r in first.values():
+        try:
+            start = (dt.date.fromisoformat(r["date"]) - dt.timedelta(days=7)).isoformat()
+            a, b = bars(r["ticker"], start, today), bars(config.MARKET_BENCH, start, today)
+            d0 = max(d for d in a if d <= r["date"] and d in b)
+            d1 = max(d for d in a if d in b)
+            ret, spy = (x[d1]["adj_close"] / x[d0]["adj_close"] - 1 for x in (a, b))
+            rows.append(dict(r, from_close=d0, to_close=d1, ret=round(ret, 4), spy=round(spy, 4), excess=round(ret - spy, 4)))
+        except (RuntimeError, OSError, ValueError):  # price source failed for this symbol; code errors must surface
+            failed.append(r["ticker"])
+    ex = [r["excess"] for r in rows]
+    return {"n": len(rows), "mean_excess": round(statistics.mean(ex), 4) if ex else None,
+            "median_excess": round(statistics.median(ex), 4) if ex else None,
+            "beat_spy": sum(e > 0 for e in ex), "no_price": failed, "rows": sorted(rows, key=lambda r: -r["excess"])}
+
+
 def _max_drawdown(values):
     peak, mdd = values[0], 0.0
     for v in values:

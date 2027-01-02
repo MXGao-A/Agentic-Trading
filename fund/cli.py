@@ -75,7 +75,12 @@ def c_scan(L, a):
 
 def c_model(L, a):
     from . import model
-    print(model.table(model.load(a.path)))
+    m = model.load(a.path)
+    print(model.table(m))
+    if a.price:
+        r = model.implied_return(m, a.price)
+        print(f"\nexpected yearly return at {a.price:g}: " + ("no rate fits" if r is None else f"{r:.1%}")
+              + f"  (hurdle in the file: {m['params']['discount_rate']:.0%})")
 
 
 def c_note(L, a):
@@ -356,7 +361,10 @@ def c_brief(L, a):
 
 
 def c_eval(L, a):
-    _out(evaluate.scorecard(State(L), portfolio.Book(L)))
+    st = State(L)
+    out = evaluate.scorecard(st, portfolio.Book(L))
+    out["passed_ideas"] = evaluate.passed_ideas(st, market.bars, dt.date.today().isoformat())
+    _out(out)
 
 
 def c_verify(L, a):
@@ -463,7 +471,7 @@ def main(argv=None):
     p.add_argument("--days", type=int, default=1); p.add_argument("--top", type=int, default=1000)
     p.add_argument("--items", default="2.02")
     p = cmd("model", c_model, "run a driver-based forecast model file (research/models/TICK.json)")
-    p.add_argument("path")
+    p.add_argument("path"); p.add_argument("--price", type=float, help="also solve for the yearly return this price offers")
     p = cmd("note", c_note, "register a research note file (industry/company/daily/weekly/monthly/worldview)")
     p.add_argument("kind"); p.add_argument("subject"); p.add_argument("path"); p.add_argument("--summary", required=True)
     p = cmd("revise", c_revise, "new version of a thesis (JSON of changed fields); old versions are kept")
